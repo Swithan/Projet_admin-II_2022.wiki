@@ -2,7 +2,7 @@ Welcome to the Projet_admin-II_2022 wiki!
 
 DockerHub : 
 
-#répartition des tâches
+# Répartition des tâches
 
 | Solution     | DNS           | Web                 | Services Internes  | Mail          | VoIP                | Prototype | 
 | -----------  |:-------------:| :------------------:|:-------------------:|:-------------:| :------------------:|:-------------------:|

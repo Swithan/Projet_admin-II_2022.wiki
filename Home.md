@@ -22,15 +22,16 @@ DockerHub :
 
 # Plan de travail
 
-|Semaine | A terminer |
-| ------ | ---------- |
-| S4 |  |
-| S5 |  |
-| S6 |  |
-| S7 |  |
-| S8 |  |
-| S9 |  |
-| S10 |  |
-| S11 |  |
-| S12 |  |
-| Examen |  |
+|Semaine |   | A terminer |   |
+| ------ | - | :--------: | - |
+|        | Arnaud | Charles | Nathan |
+| S4 |  |  |  |
+| S5 |  |  |  |
+| S6 |  |  |  |
+| S7 |  |  |  |
+| S8 |  |  |  |
+| S9 |  |  |  |
+| S10 |  |  |  |
+| S11 |  |  |  |
+| S12 |  |  |  |
+| Examen |  |  |  |

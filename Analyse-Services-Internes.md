@@ -1,3 +1,5 @@
+TODO : faire la même chose pour chaque service interne
+
 # Besoins techniques
 
 TODO : Traduction du Cahier des charges en besoins techniques

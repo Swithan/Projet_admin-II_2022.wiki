@@ -1,5 +1,14 @@
 Welcome to the Projet_admin-II_2022 wiki!
 
+# Informations sur le groupe
+
+## Membres
+
+- Leveau Arnaud
+- Parmentier Charles
+- Debongnie Nathan
+
+## Lien Docker Hub
 DockerHub : 
 
 # Répartition des tâches

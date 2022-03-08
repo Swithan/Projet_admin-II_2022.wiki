@@ -20,9 +20,17 @@ TODO : Lister les risques non couverts
 (Faire la même chose pour chaque risque identifié)
 
 # Risque
-// description
+
+TODO : Définir le risque
+
 ## Liste des contre-mesures
 
-## Choix des contre-mesures
+TODO : Lister les contre-mesures existantes
 
-## Risques résiduels
+## Choix de contre-mesure
+
+TODO : Expliquer le choix de contre-mesure
+
+# Risques résiduels
+
+TODO : Lister les risques non couverts

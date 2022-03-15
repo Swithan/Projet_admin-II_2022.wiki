@@ -25,7 +25,7 @@ L'entreprise à besoin d'un serveur DB, nous allons utiliser le SGBDR "MySQL"
 
 ## Comparatif
 1. ### DNS
-Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du DNS ]().
+Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du DNS ](https://github.com/Swithan/Projet_admin-II_2022/wiki/Analyse-DNS).
 
 2. ### Web
 Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du Web]()

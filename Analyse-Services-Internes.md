@@ -8,7 +8,7 @@ Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement inte
 2.  Un serveur Résolveur en zone INTRANET
 3.  Un serveur Web pour l'ERP
 4.  Un serveur Base de Données
-5.  Gestions des postes Employers
+5.  Une Gestion des postes Employers
 
 # Solutions
 

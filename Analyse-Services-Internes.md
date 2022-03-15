@@ -14,19 +14,38 @@ Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement inte
 
 ## Description des solutions
 
-TODO : lister les solutions possibles
+1. ### DNS
+L'entreprise à besoin d'un serveur SOA INTERNE ainsi que d'un résolveur, pour mettre en place ces deux serveurs nous allons utiliser BIND9.
 
-- 
-- 
+2. ### Web
+L'entreprise à besoin d'un serveur WEB pour héberger son ERP, pour mettre en place ce serveur nous allons utiliser Apache.
+
+3. ### Base de Données
+L'entreprise à besoin d'un serveur DB, nous allons utiliser le SGBDR "MySQL"
 
 ## Comparatif
+1. ### DNS
+Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du DNS PUBLIC](https://github.com/LeveauArnaud/Projet-Admin-ll/wiki/Analyse-du-service-DNS).
 
-TODO : Résumé comparatif (idéalement un tableau)
+2. ### Web
+Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du Web Public](https://github.com/LeveauArnaud/Projet-Admin-ll/wiki/Analyse-du-service-Web)
 
-## Choix et justification
+3. ### Base de Données
+* MYSQL
+rapide, simple d'utilisation, gratuit (bien que certaines licences soit payantes) et qui fait partie des logiciels de gestion de base de données les plus utilisés au monde.
 
-TODO : Donner la solution choisie et ses raisons
+* PostegreSQL
+Système de gestion de base de données relationnelle et objet (SGBDRO), disponible selon les termes d'une licence de type BSD. Postgres inclut des fonctionnalités telles que l'héritage de table et la surcharge de fonctions.
+
+* MariaDB
+Fork open source communautaire de MySQL, conçu comme un remplacement de MySQL avec plus de fonctionnalités, de nouveaux moteurs de stockage de bonnes performances et open source.
+
 
 ## Eléments de configuration
-
-TODO : Liste d'étapes pour l'installation de la solution choisie
+ - [ ] : Installer et Configurer Apache ( DockerFile )
+ - [ ] : Fichier de zone ( SOA INTERNE )
+ - [ ] : Resolveur
+ - [ ] : DB
+ - [ ] : WEB ERP
+ - [ ] : Gestions des postes Employers
+ - [ ] : Tester les services

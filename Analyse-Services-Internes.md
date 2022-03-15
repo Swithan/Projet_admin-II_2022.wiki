@@ -25,10 +25,10 @@ L'entreprise à besoin d'un serveur DB, nous allons utiliser le SGBDR "MySQL"
 
 ## Comparatif
 1. ### DNS
-Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du DNS PUBLIC](https://github.com/LeveauArnaud/Projet-Admin-ll/wiki/Analyse-du-service-DNS).
+Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du DNS ]().
 
 2. ### Web
-Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du Web Public](https://github.com/LeveauArnaud/Projet-Admin-ll/wiki/Analyse-du-service-Web)
+Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du Web]()
 
 3. ### Base de Données
 * MYSQL

@@ -2,7 +2,13 @@ TODO : faire la même chose pour chaque service interne
 
 # Besoins techniques
 
-TODO : Traduction du Cahier des charges en besoins techniques
+Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement interne de l'entreprise, celle-ci à besoin :
+
+1.  Un serveur SOA INTERNE en zone INTRANET
+2.  Un serveur Résolveur en zone INTRANET
+3.  Un serveur Web pour l'ERP
+4.  Un serveur Base de Données
+5.  Gestions des postes Employers
 
 # Solutions
 

@@ -8,13 +8,24 @@
 - Apache
 - Nginx
 - Caddy-server
-- 
+- Lighthttpd
+
+Cette liste est non exhaustive, mais reprends les solutions les plus utilisées et documentées.
 
 ## Description des solutions
 
-TODO : lister les solutions possibles
+### Apache
 
-- 
+Apache est le serveur le plus répandu depuis plusieurs années. Ses principaux avantages sont:
+
+- Multi-plateforme
+- Modulable
+- Facilité de configuration
+
+### Nginx
+
+Nginx est une solution plus récente qui est devenue populaire grâce à sa solution de gestion de plus de 10.000 connections simultanées. Il est depuis très régulièrement utilisé. 
+
 - 
 
 ## Comparatif

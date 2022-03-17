@@ -79,6 +79,7 @@ Pour le site B2B:
 - [ ] Créer le fichier de configuration Docker pour Nginx
 - [ ] Déployer le site web sur le serveur adéquat 
 
+
 - [ ] Créer les fichiers de configuration MySQL
 - [ ] Créer le fichier de configuration Docker pour MySQL
 - [ ] Déployer la base de données sur le serveur adéquat

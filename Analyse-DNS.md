@@ -1,19 +1,24 @@
 # Besoins techniques
 
-TODO : Traduction du Cahier des charges en besoins techniques
+Le projet nécessite un serveur DNS (Domain Name Server) afin de fournir un nom de domaine accessible par les utilisateurs sur internet: 
+portail web public : www.woodytoys.be
+site de vente en ligne réservé aux revendeurs  : www.b2b.woodytoys.be
 
 # Solutions
 
 ## Description des solutions
 
-TODO : lister les solutions possibles
-
-- 
-- 
+- BIND: est le serveur DNS le plus utilisé sur Internet (79 % des serveurs en 2008), spécialement sur les systèmes de type UNIX et est devenu de facto un standard.
+- PDNSD: est un serveur proxy DNS de mise en cache créé à l'origine par Thomas Moestl et actuellement géré par Paul Rombouts. pdnsd est configurable par un fichier de configuration ou en utilisant le programme pdns-ctl fourni avec le paquet.
+-DJBDNS: La suite logicielle djbdns est une implémentation du protocole DNS faite par Daniel J. Bernstein à la suite de sa frustration envers les failles de sécurité de BIND. D'après une analyse faite en 2004, tinydns (la partie serveur), est le second servant le plus de domaines, bien que troisième concernant son utilisation.Le 28 décembre 2007, Bernstein verse le code de djbdns dans le domaine public afin de ne pas entrer en conflit avec les licences libres. Cela a ainsi permis l'apparition de forks, dont l'un des plus notable est dbndns, du projet debian.
 
 ## Comparatif
 
-TODO : Résumé comparatif (idéalement un tableau)
+|   DNS   | mode autoritaire | récursivité | cache | DNSSEC | IPV6 | software gratuit | interface |
+|---------|------------------|-------------|-------|--------|------|------------------|-----------|
+| BIND    |    oui           |     oui     |  oui  |  oui   |oui   |oui               |Ligne de commande sur internet|
+| PDNSD   | capacité limitée |     oui     |  oui  |  non   |oui   |oui               |Ligne de commande et pdnsd-ctl programme|
+| DJBDNS  |    oui           |     oui     |  oui  |prise en charge incomplète|prise en charge incomplète| oui |Ligne de commande et internet|
 
 ## Choix et justification
 

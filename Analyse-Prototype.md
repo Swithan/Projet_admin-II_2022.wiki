@@ -2,8 +2,6 @@
 
 TODO : Schéma réseau
 
-
-- Quel service sur quel VPS? Pourquoi ? Comment les subnets sont représentés? Quelles limitations existent au niveau du prototype? etc.
 Nous avons choisi de répartir l'implémentation des services sur 3 VPS:
 - VPS Arnaud: services internes et resolver DNS
 - VPS Nathan: service VoIP et base de données mySQL

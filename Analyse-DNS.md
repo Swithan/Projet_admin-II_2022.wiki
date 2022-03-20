@@ -1,8 +1,8 @@
 # Besoins techniques
 
 Le projet nécessite un serveur DNS (Domain Name Server) afin de fournir un nom de domaine accessible par les utilisateurs sur internet: 
-portail web public : www.woodytoys.be
-site de vente en ligne réservé aux revendeurs  : www.b2b.woodytoys.be
+- portail web public : www.woodytoys.be
+- site de vente en ligne réservé aux revendeurs  : www.b2b.woodytoys.be
 
 # Solutions
 

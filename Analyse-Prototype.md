@@ -3,9 +3,9 @@
 TODO : Schéma réseau
 
 Nous avons choisi de répartir l'implémentation des services sur 3 VPS:
-- VPS Arnaud: services internes et resolver DNS
+- VPS Arnaud: service mail et service web
 - VPS Nathan: service VoIP et base de données mySQL
-- VPS Charles: service mail et service web
+- VPS Charles: services internes et resolver DNS 
 
 ## avantages:
 Répartir les différents services sur plusieurs VPS assure une meilleure sécurité. ainsi le prototype est moins exposé aux pannes ou aux attaques DNS car le DNS interne n'est pas sur le même VPS que le serveur DNS externe. Cette architecture permet de limiter les risques de panne généralisée des services du réseau.

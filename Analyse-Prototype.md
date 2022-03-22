@@ -41,4 +41,7 @@ Cette architecture implique plus de maintenance du fait que le réseau repose su
 
 TODO : Schéma prototype
 
+![admin projet](https://user-images.githubusercontent.com/65119804/159514690-33fd6b8b-0338-45c2-ad5a-87b727ffe677.png)
+
+
 TODO : Explication du schéma

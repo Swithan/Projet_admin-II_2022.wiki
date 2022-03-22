@@ -18,16 +18,23 @@ Cette architecture implique plus de maintenance du fait que le réseau repose su
 ## Zone intranet ( 172.16.0.0/24)
 
 172.16.0.2 : Resolveur
+
 172.16.0.3 : SOA
+
 172.16.0.4 : WEB ERP
+
 172.16.0.5 : DB
 
 ## Zone DMZ ( 172.16.1.0/24)
 
 172.16.1.2 : SOA
+
 172.16.1.3 : WEB WWW
+
 172.16.1.4 : WEB B2B
+
 172.16.1.5 : VOIP
+
 172.16.1.6 : MAIL
 
 # Schéma du prototype

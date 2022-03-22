@@ -5,7 +5,7 @@ Toutes les fonctionnalités ont été configurées mais le serveur DNS ne répon
 - [] : Le service mail est accessible
 - [] : Le service de VoIP est accessible
 
-## Date
+## Date 22/03/2021
 
 Fonctionne : 
 

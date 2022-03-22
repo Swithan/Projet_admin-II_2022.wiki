@@ -38,3 +38,5 @@ TODO : Expliquer le choix de contre-mesure
 # Risques résiduels
 
 TODO : Lister les risques non couverts
+
+source: https://www.varonis.com/fr/blog/empoisonnement-arp?hsLang=fr#:~:text=Les%20attaques%20en%20interne%20sont,appareil%20connect%C3%A9%20au%20r%C3%A9seau%20local.

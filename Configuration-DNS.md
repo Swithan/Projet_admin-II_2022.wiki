@@ -17,6 +17,7 @@ Les différents fichiers de configuration sont configurés :
 Ne fonctionne pas : 
 
 Lors qu'on test le service via des commandes dig, nous n'obtenons pas de réponse du serveur DNS.
-![]()
+![](https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/Screenshot%202022-03-22%20at%2013.56.55.png)
+![](https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/Screenshot%202022-03-22%20at%2013.56.55.png)
 
 TODO : Bugs/erreurs connu(e)s

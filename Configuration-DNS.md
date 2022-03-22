@@ -10,9 +10,9 @@ Toutes les fonctionnalités ont été configurées mais le serveur DNS ne répon
 Fonctionne : 
 
 Les différents fichiers de configuration sont configurés : 
-- [x] : named.conf
-- [x] : fichier de zone ( 2t-6.ephec-ti.be )
-- [x] : dockerfile
+- [x] : named.conf ( contient la confuguartion de Bind )
+- [x] : 2t-6.ephec-ti.be ( contient la configuration du fichier de zone )
+- [x] : dockerfile (  contient la configuration de l'image Docker )
 
 Ne fonctionne pas : 
 

@@ -30,4 +30,8 @@ nous avons opté pour BIND car il convient a nos besoins, il est open source don
 
 ## Eléments de configuration
 
-TODO : Liste d'étapes pour l'installation de la solution choisie
+### installation de bind9:
+
+yum install –y bind*
+
+configuration : https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/

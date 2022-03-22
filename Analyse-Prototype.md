@@ -13,6 +13,21 @@ Répartir les différents services sur plusieurs VPS assure une meilleure sécur
 ## inconvénients: 
 Cette architecture implique plus de maintenance du fait que le réseau repose sur plusieurs VPS. Il y a besoin de firewall entre les différents VPS afin de protéger le trafic. Ce choix génère un coût plus élevé que car il y a trois VPS au lieu d'un. 
 
+# Subnets:
+
+## Zone intranet ( 172.16.0.0/24)
+172.16.0.2 : Resolveur
+172.16.0.3 : SOA
+172.16.0.4 : WEB ERP
+172.16.0.5 : DB
+
+## Zone DMZ ( 172.16.1.0/24)
+172.16.1.2 : SOA
+172.16.1.3 : WEB WWW
+172.16.1.4 : WEB B2B
+172.16.1.5 : VOIP
+172.16.1.6 : MAIL
+
 # Schéma du prototype
 
 TODO : Schéma prototype

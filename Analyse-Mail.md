@@ -1,13 +1,15 @@
 # Besoins techniques
 
-TODO : Traduction du Cahier des charges en besoins techniques
+- Une adresse mail pour chaque membre de l'entreprise (nom.prenom@woodytoys.be)
+- Une adresse mail pour le/la secrétaire : contact@woodytoys.be
+- Une adresse mail pour les commerciaux : b2b@woodytoys.be
+- Un client mail classique pour les employés.
+- Un moyen de voir les mails pour les employés.
 
 # Solutions
 
 ## Description des solutions
-
-TODO : lister les solutions possibles
-
+MDA, MTA et MAA
 - 
 - 
 

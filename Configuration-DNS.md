@@ -26,7 +26,7 @@ Les différents fichiers de configuration sont configurés :
 
 Ne Fonctionne pas : 
 
-Actuellement la VOIP ne fonctionne pas
+Actuellement le service VOIP ne fonctionne pas
 
 Bugs/erreurs connu(e)s
 

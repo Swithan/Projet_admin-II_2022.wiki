@@ -3,7 +3,7 @@ Toutes les fonctionnalités ont été configurées mais le serveur DNS ne répon
 
 - [X] : Les sites publiques (www et b2b) sont accessibles
 - [X] : Le service mail est accessible
-- [X] : Le service de VoIP est accessible
+- [ ] : Le service de VoIP est accessible
 
 ## Date 22/03/2021
 

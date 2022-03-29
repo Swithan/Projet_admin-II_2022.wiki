@@ -15,12 +15,12 @@ Les différents fichiers de configuration sont configurés :
 - [x] : dockerfile (  contient la configuration de l'image Docker )
 
 ### SOA
-[]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/DIG-SOA.png)
+![]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/DIG-SOA.png)
 ### Sites web wwww & b2b
-[]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/dig-ww.png)
-[]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/dig-b2b.png)
+![]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/dig-ww.png)
+![]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/dig-b2b.png)
 ### mail
-[](https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/mxtoolbox.com-MX.png )
+![](https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/mxtoolbox.com-MX.png )
 
 Bugs/erreurs connu(e)s
 

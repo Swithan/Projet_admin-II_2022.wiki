@@ -26,7 +26,7 @@ source: https://alternativeto.net/software/bind/
 
 ## Choix et justification
 
-nous avons opté pour BIND car il convient à nos besoins, il est open source donc gratuit, c'est le plus répandu (80% environ), il est très stable et a une énorme communauté ce qui en fait un des mieux documenté. il est sécurisé grâce à sa prise en charge du DNSSEC qui permet de fournir au client DNS une identification cryptée.
+Nous avons opté pour BIND car il convient à nos besoins, il est open source donc gratuit, c'est le plus répandu (80% environ), il est très stable et a une énorme communauté ce qui en fait un des mieux documenté. il est sécurisé grâce à sa prise en charge du DNSSEC qui permet de fournir au client DNS une identification cryptée.
 
 ## Eléments de configuration
 

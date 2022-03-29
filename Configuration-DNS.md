@@ -11,11 +11,16 @@ Fonctionne :
 
 Les différents fichiers de configuration sont configurés : 
 - [x] : named.conf ( contient la confuguartion de Bind )
-[]( )
 - [x] : 2t-6.ephec-ti.be ( contient la configuration du fichier de zone )
-[]( )
 - [x] : dockerfile (  contient la configuration de l'image Docker )
-[]( )
+
+### SOA
+[]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/DIG-SOA.png)
+### Sites web wwww & b2b
+[]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/dig-ww.png)
+[]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/dig-b2b.png)
+### mail
+[](https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/mxtoolbox.com-MX.png )
 
 Bugs/erreurs connu(e)s
 

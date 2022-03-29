@@ -1,5 +1,3 @@
-Welcome to the Projet_admin-II_2022 wiki!
-
 # Informations sur le groupe
 
 ## Membres

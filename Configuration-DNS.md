@@ -24,6 +24,10 @@ Les différents fichiers de configuration sont configurés :
 * ### mail
 ![](https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/mxtoolbox.com-MX.png )
 
+Ne Fonctionne pas : 
+
+Actuellement la VOIP ne fonctionne pas
+
 Bugs/erreurs connu(e)s
 
 Le port 53 était occupé sur le VPS, nous avons du le libérer. Nous avons trouvé la procédure [ici](https://www.linuxuprising.com/2020/07/ubuntu-how-to-free-up-port-53-used-by.html)

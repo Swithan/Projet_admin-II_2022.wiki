@@ -10,27 +10,40 @@
 
 ## Description des solutions
 
-- Postfix : comprenant une grande quantité d'options liées à la sécurité
-- Sendmail : Sendmail pourrait être utilisé comme MTA, mais son utilisation et sa configuration sont pas évidentes
+- Postfix : Postfix gère les communications SMTP comprenant une grande quantité d'options liées à la sécurité.
+- Sendmail : Sendmail est le serveur de messagerie par défaut sur linux, mais son utilisation et sa configuration sont pas évidentes. Il est également peu efficace et de moins en moins utilisé. 
 - Exim : La configuration d'Exim est elle aussi compliquée. De plus, les performances de gestion de queues sont limitées.
-- Procmail : filtrage des messages entrants, semble abandonné (dernière version date de 2001)
-- Dovecot : Serveur POP/IMAP incluant un MDA avec filtrage
-
+- Procmail : Procmail est un serveur POP/IMAP moins rependu. Il n'est plus maintenu depuis 2001.
+- Dovecot : Le serveur POP/IMAP Dovecot est conçu pour Unix et est très utilisé.
 
 ## Comparatif
 
-TODO : Résumé comparatif (idéalement un tableau)
 
+| | SMTP | POP/IMAP | Avantages | Inconvénients|
+| --- |:---:|:---:|:---:|:---:|
+| Postfix | ✅ | ➖ | Orienté sécurité, bien documenté, configuration facile |  |
+| Sendmail| ✅ | ➖ | Flexible, léger | Sécurité légère, pas évident a configurer |
+|   Exim  | ✅ | ➖ | Flexible, bien documenté | Gestion de mail-queue peut-être compliqué |
+| Procmail| ➖ | ✅ | Très rependu, utilisation facile | Pas maintenu |
+| Dovecot | ➖ | ✅ | Documentation, facilité, sécurité |  |
 ## Choix et justification
 
-TODO : Donner la solution choisie et ses raisons
+Nous avons décidé d'opter pour Postfix pour le MUA et MTA associé à Dovecot. Le principal point fort de Postfix est qu'il est très orienté sécurité. Pour Dovecot, la sécurité est également un point fort. En plus de cela, Dovecot et Postfix sont facilement mis ensemble.
 
 ## Eléments de configuration
 
-TODO : Liste d'étapes pour l'installation de la solution choisie
+- [ ] S'assurer de la configuration DNS
+- [ ] Installer de Postfix et Dovecot
+- [ ] Configurer Postfix
+- [ ] Créer un certificat SSL
+- [ ] Configurer Dovecot
 
 ## Sources 
 
-- https://cloudzy.com/5-best-mail-servers-for-linux/
-- Slides du cours
-https://github.com/edouardmais1/ProjetAdminII/wiki/Analyse-Mail, https://github.com/SebastianHac/Projet_Admin_II_2022/wiki/Analyse-mail, https://github.com/simonNolf/Admin2/wiki/Analyse-mail
+// Nom auteur, nom site/entreprise, nom de l'article, date de rédaction, URL, date de consultation
+- Mary H, Cloudzy, 10 Best Mail Servers for Linux OS, 18 janvier 2021, https://cloudzy.com/5-best-mail-servers-for-linux/, 29 mars 2022
+- V.Van den Schrieck, EPHEC, Slides du cours, Consulté dernièrement le 29 mars 2022
+- https://www.slant.co/versus/5007/5008/~dovecot-lda_vs_procmail, 29 mars 2022
+- https://www.slant.co/versus/4995/4996/~exim_vs_postfix, 29 mars 2022
+- Elvis Plesky, Plesk, Postfix vs Sendmail vs Exim, 25 juin 2021, https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/, 29 mars 2022
+- Technical Matters, IONOS, Set up a Postfix mail server with Dovecot and Squirrelmail on Ubuntu 16.04, 05 juillet 2021, https://www.ionos.com/digitalguide/e-mail/technical-matters/set-up-a-postfix-mail-server-with-dovecot-and-squirrelmail-on-ubuntu/, 29 mars 2022

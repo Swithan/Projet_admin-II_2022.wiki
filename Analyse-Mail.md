@@ -13,7 +13,7 @@
 - Postfix : Postfix gère les communications SMTP comprenant une grande quantité d'options liées à la sécurité.
 - Sendmail : Sendmail est le serveur de messagerie par défaut sur linux, mais son utilisation et sa configuration sont pas évidentes. Il est également peu efficace et de moins en moins utilisé. 
 - Exim : La configuration d'Exim est elle aussi compliquée. De plus, les performances de gestion de queues sont limitées.
-- Procmail : Procmail est un serveur POP/IMAP moins rependu. Il n'est plus maintenu depuis 2001.
+- Procmail : Procmail est un serveur POP/IMAP moins répandu. Il n'est plus maintenu depuis 2001.
 - Dovecot : Le serveur POP/IMAP Dovecot est conçu pour Unix et est très utilisé.
 
 ## Comparatif
@@ -24,7 +24,7 @@
 | Postfix | ✅ | ➖ | Orienté sécurité, bien documenté, configuration facile |  |
 | Sendmail| ✅ | ➖ | Flexible, léger | Sécurité légère, pas évident a configurer |
 |   Exim  | ✅ | ➖ | Flexible, bien documenté | Gestion de mail-queue peut-être compliqué |
-| Procmail| ➖ | ✅ | Très rependu, utilisation facile | Pas maintenu |
+| Procmail| ➖ | ✅ | Très répandu, utilisation facile | Pas maintenu |
 | Dovecot | ➖ | ✅ | Documentation, facilité, sécurité |  |
 ## Choix et justification
 

@@ -16,12 +16,12 @@ Les différents fichiers de configuration sont configurés :
 
 ## Vérification via DIG & MXTOOLBOX
 
-### SOA
+* ### SOA
 ![]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/DIG-SOA.png)
-### Sites web wwww & b2b
+* ### Sites web wwww & b2b
 ![]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/dig-ww.png)
 ![]( https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/dig-b2b.png)
-### mail
+* ### mail
 ![](https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/mxtoolbox.com-MX.png )
 
 Bugs/erreurs connu(e)s

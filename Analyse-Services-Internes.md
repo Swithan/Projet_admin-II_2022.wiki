@@ -9,6 +9,7 @@ Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement inte
 3.  Un serveur Web pour l'ERP
 4.  Un serveur Base de Données
 5.  Une Gestion des postes Employers
+6.  Un cloud interne 
 
 # Solutions
 

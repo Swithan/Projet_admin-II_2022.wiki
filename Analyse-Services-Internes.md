@@ -55,7 +55,8 @@ Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes
  - [ ] : Resolveur
  - [ ] : DB
  - [ ] : WEB ERP
- - [ ] : Gestions des postes Employers
+ - [ ] : Créer les postes Employers
+ - [ ] : Serveur FTP
  - [ ] : Tester les services
 
 ## Sources 

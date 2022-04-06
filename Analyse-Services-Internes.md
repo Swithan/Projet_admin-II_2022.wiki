@@ -24,6 +24,9 @@ L'entreprise à besoin d'un serveur WEB pour héberger son ERP, pour mettre en p
 3. ### Base de Données
 L'entreprise à besoin d'un serveur DB, nous allons utiliser le SGBDR "MySQL"
 
+4. ### Cloud interne
+L'entreprise à besoin d'un serveur FTP, nous allons utiliser vsftpd.
+
 ## Comparatif
 1. ### DNS
 Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du DNS ](https://github.com/Swithan/Projet_admin-II_2022/wiki/Analyse-DNS).
@@ -41,6 +44,10 @@ Système de gestion de base de données relationnelle et objet (SGBDRO), disponi
 * MariaDB
 Fork open source communautaire de MySQL, conçu comme un remplacement de MySQL avec plus de fonctionnalités, de nouveaux moteurs de stockage de bonnes performances et open source.
 
+4. ### Cloud interne
+* VSFTPD
+Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes de type UNIX. Il supporte IPv6 , TLS et FTPS.
+
 
 ## Eléments de configuration
  - [ ] : Installer et Configurer Apache ( DockerFile )
@@ -50,3 +57,8 @@ Fork open source communautaire de MySQL, conçu comme un remplacement de MySQL a
  - [ ] : WEB ERP
  - [ ] : Gestions des postes Employers
  - [ ] : Tester les services
+
+## Sources 
+* [https://security.appspot.com/vsftpd.html](https://security.appspot.com/vsftpd.html)
+* [https://en.wikipedia.org/wiki/Vsftpd](https://en.wikipedia.org/wiki/Vsftpd)
+* [https://www.ionos.com/digitalguide/server/configuration/ubuntu-ftp-server-installation-and-configuration/](https://www.ionos.com/digitalguide/server/configuration/ubuntu-ftp-server-installation-and-configuration/)

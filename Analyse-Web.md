@@ -61,7 +61,7 @@ Lighttpd est, tout comme Caddy moins populaire, ce qui rends sa configuration pl
 
 ## Choix et justification
 
-En conclusion, Apache et Nginx sont les 2 solutions qui sortent du lot. Nous avons finalement décidé d'utiliser Nginx pour répondre au besoins. En plus d'être plus léger et sécurisé que Apache, malgré la modulabilité de ce dernier, la possibilité d'utiliser le Reverse Proxy pourrait s'avérer utile par la suite. 
+En conclusion, Apache et Nginx sont les 2 solutions qui sortent du lot. Elles sont toutes deux très utilisées et donc documentées.  Nous avons finalement décidés d'utiliser Nginx pour répondre au besoins. La principale raison est l'aspect sécurité qui est plus poussé avec Nginx. En plus de cela, Nginx est plus léger et plus rapide lorsqu'il faut répondre à une grande quantité de requêtes. 
 
 ## Eléments de configuration
 

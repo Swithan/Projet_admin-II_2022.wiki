@@ -1,7 +1,5 @@
 # Modélisation du réseau
 
-![Woodytoys](https://user-images.githubusercontent.com/56077782/162213430-45f7e16a-5436-4246-8c99-26d9c6f9df16.png)
-
 Nous avons choisi de répartir l'implémentation des services sur 3 VPS:
 - VPS Arnaud: service mail et service web
 - VPS Nathan: service VoIP et base de données mySQL
@@ -38,8 +36,6 @@ Cette architecture implique plus de maintenance du fait que le réseau repose su
 172.17.0.13 : MAIL
 
 # Schéma du prototype
-
-TODO : Schéma prototype
 
 ![admin projet](https://user-images.githubusercontent.com/65119804/159514690-33fd6b8b-0338-45c2-ad5a-87b727ffe677.png)
 

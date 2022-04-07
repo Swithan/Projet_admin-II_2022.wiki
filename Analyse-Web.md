@@ -63,6 +63,8 @@ Lighttpd est, tout comme Caddy moins populaire, ce qui rends sa configuration pl
 
 En conclusion, Apache et Nginx sont les 2 solutions qui sortent du lot. Elles sont toutes deux très utilisées et donc documentées.  Nous avons finalement décidés d'utiliser Nginx pour répondre au besoins. La principale raison est l'aspect sécurité qui est plus poussé avec Nginx. En plus de cela, Nginx est plus léger et plus rapide lorsqu'il faut répondre à une grande quantité de requêtes. 
 
+Schéma et justification : [Schéma réseau](https://github.com/Swithan/Projet_admin-II_2022/wiki/Sch%C3%A9ma-r%C3%A9seau#web-public)
+
 ## Eléments de configuration
 
 Pour le site vitrine : 

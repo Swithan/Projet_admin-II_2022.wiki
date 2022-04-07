@@ -1,6 +1,7 @@
 # Home
 
 - [Home](https://github.com/Swithan/Projet_admin-II_2022/wiki)
+- [Schéma réseau](https://github.com/Swithan/Projet_admin-II_2022/wiki/Schéma-réseau)
 
 # DNS
 

@@ -5,3 +5,5 @@
 ## Web public
 
 Les sites web public doivent être disponibles aux employés de l'entreprise mais aussi aux personnes externes. Pour la sécurité, les sites doivent donc être dans la zone DMZ pour être accessible pour les externes sans compromettre les services internes de l'entreprise. 
+
+Pour le site B2B, une base de données est nécessaire. Pour en assurer la sécurité, celle-ci devra être placée dans la zone interne/trusted. Seules les requêtes autorisées depuis le site web pourront y accéder. 

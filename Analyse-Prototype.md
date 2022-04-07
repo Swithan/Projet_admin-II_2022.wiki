@@ -1,6 +1,6 @@
 # Modélisation du réseau
 
-TODO : Schéma réseau
+![Woodytoys](https://user-images.githubusercontent.com/56077782/162213430-45f7e16a-5436-4246-8c99-26d9c6f9df16.png)
 
 Nous avons choisi de répartir l'implémentation des services sur 3 VPS:
 - VPS Arnaud: service mail et service web
@@ -15,27 +15,27 @@ Cette architecture implique plus de maintenance du fait que le réseau repose su
 
 # Subnets:
 
-## Zone intranet ( 172.16.0.0/24)
+## Zone intranet ( 172.17.0.0/24)
 
-172.16.0.2 : Resolveur
+172.17.0.1 : DB
 
-172.16.0.3 : SOA
+172.17.0.2 : Resolveur
 
-172.16.0.4 : WEB ERP
+172.17.0.3 : SOA
 
-172.16.0.5 : DB
+172.17.0.4 : FTP
 
-## Zone DMZ ( 172.16.1.0/24)
+## Zone DMZ ( 172.17.1.0/24)
 
-172.16.1.2 : SOA
+172.17.0.9 : VOIP
 
-172.16.1.3 : WEB WWW
+172.17.0.10 : WEB B2B
 
-172.16.1.4 : WEB B2B
+172.17.1.11 : WEB WWW
 
-172.16.1.5 : VOIP
+172.17.0.12 : SOA
 
-172.16.1.6 : MAIL
+172.17.0.13 : MAIL
 
 # Schéma du prototype
 

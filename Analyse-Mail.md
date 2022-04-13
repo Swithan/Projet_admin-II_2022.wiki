@@ -30,6 +30,8 @@
 
 Nous avons décidé d'opter pour Postfix pour le MUA et MTA associé à Dovecot. Le principal point fort de Postfix est qu'il est très orienté sécurité. Pour Dovecot, la sécurité est également un point fort. En plus de cela, Dovecot et Postfix sont facilement mis ensemble.
 
+Schéma et justification : [Schéma réseau](https://github.com/Swithan/Projet_admin-II_2022/wiki/Sch%C3%A9ma-r%C3%A9seau#mail)
+
 ## Eléments de configuration
 
 - [ ] S'assurer de la configuration DNS

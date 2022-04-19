@@ -12,6 +12,10 @@ Le fichier de zone sert à définir les records de toute la zone. Pour chaque se
 
 Ce fichier comprends toutes les commandes exécutées pour créer l'image Docker. Si un changement est apporté aux fichiers ci-dessus, une nouvelle image doit être créée sur base de ce fichier. 
 
+- docker-compose.yaml : Fichier Compose de Docker
+
+Un fichier docker-compose permet de faciliter la construction d'une image Docker. Le fichier contient le nom, les références vers le Dockerfile et les autres fichiers nécessaires à la création de l'image Docker, les ports utilisés ou encore l'adresse interne attribuée au conteneur. 
+
 # Maintenance
 
 ## Mise à jour

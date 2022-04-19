@@ -16,6 +16,40 @@ Ce fichier comprends toutes les commandes exécutées pour créer l'image Docker
 
 ## Mise à jour
 
+### Ajouter ou supprimer des records pour l2-6.ephec-ti.be
+
+Cloner le GitHub
+
+    Git clone https://github.com/Swithan/Projet_admin-II_2022.git
+
+Modifier le fichier l2-6.ephec-ti.be comme souhaité
+
+Mettre a jour l'image Docker
+
+    docker build -t "groupe7l2/admin2:dns_externe"
+    docker push "groupe7l2/admin2:dns_externe"
+
+Sur le serveur : 
+
+Arrêter et supprimer les conteneurs qui utilisent l'image modifiée
+
+    # récupérer l'ID du conteneur
+    docker ps
+    
+    # Arrêter le conteneur
+    docker stop <container_ID>
+
+    # Supprimer le conteneur
+    docker rm <container_ID>
+
+Télécharger l'image sur le serveur
+
+    docker pull groupe7l2/admin2:dns_externe
+
+Créer un conteneur sur le serveur
+
+    docker run groupe7l2/admin2:dns_externe
+
 
 
 TODO : Liste des commandes avec explication de chaque étape
@@ -29,6 +63,23 @@ TODO : Liste des commandes avec explication de chaque étape
 ## Collecte d'information
 
 En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
+
+- SOA
+
+    dig -t SOA l2-6.ephec-ti.be
+
+- Web
+
+    dig www.l2-6.ephec-ti.be
+    dig b2b.l2-6.ephec-ti.be
+
+- Mail
+
+    dig -t MX l2-6.ephec-ti.be
+
+- VoIP
+
+    dig -t SRV l2-6.ephec-ti.be
 
 TODO : Liste des endroit ou trouver les informations (fichiers de log, procédure de test, ...)
 

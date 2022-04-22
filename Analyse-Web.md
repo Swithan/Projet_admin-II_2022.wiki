@@ -91,7 +91,7 @@ Pour le site B2B:
 - [ ] Créer le fichier de configuration Docker pour MySQL
 - [ ] Déployer la base de données sur le serveur adéquat
 
-## Sources
+# Sources
 
 [1] : Ankush, Geekflare, "7 serveurs Web Open Source pour les petits et grands sites", 29 janvier 2022, https://geekflare.com/fr/open-source-web-servers/, Consulté le 8 avril 2022
 

@@ -18,11 +18,8 @@ Le projet nécessite pour cela d'un serveur DNS (Domain Name Server) afin de fou
 - DJBDNS: La suite logicielle djbdns est une implémentation du protocole DNS faite par Daniel J. Bernstein à la suite de sa frustration envers les failles de sécurité de BIND. D'après une analyse faite en 2004, tinydns (la partie serveur), est le second servant le plus de domaines, bien que troisième concernant son utilisation.Le 28 décembre 2007, Bernstein verse le code de djbdns dans le domaine public afin de ne pas entrer en conflit avec les licences libres. Cela a ainsi permis l'apparition de forks, dont l'un des plus notable est dbndns, du projet debian.[3]
 
 
-[source: https://alternativeto.net/software/bind/]
-[source: https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/]
 
-## Comparatif 
-[6][7]
+## Comparatif [6][7]
 
 |   DNS   | mode autoritaire | récursivité | cache | DNSSEC | IPV6 | software gratuit | interface |
 |---------|------------------|-------------|-------|--------|------|------------------|-----------|
@@ -50,11 +47,11 @@ configuration : https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bin
 
 # Bibliographie
 
-[1] https://fr.wikipedia.org/wiki/BIND
-[2] https://dbpedia.org/page/Pdnsd
-[3] https://fr.wikipedia.org/wiki/Djbdns
-[4] https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur-dns/#:~:text=Serveur%20DNS%20autoritaire%20%3A%20un%20serveur,un%20serveur%20autoritaire%20au%20minimum.
-[5] https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
-[6] https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
-[7] http://linuxmafia.com/faq/Network_Other/dns-servers.html
+- [1] https://fr.wikipedia.org/wiki/BIND
+- [2] https://dbpedia.org/page/Pdnsd
+- [3] https://fr.wikipedia.org/wiki/Djbdns
+- [4] https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur--dns/#:~:text=Serveur%20DNS%20autoritaire%20%3A%20un%20serveur,un%20serveur%20autoritaire%20au%20minimum.
+- [5] https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
+- [6] https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
+- [7] http://linuxmafia.com/faq/Network_Other/dns-servers.html
 

@@ -7,7 +7,7 @@
 
 ## _Besoins techniques_
 
-_Pour répondre aux besoins fonctionnels, 2 serveurs web sont nécessaires. Le premier servira a rendre le site vitrine accessible. Le second devra être lié à une base de données afin d'afficher du contenu dynamique. Chacun de ces services devra également être disponible au travers d'une délégation DNS. Un record adéquat devra donc également être ajouté au services DNS externe et interne._
+_Pour répondre aux besoins fonctionnels, 2 serveurs web sont nécessaires. Le premier servira à rendre le site vitrine accessible. Le second devra être lié à une base de données afin d'afficher du contenu dynamique. Chacun de ces services devra également être disponible au travers d'une délégation DNS. Un record adéquat devra donc également être ajouté au services DNS externe et interne._
 # Solutions
 
 - Apache

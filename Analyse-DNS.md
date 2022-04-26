@@ -19,7 +19,8 @@ Le projet nécessite pour cela d'un serveur DNS (Domain Name Server) afin de fou
 - PowerDNS: PowerDNS is a DNS Server that runs on most Unix derivatives. PowerDNS features a large number of different backends ranging from simple BIND style zonefiles to relational databases and load balancing/failover algorithms. A DNS recursor is also included as a separate program.
 - DNSAgent: Features: - Use regular expression to match the domain name. - Both IPv4 and IPv6 are supported. - Support non-standard listening port (ports other than 53). - It's possible to use DNSPod HttpDNS protocal to query for A record.
 
-source: https://alternativeto.net/software/bind/
+[source: https://alternativeto.net/software/bind/]
+[source: https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/]
 
 ## Comparatif
 
@@ -29,7 +30,16 @@ source: https://alternativeto.net/software/bind/
 | PDNSD   | capacité limitée |     oui     |  oui  |  non   |oui   |oui               |Ligne de commande et pdnsd-ctl programme|
 | DJBDNS  |    oui           |     oui     |  oui  |prise en charge incomplète|prise en charge incomplète| oui |Ligne de commande et internet|
 
+mode autoritaire: un serveur est appelé autoritaire car il sauvegarde des informations sécurisées qui concernent une zone particulière de l’espace de noms de domaine dans sa base de données DNS. 
 
+récursivité: Une recherche DNS récursive est l'endroit où un serveur DNS communique avec plusieurs autres serveurs DNS pour rechercher une adresse IP et la renvoyer au client. Cette recherche est différente d'une requête DNS itérative, où le client communique directement avec chaque serveur DNS impliqué dans la recherche. 
+
+DNSSEC: Domain Name System Security Extensions
+
+[source: https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/]
+[source: https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur-dns/]
+[source: https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/]
+[source: http://linuxmafia.com/faq/Network_Other/dns-servers.html]
 
 ## Choix et justification
 

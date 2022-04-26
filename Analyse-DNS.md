@@ -1,6 +1,11 @@
+# Besoins fonctionnels
+
+Le client, l’entreprise WoodyToys, a besoin d'un nom de domaine afin que les clients puissent accéder au site web via l'adresse http://www.woodytoys.be/
+
+
 # Besoins techniques
 
-Le projet nécessite un serveur DNS (Domain Name Server) afin de fournir un nom de domaine accessible par les utilisateurs sur internet: 
+Le projet nécessite pour cela d'un serveur DNS (Domain Name Server) afin de fournir un nom de domaine accessible par les utilisateurs sur internet: 
 - portail web public : www.woodytoys.be
 - site de vente en ligne réservé aux revendeurs  : www.b2b.woodytoys.be
 
@@ -23,6 +28,8 @@ source: https://alternativeto.net/software/bind/
 | BIND    |    oui           |     oui     |  oui  |  oui   |oui   |oui               |Ligne de commande sur internet|
 | PDNSD   | capacité limitée |     oui     |  oui  |  non   |oui   |oui               |Ligne de commande et pdnsd-ctl programme|
 | DJBDNS  |    oui           |     oui     |  oui  |prise en charge incomplète|prise en charge incomplète| oui |Ligne de commande et internet|
+
+
 
 ## Choix et justification
 

@@ -24,4 +24,4 @@ Pour le site B2B, une base de données est nécessaire. Pour en assurer la sécu
 
 ## Mail
 
-Le service mail comporte un serveur SMTP ainsi qu'un serveur POP/IMAP. Ces deux serveurs doivent être accessibles depuis l'extérieur afin de recevoir des mails de personnes externes. 
+Le service mail comporte un serveur SMTP ainsi qu'un serveur POP/IMAP. Le serveur SMTP (Postfix) doit être accessible depuis l'extérieur afin de recevoir des mails de personnes externes et le serveur POP/IMAP (Dovecot) pour garantir l'accès aux mails pour les employés, même lorsqu'ils ne sont pas présent à l'entreprise (MAA).

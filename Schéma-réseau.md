@@ -10,7 +10,7 @@ _La zone interne comportera 4 services uniques. Il faut donc au minimum 4 adress
 
 - _DMZ_
 
-_La DMZ comporte 5 services différents. Il faut donc un total de 7 adresses dans le sous réseau, adresse de broadcast et du préfix du sous réseau compris. Tout comme pour le réseau interne, un marge est prévue en cas de modification de l'infrastructure du réseau, mais l'objectif reste de limiter le nombre d'adresses disponibles pour des raisons de performances._
+_La DMZ comporte 5 services différents. Il faut donc un total de 7 adresses dans le sous réseau, adresse de broadcast et du préfix du sous réseau compris. Tout comme pour le réseau interne, une marge est prévue en cas de modification de l'infrastructure du réseau, mais l'objectif reste de limiter le nombre d'adresses disponibles pour des raisons de performances._
 
 - _LAN_
 

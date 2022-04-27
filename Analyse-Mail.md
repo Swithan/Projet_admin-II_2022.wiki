@@ -26,7 +26,7 @@ Pour répondre aux besoins, un service mail doit être mit en place. Ce service 
 
 ### MAA et MDA
 
-- Dovecot : Le serveur POP/IMAP Dovecot est conçu pour Unix et est très utilisé. [2] [4]
+- Dovecot : Le serveur POP/IMAP Dovecot est conçu pour Unix et est très utilisé. Dovecot gère l'indexation des mails et est compatible avec plusieurs mailboxes nativement (maildir, mbox et dbox). [2] [4]
 - Procmail : Procmail est un serveur POP/IMAP moins répandu. Il n'est plus maintenu depuis 2001 mais propose un filtrage des mails entrant. [2] [4]
 
 ## Comparatif
@@ -37,15 +37,16 @@ Pour répondre aux besoins, un service mail doit être mit en place. Ce service 
 | Sendmail| ✅ | ➖ | Flexible, léger | Sécurité légère, pas évident a configurer |
 |   Exim  | ✅ | ➖ | Flexible, bien documenté | Gestion de mail-queue peut-être compliqué |
 | Procmail| ➖ | ✅ | Très répandu, utilisation facile | Pas maintenu |
-| Dovecot | ➖ | ✅ | Documentation, facilité, sécurité |  |
+| Dovecot | ➖ | ✅ | Documentation, indexation des mails |  |
 
 ## Choix et justification
 
-Nous avons décidé d'opter pour Postfix pour le MSA et MTA associé à Dovecot en tant que MDA et MAA. Le principal point fort de Postfix est qu'il est très orienté sécurité. Pour Dovecot, la sécurité est également un point fort. En plus de cela, Dovecot et Postfix sont facilement mis ensemble.
+Nous avons décidé d'opter pour Postfix pour le MSA et MTA associé à Dovecot en tant que MDA et MAA. Le principal point fort de Postfix est qu'il est très orienté sécurité. Postfix a aussi l'avantage d'être modulaire et très populaire.
+Pour Dovecot, le choix semble facile. Tout d'abord pour sa compatibilité avec Postfix et la possibilité d'indexer les mails. En plus de cela, Procmail n'est plus maintenu depuis 2001.
 
 Schéma et justification : [Schéma réseau](https://github.com/Swithan/Projet_admin-II_2022/wiki/Sch%C3%A9ma-r%C3%A9seau#mail)
 
-## Eléments de configuration
+## Eléments de configuration [6]
 
 - [ ] S'assurer de la configuration DNS
 - [ ] Installer de Postfix et Dovecot
@@ -62,6 +63,3 @@ Schéma et justification : [Schéma réseau](https://github.com/Swithan/Projet_a
 4. https://www.slant.co/versus/5007/5008/~dovecot-lda_vs_procmail, 29 mars 2022
 5. Elvis Plesky, Plesk, Postfix vs Sendmail vs Exim, 25 juin 2021, https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/, 29 mars 2022
 6. Technical Matters, IONOS, Set up a Postfix mail server with Dovecot and Squirrelmail on Ubuntu 16.04, 05 juillet 2021, https://www.ionos.com/digitalguide/e-mail/technical-matters/set-up-a-postfix-mail-server-with-dovecot-and-squirrelmail-on-ubuntu/, 29 mars 2022
-
-
-https://www.plesk.com/wiki/dovecot/

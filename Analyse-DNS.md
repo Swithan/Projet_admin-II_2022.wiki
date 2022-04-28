@@ -36,7 +36,7 @@ DNSSEC: Domain Name System Security Extensions
 
 ## Choix et justification
 
-Nous avons opté pour BIND car il convient à nos besoins, il est open source donc gratuit, c'est le plus répandu (80% environ), il est très stable et a une énorme communauté ce qui en fait un des mieux documenté. il est sécurisé grâce à sa prise en charge du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il peut jouer le rôle de serveur autoritaire mais également de résolveur. 
+Nous avons opté pour BIND car il convient à nos besoins, il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web [8]), il est très stable et a une énorme communauté ce qui en fait un des mieux documenté. il est sécurisé grâce à sa prise en charge du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il peut jouer le rôle de serveur autoritaire mais également de résolveur. 
 
 ## Eléments de configuration
 
@@ -55,4 +55,4 @@ configuration : https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bin
 - [5] https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
 - [6] https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
 - [7] http://linuxmafia.com/faq/Network_Other/dns-servers.html
-
+- [8] http://mydns.bboy.net./survey/

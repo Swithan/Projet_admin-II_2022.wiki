@@ -43,9 +43,9 @@ Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse 
 
 ### installation de bind9:
 
-yum install –y bind*
+[] yum install –y bind*
 
-configuration : https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/
+[] configuration : https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/
 
 # Bibliographie
 

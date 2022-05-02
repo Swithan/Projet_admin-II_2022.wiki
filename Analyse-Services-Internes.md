@@ -43,12 +43,12 @@ Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes
 [L'implantation des différents services internes est représentée dans le schéma suivant](https://github.com/Swithan/Projet_admin-II_2022/wiki/Sch%C3%A9ma-r%C3%A9seau)
 
 ## Eléments de configuration
- - [ ] : Installer et Configurer le DockerFile 
+ - [ ] : Créer le fichier de configuration Docker
  - [X] : Fichier de zone ( SOA INTERNE )
  - [X] : Resolveur
- - [ ] : DB
+ - [ ] : Mettre en place la DB
  - [ ] : Créer les postes Employés
- - [ ] : Serveur FTP
+ - [ ] : Mettre en place le serveur FTP
  - [ ] : Tester les services
 
 ## Sources 

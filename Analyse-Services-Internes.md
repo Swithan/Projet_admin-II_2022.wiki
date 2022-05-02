@@ -43,17 +43,25 @@ Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes
 Le réseau de l'entreprise WoodyToys est divisé en plusieurs Zones protégées par un Pare-feu, dans chacunes des zones on retrouve des éléments physiques/Lieux de l'entreprise ( [voir plan d'adressage](https://github.com/Swithan/Projet_admin-II_2022/wiki/Analyse-Services-Internes#plan-dadressage) ) : 
 
 * DMZ
-  * Contient tous les services accessibles via l'extérieur ( SOA_ext, WEB_ext(www & b2b), MAIL, VOIP )
+  * Contient tous les services accessibles via l'extérieur ( SOA_ext, WEB_www, WEB_b2b), MAIL, VOIP )
+<br>Il faut donc un total de 7 adresses dans le sous réseau, adresse de broadcast et du préfix du sous réseau compris. Tout comme pour le réseau interne, une marge est prévue en cas de modification de l'infrastructure du réseau, mais l'objectif reste de limiter le nombre d'adresses disponibles pour des raisons de performances.
+  * Les sites web public doivent être disponibles aux employés de l'entreprise mais aussi aux personnes externes. Pour la sécurité, les sites doivent donc être dans la zone DMZ pour être accessible pour les externes sans compromettre les services internes de l'entreprise.
+
+<br>Pour le site B2B, une base de données est nécessaire. Pour en assurer la sécurité, celle-ci devra être placée dans la zone interne/trusted. Seules les requêtes autorisées depuis le site web pourront y accéder.
+  * Le service mail comporte un serveur SMTP ainsi qu'un serveur POP/IMAP. Le serveur SMTP (Postfix) doit être accessible depuis l'extérieur afin de recevoir des mails de personnes externes et le serveur POP/IMAP (Dovecot) pour garantir l'accès aux mails pour les employés, même lorsqu'ils ne sont pas présent à l'entreprise (MAA).
 * Trusted zone
   * Contient tous les services accessibles via l'intérieur ( SOA_int, CLOUD_int, DB, RESOLVEUR )
-* ATELIER
-  * Contient l'atelier de production
-* Hangar
-  * Contient l'hangar
-* Bureaux
-  * Comprend la comptabilité et les commerciaux
-* DIRECTION
-  * Comprend la direction et le secrétariat
+<br>Il faut donc au minimum 4 adresses disponibles dans le sous réseau en plus des adresses de préfix du sous-réseau et de broadcast. Pour optimiser le réseau, il est préférable d'utiliser un sous-réseau le plus petit possible. C'est la raison pour laquelle nous avons choisi un masque de /28. Ce masque offre 14 adresses disponibles, ce qui laisse également de la marge en cas de nécessité d'ajout d'un ou plusieurs service(s).
+* Lan
+Étant donné que nous savons pas combien de personnes doivent pouvoir accéder au réseau, un pool de 254 adresses est disponible pour chaque zone de l'entreprise :
+  * ATELIER
+    * Contient l'atelier de production
+  * Hangar
+    * Contient l'hangar
+  * Bureaux
+    * Comprend la comptabilité et les commerciaux
+  * DIRECTION
+    * Comprend la direction et le secrétariat
 
 Le détail du réseau de l'entreprise se trouve sur le schéma ci dessous.
 

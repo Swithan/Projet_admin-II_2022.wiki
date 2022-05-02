@@ -17,6 +17,9 @@ TODO : Résumé comparatif (idéalement un tableau)
 
 ## Choix et justification
 
+## Sources
+* [https://doc.ubuntu-fr.org/asterisk](https://doc.ubuntu-fr.org/asterisk)
+
 TODO : Donner la solution choisie et ses raisons
 
 ## Eléments de configuration

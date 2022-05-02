@@ -13,27 +13,27 @@ Cette architecture implique plus de maintenance du fait que le réseau repose su
 
 # Subnets:
 
-## Zone intranet ( 172.17.0.0/24)
+## Zone intranet ( 172.17.0.0/28)
 
 172.17.0.1 : DB
 
 172.17.0.2 : Resolveur
 
-172.17.0.3 : SOA
+172.17.0.3 : SOA Interne
 
 172.17.0.4 : FTP
 
-## Zone DMZ ( 172.17.1.0/24)
+## Zone DMZ ( 172.17.0.16/28)
 
-172.17.0.9 : VOIP
+172.17.0.17 : SOA Externe
 
-172.17.0.10 : WEB B2B
+172.17.0.18 : WEB B2B
 
-172.17.1.11 : WEB WWW
+172.17.0.19 : WEB WWW
 
-172.17.0.12 : SOA
+172.17.0.20 : MAIL
 
-172.17.0.13 : MAIL
+172.17.0.21 : VOIP
 
 # Schéma du prototype
 

@@ -57,7 +57,7 @@ Le réseau de l'entreprise WoodyToys est divisé en plusieurs Zones protégées 
 
 Le détail du réseau de l'entreprise se trouve sur le schéma ci dessous.
 
-![schéma réseau Woodytoys](https://github.com/Swithan/Projet_admin-II_2022/blob/SERVICES-INTERNES/Images%20wiki/Woodytoys-sch%C3%A9ma-r%C3%A9seau.png)
+![schéma réseau Woodytoys](https://github.com/Swithan/Projet_admin-II_2022/blob/SERVICES-INTERNES/Images%20wiki/Woodytoys%20sch%C3%A9ma%20r%C3%A9seau.png)
 
 ### Plan D'adressage
 

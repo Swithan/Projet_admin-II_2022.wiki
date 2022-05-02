@@ -44,8 +44,8 @@ Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes
 
 ## Eléments de configuration
  - [ ] : Créer le fichier de configuration Docker
- - [X] : Fichier de zone ( SOA INTERNE )
- - [X] : Resolveur
+ - [X] : Configurer le fichier de zone ( SOA INTERNE )
+ - [X] : Configurer le Resolveur
  - [ ] : Mettre en place la DB
  - [ ] : Créer les postes Employés
  - [ ] : Mettre en place le serveur FTP

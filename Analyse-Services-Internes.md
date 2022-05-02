@@ -1,5 +1,3 @@
-TODO : faire la même chose pour chaque service interne
-
 # Besoins techniques
 
 Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement interne de l'entreprise, celle-ci à besoin :

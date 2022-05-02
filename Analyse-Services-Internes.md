@@ -2,11 +2,11 @@
 
 Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement interne de l'entreprise, celle-ci à besoin :
 
-1.  Un serveur SOA INTERNE en zone INTRANET
-2.  Un serveur Résolveur en zone INTRANET
-3.  Un serveur Base de Données
+1.  Un serveur SOA INTERNE en Trusted zone
+2.  Un serveur Résolveur en Trusted zone
+3.  Un serveur Base de Données en Trusted zone
 4.  Une Gestion des postes Employers
-5.  Un cloud interne 
+5.  Un cloud interne en Trusted zone
 
 # Solutions
 

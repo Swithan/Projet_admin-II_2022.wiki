@@ -1,4 +1,16 @@
-![Woodytoys](https://user-images.githubusercontent.com/56077782/164729544-c81d5170-c49d-4859-9b29-67407f45e3a1.png)
+Le réseau de l'entreprise WoodyToys est divisé en plusieurs Zones protégées par un Pare-feu, dans chacunes des zones on retrouve des éléments physiques/Lieux de l'entreprise ( [voir plan d'adressage](https://github.com/Swithan/Projet_admin-II_2022/wiki/Analyse-Services-Internes#plan-dadressage) ) : 
+
+![Woodytoys](https://github.com/Swithan/Projet_admin-II_2022/blob/SERVICES-INTERNES/Images%20wiki/Woodytoys%20sch%C3%A9ma%20r%C3%A9seau.png)
+
+# Plan D'adressage
+
+| Physique                            | Zone                | IP                                   |
+|-------------------------------------|---------------------|--------------------------------------|
+| - Direction<br>- Secrétariat        | Direction           | 172.17.1.0 /24                      |
+| - Atelier de production             | Atelier             | 172.17.2.0 /24                      |
+| - Hangar                            | Hangar              | 172.17.3.0 /24                      |
+| - Comptabilité<br>- Commerciaux     | Bureaux             | 172.17.4.0 /24                      |
+| - Serveurs                          | - Zone trusted<br>- DMZ | - 172.17.0.0/28<br>- 172.17.0.16 /28 |
 
 # Justifications 
 

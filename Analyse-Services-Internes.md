@@ -4,10 +4,9 @@ Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement inte
 
 1.  Un serveur SOA INTERNE en zone INTRANET
 2.  Un serveur Résolveur en zone INTRANET
-3.  Un serveur Web pour l'ERP
-4.  Un serveur Base de Données
-5.  Une Gestion des postes Employers
-6.  Un cloud interne 
+3.  Un serveur Base de Données
+4.  Une Gestion des postes Employers
+5.  Un cloud interne 
 
 # Solutions
 
@@ -15,9 +14,6 @@ Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement inte
 
 1. ### DNS
 L'entreprise à besoin d'un serveur SOA INTERNE ainsi que d'un résolveur, pour mettre en place ces deux serveurs nous allons utiliser BIND9.
-
-2. ### Web
-L'entreprise à besoin d'un serveur WEB pour héberger son ERP, pour mettre en place ce serveur nous allons utiliser Apache.
 
 3. ### Base de Données
 L'entreprise à besoin d'un serveur DB, nous allons utiliser le SGBDR "MySQL"
@@ -28,9 +24,6 @@ L'entreprise à besoin d'un serveur FTP, nous allons utiliser vsftpd.
 ## Comparatif
 1. ### DNS
 Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du DNS ](https://github.com/Swithan/Projet_admin-II_2022/wiki/Analyse-DNS).
-
-2. ### Web
-Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du Web](https://github.com/Swithan/Projet_admin-II_2022/wiki/Analyse-Web)
 
 3. ### Base de Données
 * MYSQL
@@ -52,7 +45,6 @@ Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes
  - [ ] : Fichier de zone ( SOA INTERNE )
  - [ ] : Resolveur
  - [ ] : DB
- - [ ] : WEB ERP
  - [ ] : Créer les postes Employers
  - [ ] : Serveur FTP
  - [ ] : Tester les services

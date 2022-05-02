@@ -16,6 +16,11 @@ Le projet nécessite pour cela d'un serveur DNS (Domain Name Server) afin de fou
 - BIND: est le serveur DNS le plus utilisé sur Internet (79 % des serveurs en 2008)[9], spécialement sur les systèmes de type UNIX et est devenu de facto un standard. IL est recommandé pour les métiers Direction & Management et est couramment utilisé par des PME et TPE.[1]
 - PDNSD: est un serveur proxy DNS de mise en cache créé à l'origine par Thomas Moestl et actuellement géré par Paul Rombouts. pdnsd est configurable par un fichier de configuration ou en utilisant le programme pdns-ctl fourni avec le paquet.[2]
 - DJBDNS: La suite logicielle djbdns est une implémentation du protocole DNS faite par Daniel J. Bernstein à la suite de sa frustration envers les failles de sécurité de BIND. D'après une analyse faite en 2004, tinydns (la partie serveur), est le second servant le plus de domaines, bien que troisième concernant son utilisation.Le 28 décembre 2007, Bernstein verse le code de djbdns dans le domaine public afin de ne pas entrer en conflit avec les licences libres. Cela a ainsi permis l'apparition de forks, dont l'un des plus notable est dbndns, du projet debian.[3]
+- Google Public DNS: entièrement gratuit et très rapide, il est l'un des serveurs les plus connus car il est géré par Google une des plus grosses entreprises au monde. En revanche les protections de la vie privée ne sont pas aussi bonnes que celles d’autres services.  Il enregistre deux séries de journaux d’informations sur l’utilisateur. Ses journaux permanents ne contiennent aucune information permettant d’identifier personnellement l’utilisateur ou de connaître son adresse IP. Pendant les deux premières semaines, il conserve les données avec les détails de localisation se limitant à la ville. Après deux semaines, il enregistre de façon permanente un petit échantillon aléatoire de ces données et supprime le reste. Google Public DNS s’adresse plutôt aux utilisateurs avancés qu’au grand public. [11]
+- OpenDNS: OpenDNS est l’un des services DNS les plus anciens, ayant été mis en ligne à partir de 2005 et appartient à présent à Cisco. Ce service est rapide et inclut le blocage des sites de phishing, ainsi que le filtrage optionnel du contenu pour adulte. Il propose des offres gratuites et payantes. Tout comme avec Google Public DNS, ses protections de la vie privée sont amoindries par le fait qu’il enregistre vos requêtes DNS et les adresses IP des appareils que vous utilisez.[12]
+- Cloudflare DNS: Il est un des services DNS les plus récents mais qui est rapidement devenu l’un des plus populaires. L’accent est mis ici sur les éléments de base les plus importants : la vitesse et la confidentialité. Il ne vous protège pas des sites de phishing ou autres. Vous devrez vous procurer votre propre logiciel anti-malwares pour cela.[11]
+- DNSWatch: DNS.Watch est un plus petit fournisseur de DNS se concentrant sur la protection de la vie privée. Contrairement à la plupart des fournisseurs de DNS, il n’enregistre pas vos requêtes DNS. Cela signifie que le rapport de vos activités n’est pas utilisé à des fins commerciales, vendu à d’autres entreprises ou transmis à des agences d’espionnage. DNS.Watch enregistre cependant quelques données anonymes qui ne sont pas associées à des utilisateurs en particulier. Il utilise ces données pour les « statistiques et la recherche sur la sécurité. »[11] De plus, DNS.Watch prend en charge le protocole DNSSEC. Ce système est utilisé par de nombreux sites afin de s’assurer que les données que vous recevez proviennent légitimement du vrai site et non pas d’un domaine détourné ou autre supercherie. Le DNSSEC ne maintient pas vos requêtes DNS privées mais peut vous empêcher de fournir des informations privées à de faux sites web.
+Au-delà de son accent sur la confidentialité, DNS.Watch est rapide et croit en la neutralité du DNS. Cela veut dire qu’il ne ralentit pas vos activités Internet et ne censurera pas vos requêtes DNS pour bloquer les sites qu’il n’aime pas.
 
 
 
@@ -36,8 +41,17 @@ DNSSEC: Domain Name System Security Extensions
 
 ## Choix et justification
 
-Nous avons opté pour BIND car il convient à nos besoins, il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]), il est très stable et a une énorme communauté ce qui en fait un des mieux documenté. il est sécurisé grâce à sa prise en charge du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il peut jouer le rôle de serveur autoritaire mais également de résolveur. 
+Nous avons opté pour BIND car il convient à nos besoins, il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]), il est très stable et a une énorme communauté ce qui en fait un des mieux documenté. il est sécurisé grâce à sa prise en charge du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il peut jouer le rôle de serveur autoritaire mais également de résolveur. Il propose des APIs afin de s’intégrer à d’autres applications informatiques. Ces intégrations permettent par exemple de se connecter à une base de données, d’échanger des données, ou bien encore de synchroniser des fichiers entre plusieurs programmes informatiques via une extension, un plugin, ou une API. Logiciel en mode SaaS, BIND9 est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
 Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse IP à l'origine de la requête.[10]
+Voici la liste des principaux avantages: [13]
+– 1&1 Certificat SSL
+– Protection DDoS
+– Optimisation pour les moteurs de recherche
+– Réseaux sociaux
+– 1&1 WebStat
+– Gestion des réseaux sociaux
+– Moteur de recherche
+– Recherche avancée 
 
 ## Eléments de configuration
 
@@ -59,3 +73,6 @@ Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse 
 - [8] http://mydns.bboy.net./survey/
 - [9] https://books.google.fr/books?id=0yOzQrMYLJQC&pg=PA73&dq=%22slightly+over+79+percent+of+DNS+servers+use+BIND%22#v=onepage&q=%22slightly%20over%2079%20percent%20of%20DNS%20servers%20use%20BIND%22&f=false
 - [10] https://fr.wikipedia.org/wiki/BIND#cite_note-Geocasting-18
+- [11] Google Public DNS s’adresse plutôt aux utilisateurs avancés qu’au grand public
+- [12] https://www.techradar.com/news/best-dns-server
+- [13] https://www.logiciels.pro/logiciel-saas/bind9/

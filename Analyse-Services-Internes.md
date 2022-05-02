@@ -40,8 +40,17 @@ Fork open source communautaire de MySQL, conçu comme un remplacement de MySQL a
 Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes de type UNIX. Il supporte IPv6 , TLS et FTPS.
 
 ## Schéma réseau
-
+Le réseau de l'entreprise WoodyToys est divisé en plusieurs Zones protégées par un Pare-feu, dans chacunes des zones on retrouve des éléments physiques/Lieux de l'entreprise ([voir plan d'adressage](### Plan D'adressage) )
 ![schéma réseau Woodytoys](https://github.com/Swithan/Projet_admin-II_2022/blob/SERVICES-INTERNES/Images%20wiki/Woodytoys-sch%C3%A9ma-r%C3%A9seau.png)
+
+### Plan D'adressage
+
+| Physique                            | Zone                | IP                                   |
+|-------------------------------------|---------------------|--------------------------------------|
+| - Direction<br>- Secrétariat        | Direction           | 192.168.0.0 /24                      |
+| - Comptabilité<br>- Commerciaux     | Administratif       | 192.168.1.0 /24                      |
+| - Hangar<br>- Atelier de production | Atelier             | 192.168.2.0 /24                      |
+| - Serveurs                          | - DMZ<br>- INTRANET | - 172.16.1.0 /24<br>- 172.16.0.0 /24 |
 
 ## Eléments de configuration
  - [ ] : Installer et Configurer Apache ( DockerFile )

@@ -12,7 +12,7 @@ Afin d'assurer toutes les fonctionnalités permettant le bon fonctionnement inte
 
 ## Description des solutions
 
-1. ### DNS
+1. ### SOA + Résolveur
 L'entreprise à besoin d'un serveur SOA INTERNE ainsi que d'un résolveur, pour mettre en place ces deux serveurs nous allons utiliser BIND9.
 
 3. ### Base de Données
@@ -22,7 +22,7 @@ L'entreprise à besoin d'un serveur DB, nous allons utiliser le SGBDR "MySQL"
 L'entreprise à besoin d'un serveur FTP, nous allons utiliser vsftpd.
 
 ## Comparatif
-1. ### DNS
+1. ### SOA + Résolveur
 Une description et une comparaisons des autres solutions est disponible dans la section [Analyse du DNS ](https://github.com/Swithan/Projet_admin-II_2022/wiki/Analyse-DNS).
 
 3. ### Base de Données
@@ -39,11 +39,14 @@ Fork open source communautaire de MySQL, conçu comme un remplacement de MySQL a
 * VSFTPD
 Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes de type UNIX. Il supporte IPv6 , TLS et FTPS.
 
+## Schéma réseau
+
+![schéma réseau Woodytoys](https://github.com/Swithan/Projet_admin-II_2022/blob/SERVICES-INTERNES/Images%20wiki/Woodytoys-sch%C3%A9ma-r%C3%A9seau.png)
 
 ## Eléments de configuration
  - [ ] : Installer et Configurer Apache ( DockerFile )
- - [ ] : Fichier de zone ( SOA INTERNE )
- - [ ] : Resolveur
+ - [X] : Fichier de zone ( SOA INTERNE )
+ - [X] : Resolveur
  - [ ] : DB
  - [ ] : Créer les postes Employers
  - [ ] : Serveur FTP

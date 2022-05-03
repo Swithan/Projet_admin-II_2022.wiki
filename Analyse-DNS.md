@@ -53,6 +53,7 @@ Logiciel en mode SaaS, BIND9 est donc compatible avec la plupart des systèmes d
 Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse IP à l'origine de la requête.[10]
 
 Voici la liste des principaux avantages: [13]
+
 – 1&1 Certificat SSL
 – Protection DDoS
 – Optimisation pour les moteurs de recherche

@@ -21,7 +21,7 @@ Le serveur de nom de racine sert à rediriger vers les serveurs correspondants a
 Le serveur de nom TLD ou serveur intermédiaire est celui qui prend le relais après les deux précédemment cités. Le serveur TLD conserve toutes les adresses IP qui partagent la même extension. Avec la participation des serveurs précédents, il pointe la requête de l’utilisateur vers le serveur faisant autorité.
 
 ### Le serveur DNS faisant autorité: 
-Le serveur faisant autorité est celui qui donne l’information exacte recherchée par l’utilisateur qui a saisi un nom de domaine. C’est en effet ce serveur DNS qui stocke les données qui sont par la suite récupérées par le protocole DNS. Le serveur DNS faisant autorité constitue la dernière étape du long parcours que suit la requête avant la livraison de l’information à l’internaute ayant formulé ladite requête.
+Le serveur faisant autorité est celui qui donne l’information exacte recherchée par l’utilisateur qui a saisi un nom de domaine. C’est en effet ce serveur DNS qui stocke les données qui sont par la suite récupérées par le protocole DNS. Le serveur DNS faisant autorité constitue la dernière étape du long parcours que suit la requête avant la livraison de l’information à l’internaute ayant formulé ladite requête. [14]
 
 
 
@@ -111,3 +111,4 @@ Voici la liste des principaux avantages:  [13]
 - [11] Google Public DNS s’adresse plutôt aux utilisateurs avancés qu’au grand public
 - [12] https://www.techradar.com/news/best-dns-server
 - [13] https://www.logiciels.pro/logiciel-saas/bind9/
+- [14] https://www.geekeries.fr/quels-sont-les-differents-types-de-dns/

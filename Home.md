@@ -13,7 +13,7 @@ DockerHub : https://hub.docker.com/u/groupe7l2
 
 | Solution     | DNS | Web | Mail | Services Internes| VoIP | Prototype | 
 | ------------ |:---:|:---:|:----:|:----------------:| :---:|:---------:|
-| Analyse      | Charles | Nathan | Arnaud | Nathan | Arnaud | Charles |
+| Analyse      | Charles | Nathan | Nathan | Arnaud | Arnaud | Charles |
 | Configuration| Arnaud | Charles | Arnaud | Charles | Nathan | Nathan |
 | Documentation| Nathan | Arnaud | Nathan | Charles | Charles | Arnaud |
 | Sécurisation | Charles | Arnaud | Charles | Arnaud | Nathan | Nathan |

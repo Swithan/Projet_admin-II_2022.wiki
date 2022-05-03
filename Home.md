@@ -11,9 +11,9 @@ DockerHub : https://hub.docker.com/u/groupe7l2
 
 # Répartition des tâches
 
-| Solution     | DNS | Web | Mail | Services Internes| VoIP | Prototype | 
+| Solution     | DNS | Web | Services Internes | Mail | VoIP | Prototype | 
 | ------------ |:---:|:---:|:----:|:----------------:| :---:|:---------:|
-| Analyse      | Charles | Nathan | Nathan | Arnaud | Arnaud | Charles |
+| Analyse      | Charles | Nathan | Arnaud | Nathan | Arnaud | Charles |
 | Configuration| Arnaud | Charles | Arnaud | Charles | Nathan | Nathan |
 | Documentation| Nathan | Arnaud | Nathan | Charles | Charles | Arnaud |
 | Sécurisation | Charles | Arnaud | Charles | Arnaud | Nathan | Nathan |

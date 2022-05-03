@@ -63,11 +63,11 @@ Le serveur faisant autorité est celui qui donne l’information exacte recherch
 
 ## Choix et justification
 
-Nous avons opté pour **BIND** car il convient à nos besoins, il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]), il est très stable et a une énorme communauté ce qui en fait un des mieux documenté. 
+Nous avons opté pour **BIND** car il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]). 
 
 Il est sécurisé grâce à sa prise en charge du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il peut jouer le rôle de serveur autoritaire mais également de résolveur. Il propose des APIs afin de s’intégrer à d’autres applications informatiques. Ces intégrations permettent par exemple de se connecter à une base de données, d’échanger des données, ou bien encore de synchroniser des fichiers entre plusieurs programmes informatiques via une extension, un plugin, ou une API. 
 
-Logiciel en mode SaaS, BIND9 est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
+BIND9 est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
 Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse IP à l'origine de la requête.[10]
 
 Voici la liste des principaux avantages:  [13]

@@ -20,53 +20,62 @@ Un fichier docker-compose permet de faciliter la construction d'une image Docker
 
 ## Mise à jour
 
-### Ajouter ou supprimer des records pour l2-6.ephec-ti.be
+### Mettre à jour le serveur
 
-Cloner le GitHub
+sudo apt update  # récupère les mises à jour disponibles
+sudo apt upgrade # installe les mises à jour récupérées ci-dessus
 
-    Git clone https://github.com/Swithan/Projet_admin-II_2022.git
+### Ajouter des records DNS à la zone l2-6.ephec-ti.be
 
-Modifier le fichier l2-6.ephec-ti.be comme souhaité
+Dans le fichier ls-6.ephec-ti.be : 
+- Record pour un nouveau site web (xxxxxx.l2-6.ephec-ti.be) : 
+  xxxxxx      IN      CNAME     serverWeb
 
-Mettre a jour l'image Docker
+- Records pour un nouveau serveur mail (example@xxxxxx.l2-6.ephec-ti.be) : 
+  xxxxxx      IN      MX   10  newmail
+  newmail     IN      A        176.96.231.190
+  smtp        IN      CNAME    newmail
+  pop3        IN      CNAME    newmail
+  imap        IN      CNAME    newmail
 
-    docker build -t "groupe7l2/admin2:dns_externe"
-    docker push "groupe7l2/admin2:dns_externe"
+- Records pour un nouveau service VoIP (contact@xxxxxx.l2-6.ephec-ti.be) : 
+  sip2 		IN	    A	    176.96.231.190
+  _sip._udp	SRV     0       0       5061        sip2
+  _sip._tcp 	SRV     0       0       5061        sip2
 
-Sur le serveur : 
-
-Arrêter et supprimer les conteneurs qui utilisent l'image modifiée
-
-    # récupérer l'ID du conteneur
-    docker ps
-    
-    # Arrêter le conteneur
-    docker stop <container_ID>
-
-    # Supprimer le conteneur
-    docker rm <container_ID>
-
-Télécharger l'image sur le serveur
-
-    docker pull groupe7l2/admin2:dns_externe
-
-Créer un conteneur sur le serveur
-
-    docker run groupe7l2/admin2:dns_externe
+Le port spécifié doit être différent du port utilisé par le service VoIP déjà existant
 
 
+## Création d'une nouvelle zone
 
-TODO : Liste des commandes avec explication de chaque étape
+Il faut tout d'abord ajouter les glue record au serveur autoritaire. 
+```
+ns.xxxxxx.ephec-ti.be   IN   A   176.96.231.190
+xxxxxx.ephec-ti.be      IN   NS  ns.xxxxxx.ephec-ti.be
+```
 
-## Autres changements potentiels
+Ensuite, un nouveau fichier de zone doit être créé et référencé dans le fichier named.conf contenant toutes les options de configuration
+```
+# /etc/bind/named.conf
 
-TODO : Liste des commandes avec explication de chaque étape
+... 
+zone "l2-6.ephec-ti.be" {
+    type master;
+    file "/etc/bind/l2-6.ephec-ti.be";
+};
+
+zone "xxxxxx.ephec-ti.be" {
+    type master;
+    file "/etc/bind/xxxxxx.ephec-ti.be";
+};
+```
+
 
 # Troubleshooting
 
 ## Collecte d'information
 
-En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
+En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations sur le statut de chaque service:
 
 - SOA
 
@@ -83,10 +92,45 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 
 - VoIP
 
-    dig -t SRV l2-6.ephec-ti.be
+  - dig srv _sip._udp.l2-6.ephec-ti.be
+  - dig srv _sip._tcp.l2-6.ephec-ti.be
 
-TODO : Liste des endroit ou trouver les informations (fichiers de log, procédure de test, ...)
+  - dig srv sip.l2-6.ephec-ti.be
 
-## Erreurs fréquentes
+De plus amples informations sont disponibles dans les logs de bind9 : 
 
-TODO : Liste des erreurs faites
+```
+sudo cat /var/log/syslog
+```
+
+Pour s'assurer que les configurations de zones sont fonctionnelles, utilisez la commande suivante : 
+
+```
+named-checkconf -z
+```
+
+Pour s'assurer que la configuration d'une zone est fonctionnelle, utilisez la commande suivante : 
+
+```
+named-checkzone <nom du fichier de zone>
+```
+
+Une dernière méthode de vérification consiste à faire un test de connectivité sur le DNS à l'aide d'un ping.
+```
+ping xxx.l2-6.ephec-ti.be
+```
+
+# Erreurs fréquentes
+
+1. Le Docker n'expose pas le port 53 en UDP et TCP
+
+Il est nécessaire de désigner les ports et les protocoles utilisés soit lors du docker run avec le flag -p "53:53/udp" -p "53:53/tcp" ou avec docker compose : 
+```
+# docker-compose.yml
+...
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+...
+```
+

@@ -22,28 +22,58 @@ Un fichier docker-compose permet de faciliter la construction d'une image Docker
 
 ### Mettre à jour le serveur
 
+```
 sudo apt update  # récupère les mises à jour disponibles
 sudo apt upgrade # installe les mises à jour récupérées ci-dessus
+```
 
 ### Ajouter des records DNS à la zone l2-6.ephec-ti.be
 
 Dans le fichier ls-6.ephec-ti.be : 
+
+- Changer le name server (xxxxxx.l2-6.ephec-ti.be)
+
+```
+@       IN      SOA     xxxxxx.l2-6.ephec-ti.be. x.ephec-ti.be (
+                        2022     ; Serial
+                        3600     ; Refresh [1 h]
+                        600      ; Retry [10 min]
+                        86400    ; Expire [1 jour ]
+                        600 )    ; Negative Cache TTL [1 h ]
+;
+; name servers - NS record
+@           IN      NS      xxxxxx.l2-6.ephec-ti.be.
+
+; name servers - A record
+xxxxxx      IN      A       176.96.231.190
+
+```
+
 - Record pour un nouveau site web (xxxxxx.l2-6.ephec-ti.be) : 
+
+```
   xxxxxx      IN      CNAME     serverWeb
+```
 
 - Records pour un nouveau serveur mail (example@xxxxxx.l2-6.ephec-ti.be) : 
+
+```
   xxxxxx      IN      MX   10  newmail
   newmail     IN      A        176.96.231.190
   smtp        IN      CNAME    newmail
   pop3        IN      CNAME    newmail
   imap        IN      CNAME    newmail
+```
 
 - Records pour un nouveau service VoIP (contact@xxxxxx.l2-6.ephec-ti.be) : 
+
+```
   sip2 		IN	    A	    176.96.231.190
   _sip._udp	SRV     0       0       5061        sip2
   _sip._tcp 	SRV     0       0       5061        sip2
+```
 
-Le port spécifié doit être différent du port utilisé par le service VoIP déjà existant
+Le port spécifié doit être différent du port utilisé par le service VoIP déjà existant.
 
 
 ## Création d'une nouvelle zone
@@ -70,6 +100,7 @@ zone "xxxxxx.ephec-ti.be" {
 };
 ```
 
+Ensuite il faut expliciter les records comme expliqué ci-dessus
 
 # Troubleshooting
 

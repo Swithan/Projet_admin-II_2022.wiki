@@ -52,16 +52,15 @@ Il est sécurisé grâce à sa prise en charge du DNSSEC qui permet de fournir a
 Logiciel en mode SaaS, BIND9 est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
 Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse IP à l'origine de la requête.[10]
 
-Voici la liste des principaux avantages: [13]
-
-– 1&1 Certificat SSL
-– Protection DDoS
-– Optimisation pour les moteurs de recherche
-– Réseaux sociaux
-– 1&1 WebStat
-– Gestion des réseaux sociaux
-– Moteur de recherche
-– Recherche avancée 
+Voici la liste des principaux avantages:  [13]
+– 1&1 Certificat SSL 
+– Protection DDoS 
+– Optimisation pour les moteurs de recherche 
+– Réseaux sociaux 
+– 1&1 WebStat 
+– Gestion des réseaux sociaux 
+– Moteur de recherche 
+– Recherche avancée  
 
 ## Eléments de configuration
 

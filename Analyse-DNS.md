@@ -212,11 +212,14 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
 
 # Bibliographie
 
+#
+
 - [1] livre: The DECLINE and Fall of BIND 10
       
     auteur: Shane Kerr
       
     lien: https://ripe68.ripe.net/presentations/208-The_Decline_and_Fall_of_BIND_10.pdf
+#
 
 - [2] article de "DBpedia.com"
       

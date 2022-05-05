@@ -95,7 +95,77 @@ Voici la liste des principaux avantages:  [13]
 
 - [ ] # yum install –y bind*
 
-- **configuration** : https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/
+On dispose désormais d’un ensemble de fichiers de configuration que l’on va modifier au fur et à mesure :
+- /etc/named.conf
+- Répertoire /var/named
+- Fichier de zones /etc/named.rfc1912.zones
+- Fichier de clé /etc/named.root.key
+
+### configuration:
+
+Le fichier /etc/named.conf contient principalement les options de notre serveur DNS maître. Il faut préciser quelle(s) adresse(s) va (ou vont) être autorisé et suivie(s). On doit alors ajouter l’adresse de notre serveur DNS primaire :
+
+        options {
+                listen-on port 53 { 192.168.1.172; localhost; };
+
+On peut ensuite préciser que l’on souhaite utiliser le mode récursif lorsque des requêtes sont émises et autoriser les réseaux ou zones sur lesquelles on peut envoyer ces requêtes en cas de réponse vide :
+
+        recursion yes;
+        allow-query     { 192.168.1.0/24; 127.0.0.1/8; localhost; };
+
+### Création des fichiers de zones:
+
+On va maintenant créer les deux fichiers de zones : l’un pour la résolution standard et l’autre pour la résolution inverse, le tout pour notre domaine "mydmn.org". Dans le répertoire /var/named on va devoir créer les deux fichiers suivants :
+
+/var/named/named.mydmn.org
+/var/named/named .1.168.192.in-addr.arpa
+
+On pourrait les nommer autrement. Mais, l’avantage de donner le nom du domaine et la zone inverse d’adresse, c’est de permettre, lorsque l’on a plusieurs dizaines ou plusieurs centaines de domaines à gérer, de s’y retrouver.
+On devra donc déclarer les lignes suivantes, dans le fichier named.mydmn.org :
+
+$TTL 3600
+
+@ IN SOA masterdns.mydmn.org. root.mydmn.org. (
+        20170423         ; serial
+        10800              ; refresh
+        3600                ; retry
+        604800             ; expire
+        86400              ; minimum
+)
+
+@  IN          NS     masterdns.mydmn.org.
+@  IN          NS     slavedns.mydmn.org.
+@  IN          A           192.168.1.150
+@  IN          A           192.168.1.151
+@  IN          A           192.168.1.152
+@  IN          A           192.168.1.153
+
+Pour le fichier de zone reverse, on peut également prendre celui appelé named.loopback et le copier en named.1.168.192.in-addr-arpa. On peut ensuite y déclarer les lignes suivantes :
+
+$TTL 86400
+
+@       IN SOA  masterdns.mydmn.org. root.mydmn.org. (
+                                20170423 ; serial
+                                    3600 ; refresh
+                                    1800 ; retry
+                                  604800 ; expire
+                                   86400 ; minimum
+)
+@               IN      NS      masterdns.mydmn.org.
+@               IN      NS      slavedns.mydmn.org.
+@               IN      PTR     mydmn.org.
+masterdns       IN      A       192.168.1.172
+slavedns        IN      A       192.168.1.173
+client1         IN      A       192.168.1.150
+client2         IN      A       192.168.1.151
+client3         IN      A       192.168.1.152
+client4         IN      A       192.168.1.153
+172             IN      PTR     masterdns.mydmn.org.
+173             IN      PTR     slavedns.mydmn.org.
+150             IN      PTR     client1.mydmn.org.
+151             IN      PTR     client2.mydmn.org.
+152             IN      PTR     client3.mydmn.org.
+153             IN      PTR     client4.mydmn.org.
 
 # Bibliographie
 

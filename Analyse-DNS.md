@@ -69,7 +69,7 @@ Toutes les zones DNS ont besoin d'un enregistrement SOA afin de se conformer aux
 
 ## Choix et justification
 
-Nous avons opté pour **BIND** car il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]). 
+Nous avons opté pour **BIND** car il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]). Contrairement à ses principaux concurrents, BIND bénéficie d'une prise en charge complète du DNSSEC, d'un mode autoritaire et de la prise en charge IPV6. toutes ces caractéristiques réunies en font le choix le plus adapté à nos besoins techniques.
 
 Il est sécurisé grâce à sa prise en charge complète du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il peut jouer le rôle de serveur autoritaire mais également de résolveur. Il propose des APIs afin de s’intégrer à d’autres applications informatiques. Ces intégrations permettent par exemple de se connecter à une base de données ce qui est essentiel car le site www.b2b.woodytoys.be
 nécessite une base de données, d’échanger des données, ou bien encore de synchroniser des fichiers entre plusieurs programmes informatiques via une extension, un plugin, ou une API. 

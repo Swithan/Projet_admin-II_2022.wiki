@@ -117,96 +117,96 @@ On peut ensuite préciser que l’on souhaite utiliser le mode récursif lorsque
 
 On va maintenant créer les deux fichiers de zones : l’un pour la résolution standard et l’autre pour la résolution inverse, le tout pour notre domaine "mydmn.org". Dans le répertoire /var/named on va devoir créer les deux fichiers suivants :
 
-/var/named/named.mydmn.org
-/var/named/named .1.168.192.in-addr.arpa
+       /var/named/named.mydmn.org
+       /var/named/named .1.168.192.in-addr.arpa
 
 On pourrait les nommer autrement. Mais, l’avantage de donner le nom du domaine et la zone inverse d’adresse, c’est de permettre, lorsque l’on a plusieurs dizaines ou plusieurs centaines de domaines à gérer, de s’y retrouver.
 On devra donc déclarer les lignes suivantes, dans le fichier named.mydmn.org :
 
-  $TTL 3600
+       $TTL 3600
 
-  @ IN SOA masterdns.mydmn.org. root.mydmn.org. (
-          20170423         ; serial
-          10800              ; refresh
-          3600                ; retry
-          604800             ; expire
-          86400              ; minimum
-  )
+         @ IN SOA masterdns.mydmn.org. root.mydmn.org. (
+                 20170423         ; serial
+                 10800              ; refresh
+                 3600                ; retry
+                 604800             ; expire
+                 86400              ; minimum
+         )
 
-  @  IN          NS     masterdns.mydmn.org.
-  @  IN          NS     slavedns.mydmn.org.
-  @  IN          A           192.168.1.150
-  @  IN          A           192.168.1.151
-  @  IN          A           192.168.1.152
-  @  IN          A           192.168.1.153
+         @  IN          NS     masterdns.mydmn.org.
+         @  IN          NS     slavedns.mydmn.org.
+         @  IN          A           192.168.1.150
+         @  IN          A           192.168.1.151
+         @  IN          A           192.168.1.152
+         @  IN          A           192.168.1.153
 
 Pour le fichier de zone reverse, on peut également prendre celui appelé named.loopback et le copier en named.1.168.192.in-addr-arpa. On peut ensuite y déclarer les lignes suivantes :
 
-$TTL 86400
+       $TTL 86400
 
-  @       IN SOA  masterdns.mydmn.org. root.mydmn.org. (
-                                  20170423 ; serial
-                                      3600 ; refresh
-                                      1800 ; retry
-                                    604800 ; expire
-                                    86400 ; minimum
-  )
-  @               IN      NS      masterdns.mydmn.org.
-  @               IN      NS      slavedns.mydmn.org.
-  @               IN      PTR     mydmn.org.
-  masterdns       IN      A       192.168.1.172
-  slavedns        IN      A       192.168.1.173
-  client1         IN      A       192.168.1.150
-  client2         IN      A       192.168.1.151
-  client3         IN      A       192.168.1.152
-  client4         IN      A       192.168.1.153
-  172             IN      PTR     masterdns.mydmn.org.
-  173             IN      PTR     slavedns.mydmn.org.
-  150             IN      PTR     client1.mydmn.org.
-  151             IN      PTR     client2.mydmn.org.
-  152             IN      PTR     client3.mydmn.org.
-  153             IN      PTR     client4.mydmn.org.
+         @       IN SOA  masterdns.mydmn.org. root.mydmn.org. (
+                                         20170423 ; serial
+                                             3600 ; refresh
+                                             1800 ; retry
+                                           604800 ; expire
+                                           86400 ; minimum
+         )
+         @               IN      NS      masterdns.mydmn.org.
+         @               IN      NS      slavedns.mydmn.org.
+         @               IN      PTR     mydmn.org.
+         masterdns       IN      A       192.168.1.172
+         slavedns        IN      A       192.168.1.173
+         client1         IN      A       192.168.1.150
+         client2         IN      A       192.168.1.151
+         client3         IN      A       192.168.1.152
+         client4         IN      A       192.168.1.153
+         172             IN      PTR     masterdns.mydmn.org.
+         173             IN      PTR     slavedns.mydmn.org.
+         150             IN      PTR     client1.mydmn.org.
+         151             IN      PTR     client2.mydmn.org.
+         152             IN      PTR     client3.mydmn.org.
+         153             IN      PTR     client4.mydmn.org.
 
 ### Déclaration des zones:
 
 Pour finir, on peut déclarer les zones à utiliser directement dans le fichier /etc/named.rfc1912.zones en l’éditant et lui ajoutant les lignes suivantes :
-  …
-  zone "mydmn.org" {
-          type master;
-          file "named.mydmn.org";
-          notify yes;
-          allow-transfer { 192.168.1.173; };
-          allow-update { key rndc.key; };
-  };
+       …
+       zone "mydmn.org" {
+                 type master;
+                 file "named.mydmn.org";
+                 notify yes;
+                 allow-transfer { 192.168.1.173; };
+                 allow-update { key rndc.key; };
+         };
   
-  zone "1.168.192.in-addr.arpa" {
-          type master;
-          file "named.1.168.192.in-addr.arpa";
-          notify yes;
-          allow-transfer { 192.168.1.173; };
-          allow-update { key rndc.key; };
-  };
+       zone "1.168.192.in-addr.arpa" {
+                 type master;
+                 file "named.1.168.192.in-addr.arpa";
+                 notify yes;
+                 allow-transfer { 192.168.1.173; };
+                 allow-update { key rndc.key; };
+       };
 
 ### Vérification de la configuration:
 
 Avant de lancer le service et de commencer à utiliser notre serveur DNS, il convient de s’assurer que l’on n’a rien oublié et que le paramétrage ne contient aucune erreur :
  
-   named-checkconf /etc/named.conf
+       named-checkconf /etc/named.conf
 
 Ensuite, on peut passer à la vérification de la configuration, zone par zone, en exécutant les commandes suivantes :
 
-   named-checkzone mydmn.org /var/named/named.mydmn.org
-   zone mydmn.org/IN: loaded serial 20170423
-   OK
+       named-checkzone mydmn.org /var/named/named.mydmn.org
+       zone mydmn.org/IN: loaded serial 20170423
+       OK
 
-   named-checkzone 1.168.192.in-addr.arpa /var/named/1.168.192.in-addr.arpa
-   Zone 0.168.192.in-addr.arpa/IN: loaded serial 20170423
-   OK
+       named-checkzone 1.168.192.in-addr.arpa /var/named/1.168.192.in-addr.arpa
+       Zone 0.168.192.in-addr.arpa/IN: loaded serial 20170423
+       OK
 
 Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicite pour corriger et relancer les commandes de vérifications, jusqu’à ce qu’il n’y ait plus aucun problème. On peut alors démarrer le service DNS et le rendre automatique lors des redémarrages du système :
 
-   service named start
-   chkconfig named on
+       service named start
+       chkconfig named on
 
 [15]
 
@@ -214,96 +214,96 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
 
 - [1] livre: The DECLINE and Fall of BIND 10
       
-      auteur: Shane Kerr
+    auteur: Shane Kerr
       
-      lien: https://ripe68.ripe.net/presentations/208-The_Decline_and_Fall_of_BIND_10.pdf
+    lien: https://ripe68.ripe.net/presentations/208-The_Decline_and_Fall_of_BIND_10.pdf
 
 - [2] article de "DBpedia.com"
       
-      lien: https://dbpedia.org/page/Pdnsd
+    lien: https://dbpedia.org/page/Pdnsd
 
 - [3] publication internet
       
-      auteur: D. J. Bernstein
+    auteur: D. J. Bernstein
       
-      lien: http://cr.yp.to/djbdns/guarantee.html
+    lien: http://cr.yp.to/djbdns/guarantee.html
 
 - [4] article internet
       
-      auteur: "ionos.fr"
+    auteur: "ionos.fr"
       
-      date: 18 Novembre 2016
+    date: 18 Novembre 2016
       
-      lien: https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur--dns/#:~:text=Serveur%20DNS%20autoritaire%20%3A%20un%20serveur,un%20serveur%20autoritaire%20au%20minimum.
+    lien: https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur--dns/#:~:text=Serveur%20DNS%20autoritaire%20%3A%20un%20serveur,un%20serveur%20autoritaire%20au%20minimum.
 
 - [5] article internet
       
-      auteur: "cloudfare.com"
+    auteur: "cloudfare.com"
       
-      date: 2022
-      
-      lien: https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
+    date: 2022
+     
+    lien: https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
 
 - [6] article internet
       
-      auteur: Kibet John
+    auteur: Kibet John
       
-      date: 22 Septembre 2021
+    date: 22 Septembre 2021
       
-      lien: https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
+    lien: https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
 
 - [7] livre: "DNS Server (and Related) Software for Unix"
       
-      auteur: Rick Moen
+    auteur: Rick Moen
       
-      lien: http://linuxmafia.com/faq/Network_Other/dns-servers.html
+    lien: http://linuxmafia.com/faq/Network_Other/dns-servers.html
 
 - [8] rapport: DNS server survey
       
-      auteur: Don Moore
+    auteur: Don Moore
       
-      date: 2004
+    date: 2004
       
-      lien: http://mydns.bboy.net./survey/
+    lien: http://mydns.bboy.net./survey/
 
 - [9] livre: "Building a Server with FreeBSD 7: A Modular Approach" 
       
-      auteur: Bryan J. Hong
+    auteur: Bryan J. Hong
       
-      année: 2008
+    année: 2008
       
-      lien : https://books.google.fr/books?id=0yOzQrMYLJQC&pg=PA73&dq=%22slightly+over+79+percent+of+DNS+servers+use+BIND%22#v=onepage&q=%22slightly%20over%2079%20percent%20of%20DNS%20servers%20use%20BIND%22&f=false
+    lien : https://books.google.fr/books?id=0yOzQrMYLJQC&pg=PA73&dq=%22slightly+over+79+percent+of+DNS+servers+use+BIND%22#v=onepage&q=%22slightly%20over%2079%20percent%20of%20DNS%20servers%20use%20BIND%22&f=false
 
 - [10] livre: Geocasting in Mobile Ad Hoc Networks: Location-Based Multicast Algorithms �
       
-       auteur: Young-Bae Ko and Nitin H. Vaidya
+     auteur: Young-Bae Ko and Nitin H. Vaidya
       
-       lien: http://courses.csail.mit.edu/6.885/spring06/papers/KoVaidya.pdf
+     lien: http://courses.csail.mit.edu/6.885/spring06/papers/KoVaidya.pdf
 
 - [11] article du 12 JANVIER 2021 
       
-       auteur: "ENZO"
+     auteur: "ENZO"
       
-       lien: https://gtemps.com/meilleurs-serveurs-dns/
+     lien: https://gtemps.com/meilleurs-serveurs-dns/
 
 - [12] article du 21 AVRIL 2022
        
-       auteur: Mike Williams
+     auteur: Mike Williams
        
-       lien: https://www.techradar.com/news/best-dns-server
+     lien: https://www.techradar.com/news/best-dns-server
 
 - [13] article internet
       
-       auteur: www.logiciels.pro
+     auteur: www.logiciels.pro
       
-       lien: https://www.logiciels.pro/logiciel-saas/bind9/
+     lien: https://www.logiciels.pro/logiciel-saas/bind9/
 
 - [14] article internet
       
-       auteur: www.geekeries.fr
+     auteur: www.geekeries.fr
       
-       https://www.geekeries.fr/quels-sont-les-differents-types-de-dns/
+     https://www.geekeries.fr/quels-sont-les-differents-types-de-dns/
 
 - [15] auteur: Philippe PIERRE
       
-       lien: https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/
+      lien: https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/

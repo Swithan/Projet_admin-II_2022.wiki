@@ -37,3 +37,9 @@ Pour le site B2B, une base de données est nécessaire. Pour en assurer la sécu
 ## Mail
 
 Le service mail comporte un serveur SMTP ainsi qu'un serveur POP/IMAP. Le serveur SMTP (Postfix) doit être accessible depuis l'extérieur afin de recevoir des mails de personnes externes et le serveur POP/IMAP (Dovecot) pour garantir l'accès aux mails pour les employés, même lorsqu'ils ne sont pas présent à l'entreprise (MAA).
+
+## Serveurs DNS
+
+le réseau nécessite deux serveurs DNS, un serveur interne et un serveur externe.
+le serveur SOA externe sera dans la zone DMZ car il doit être accessible de l'extérieur de plus il doit être protégé pour éviter le DNS spoofing et ne peux donc pas être placé à l'extérieur.
+le serveur DNS interne sera placé dans la Trusted zone.

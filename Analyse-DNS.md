@@ -24,6 +24,9 @@ Le serveur de nom TLD ou serveur intermédiaire est celui qui prend le relais ap
 Le serveur faisant autorité est celui qui donne l’information exacte recherchée par l’utilisateur qui a saisi un nom de domaine. C’est en effet ce serveur DNS qui stocke les données qui sont par la suite récupérées par le protocole DNS. Le serveur DNS faisant autorité constitue la dernière étape du long parcours que suit la requête avant la livraison de l’information à l’internaute ayant formulé ladite requête. [14]
 
 
+
+
+
 Le projet nécessite un serveur SOA. L'enregistrement DNS « start of authority » (SOA) stocke des informations importantes sur un domaine ou une zone telles que l'adresse e-mail de l'administrateur, la date de la dernière mise à jour du domaine et le temps que le serveur doit attendre entre les rafraîchissements.
 Toutes les zones DNS ont besoin d'un enregistrement SOA afin de se conformer aux normes IETF. Les enregistrements SOA sont également importants pour les transferts de zones. [16]
 

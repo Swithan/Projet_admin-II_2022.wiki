@@ -213,64 +213,97 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
 # Bibliographie
 
 - [1] livre: The DECLINE and Fall of BIND 10
+      
       auteur: Shane Kerr
+      
       lien: https://ripe68.ripe.net/presentations/208-The_Decline_and_Fall_of_BIND_10.pdf
 
 - [2] article de "DBpedia.com"
+      
       lien: https://dbpedia.org/page/Pdnsd
 
 - [3] publication internet
+      
       auteur: D. J. Bernstein
+      
       lien: http://cr.yp.to/djbdns/guarantee.html
 
 - [4] article internet
+      
       auteur: "ionos.fr"
+      
       date: 18 Novembre 2016
+      
       lien: https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur--dns/#:~:text=Serveur%20DNS%20autoritaire%20%3A%20un%20serveur,un%20serveur%20autoritaire%20au%20minimum.
 
 - [5] article internet
+      
       auteur: "cloudfare.com"
+      
       date: 2022
+      
       lien: https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
 
 - [6] article internet
+      
       auteur: Kibet John
+      
       date: 22 Septembre 2021
+      
       lien: https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
 
 - [7] livre: "DNS Server (and Related) Software for Unix"
+      
       auteur: Rick Moen
+      
       lien: http://linuxmafia.com/faq/Network_Other/dns-servers.html
 
 - [8] rapport: DNS server survey
+      
       auteur: Don Moore
+      
       date: 2004
-      http://mydns.bboy.net./survey/
+      
+      lien: http://mydns.bboy.net./survey/
 
 - [9] livre: "Building a Server with FreeBSD 7: A Modular Approach" 
+      
       auteur: Bryan J. Hong
+      
       année: 2008
+      
       lien : https://books.google.fr/books?id=0yOzQrMYLJQC&pg=PA73&dq=%22slightly+over+79+percent+of+DNS+servers+use+BIND%22#v=onepage&q=%22slightly%20over%2079%20percent%20of%20DNS%20servers%20use%20BIND%22&f=false
 
 - [10] livre: Geocasting in Mobile Ad Hoc Networks: Location-Based Multicast Algorithms �
+      
        auteur: Young-Bae Ko and Nitin H. Vaidya
+      
        lien: http://courses.csail.mit.edu/6.885/spring06/papers/KoVaidya.pdf
 
 - [11] article du 12 JANVIER 2021 
+      
        auteur: "ENZO"
+      
        lien: https://gtemps.com/meilleurs-serveurs-dns/
 
 - [12] article du 21 AVRIL 2022
+       
        auteur: Mike Williams
+       
        lien: https://www.techradar.com/news/best-dns-server
 
 - [13] article internet
+      
        auteur: www.logiciels.pro
+      
        lien: https://www.logiciels.pro/logiciel-saas/bind9/
 
 - [14] article internet
+      
        auteur: www.geekeries.fr
+      
        https://www.geekeries.fr/quels-sont-les-differents-types-de-dns/
 
 - [15] auteur: Philippe PIERRE
+      
        lien: https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/

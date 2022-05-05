@@ -123,63 +123,140 @@ On va maintenant créer les deux fichiers de zones : l’un pour la résolution 
 On pourrait les nommer autrement. Mais, l’avantage de donner le nom du domaine et la zone inverse d’adresse, c’est de permettre, lorsque l’on a plusieurs dizaines ou plusieurs centaines de domaines à gérer, de s’y retrouver.
 On devra donc déclarer les lignes suivantes, dans le fichier named.mydmn.org :
 
-$TTL 3600
+  $TTL 3600
 
-@ IN SOA masterdns.mydmn.org. root.mydmn.org. (
-        20170423         ; serial
-        10800              ; refresh
-        3600                ; retry
-        604800             ; expire
-        86400              ; minimum
-)
+  @ IN SOA masterdns.mydmn.org. root.mydmn.org. (
+          20170423         ; serial
+          10800              ; refresh
+          3600                ; retry
+          604800             ; expire
+          86400              ; minimum
+  )
 
-@  IN          NS     masterdns.mydmn.org.
-@  IN          NS     slavedns.mydmn.org.
-@  IN          A           192.168.1.150
-@  IN          A           192.168.1.151
-@  IN          A           192.168.1.152
-@  IN          A           192.168.1.153
+  @  IN          NS     masterdns.mydmn.org.
+  @  IN          NS     slavedns.mydmn.org.
+  @  IN          A           192.168.1.150
+  @  IN          A           192.168.1.151
+  @  IN          A           192.168.1.152
+  @  IN          A           192.168.1.153
 
 Pour le fichier de zone reverse, on peut également prendre celui appelé named.loopback et le copier en named.1.168.192.in-addr-arpa. On peut ensuite y déclarer les lignes suivantes :
 
 $TTL 86400
 
-@       IN SOA  masterdns.mydmn.org. root.mydmn.org. (
-                                20170423 ; serial
-                                    3600 ; refresh
-                                    1800 ; retry
-                                  604800 ; expire
-                                   86400 ; minimum
-)
-@               IN      NS      masterdns.mydmn.org.
-@               IN      NS      slavedns.mydmn.org.
-@               IN      PTR     mydmn.org.
-masterdns       IN      A       192.168.1.172
-slavedns        IN      A       192.168.1.173
-client1         IN      A       192.168.1.150
-client2         IN      A       192.168.1.151
-client3         IN      A       192.168.1.152
-client4         IN      A       192.168.1.153
-172             IN      PTR     masterdns.mydmn.org.
-173             IN      PTR     slavedns.mydmn.org.
-150             IN      PTR     client1.mydmn.org.
-151             IN      PTR     client2.mydmn.org.
-152             IN      PTR     client3.mydmn.org.
-153             IN      PTR     client4.mydmn.org.
+  @       IN SOA  masterdns.mydmn.org. root.mydmn.org. (
+                                  20170423 ; serial
+                                      3600 ; refresh
+                                      1800 ; retry
+                                    604800 ; expire
+                                    86400 ; minimum
+  )
+  @               IN      NS      masterdns.mydmn.org.
+  @               IN      NS      slavedns.mydmn.org.
+  @               IN      PTR     mydmn.org.
+  masterdns       IN      A       192.168.1.172
+  slavedns        IN      A       192.168.1.173
+  client1         IN      A       192.168.1.150
+  client2         IN      A       192.168.1.151
+  client3         IN      A       192.168.1.152
+  client4         IN      A       192.168.1.153
+  172             IN      PTR     masterdns.mydmn.org.
+  173             IN      PTR     slavedns.mydmn.org.
+  150             IN      PTR     client1.mydmn.org.
+  151             IN      PTR     client2.mydmn.org.
+  152             IN      PTR     client3.mydmn.org.
+  153             IN      PTR     client4.mydmn.org.
+
+### Déclaration des zones:
+
+Pour finir, on peut déclarer les zones à utiliser directement dans le fichier /etc/named.rfc1912.zones en l’éditant et lui ajoutant les lignes suivantes :
+  …
+  zone "mydmn.org" {
+          type master;
+          file "named.mydmn.org";
+          notify yes;
+          allow-transfer { 192.168.1.173; };
+          allow-update { key rndc.key; };
+  };
+  
+  zone "1.168.192.in-addr.arpa" {
+          type master;
+          file "named.1.168.192.in-addr.arpa";
+          notify yes;
+          allow-transfer { 192.168.1.173; };
+          allow-update { key rndc.key; };
+  };
+
+### Vérification de la configuration:
+
+Avant de lancer le service et de commencer à utiliser notre serveur DNS, il convient de s’assurer que l’on n’a rien oublié et que le paramétrage ne contient aucune erreur :
+ 
+ # named-checkconf /etc/named.conf
+
+Ensuite, on peut passer à la vérification de la configuration, zone par zone, en exécutant les commandes suivantes :
+
+# named-checkzone mydmn.org /var/named/named.mydmn.org
+zone mydmn.org/IN: loaded serial 20170423
+OK
+
+# named-checkzone 1.168.192.in-addr.arpa /var/named/1.168.192.in-addr.arpa
+Zone 0.168.192.in-addr.arpa/IN: loaded serial 20170423
+OK
+
+Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicite pour corriger et relancer les commandes de vérifications, jusqu’à ce qu’il n’y ait plus aucun problème. On peut alors démarrer le service DNS et le rendre automatique lors des redémarrages du système :
+
+# service named start
+# chkconfig named on
+
+[15]
 
 # Bibliographie
 
-- [1] https://fr.wikipedia.org/wiki/BIND
-- [2] https://dbpedia.org/page/Pdnsd
-- [3] https://fr.wikipedia.org/wiki/Djbdns
-- [4] https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur--dns/#:~:text=Serveur%20DNS%20autoritaire%20%3A%20un%20serveur,un%20serveur%20autoritaire%20au%20minimum.
-- [5] https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
-- [6] https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
-- [7] http://linuxmafia.com/faq/Network_Other/dns-servers.html
-- [8] http://mydns.bboy.net./survey/
-- [9] https://books.google.fr/books?id=0yOzQrMYLJQC&pg=PA73&dq=%22slightly+over+79+percent+of+DNS+servers+use+BIND%22#v=onepage&q=%22slightly%20over%2079%20percent%20of%20DNS%20servers%20use%20BIND%22&f=false
-- [10] https://fr.wikipedia.org/wiki/BIND#cite_note-Geocasting-18
-- [11] Google Public DNS s’adresse plutôt aux utilisateurs avancés qu’au grand public
-- [12] https://www.techradar.com/news/best-dns-server
-- [13] https://www.logiciels.pro/logiciel-saas/bind9/
-- [14] https://www.geekeries.fr/quels-sont-les-differents-types-de-dns/
+- [1] livre: The DECLINE and Fall of BIND 10
+      auteur: Shane Kerr
+      lien: https://ripe68.ripe.net/presentations/208-The_Decline_and_Fall_of_BIND_10.pdf
+- [2] article de "DBpedia.com"
+      lien: https://dbpedia.org/page/Pdnsd
+- [3] publication internet
+      auteur: D. J. Bernstein
+      lien: http://cr.yp.to/djbdns/guarantee.html
+- [4] article internet
+      auteur: "ionos.fr"
+      date: 18 Novembre 2016
+      lien: https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur--dns/#:~:text=Serveur%20DNS%20autoritaire%20%3A%20un%20serveur,un%20serveur%20autoritaire%20au%20minimum.
+- [5] article internet
+      auteur: "cloudfare.com"
+      date: 2022
+      lien: https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
+- [6] article internet
+      auteur: Kibet John
+      date: 22 Septembre 2021
+      lien: https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
+- [7] livre: "DNS Server (and Related) Software for Unix"
+      auteur: Rick Moen
+      lien: http://linuxmafia.com/faq/Network_Other/dns-servers.html
+- [8] rapport: DNS server survey
+      auteur: Don Moore
+      date: 2004
+      http://mydns.bboy.net./survey/
+- [9] livre: "Building a Server with FreeBSD 7: A Modular Approach" 
+      auteur: Bryan J. Hong
+      année: 2008
+      lien : https://books.google.fr/books?id=0yOzQrMYLJQC&pg=PA73&dq=%22slightly+over+79+percent+of+DNS+servers+use+BIND%22#v=onepage&q=%22slightly%20over%2079%20percent%20of%20DNS%20servers%20use%20BIND%22&f=false
+- [10] livre: Geocasting in Mobile Ad Hoc Networks: Location-Based Multicast Algorithms  
+       auteur: Young-Bae Ko and Nitin H. Vaidya
+       lien: http://courses.csail.mit.edu/6.885/spring06/papers/KoVaidya.pdf
+- [11] article du 12 JANVIER 2021 
+       auteur: "ENZO"
+       lien: https://gtemps.com/meilleurs-serveurs-dns/
+- [12] article du 21 AVRIL 2022
+       auteur: Mike Williams
+       lien: https://www.techradar.com/news/best-dns-server
+- [13] article internet
+       auteur: www.logiciels.pro
+       lien: https://www.logiciels.pro/logiciel-saas/bind9/
+- [14] article internet
+       auteur: www.geekeries.fr
+       https://www.geekeries.fr/quels-sont-les-differents-types-de-dns/
+- [15] auteur: Philippe PIERRE
+       lien: https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/

@@ -41,5 +41,10 @@ Le service mail comporte un serveur SMTP ainsi qu'un serveur POP/IMAP. Le serveu
 ## Serveurs DNS
 
 le réseau nécessite deux serveurs DNS, un serveur interne et un serveur externe.
-le serveur SOA externe sera dans la zone DMZ car il doit être accessible de l'extérieur de plus il doit être protégé pour éviter le DNS spoofing et ne peux donc pas être placé à l'extérieur.
-le serveur DNS interne sera placé dans la Trusted zone.
+le serveur SOA externe est dans la zone DMZ car il doit être accessible de l'extérieur de plus il doit être protégé pour éviter le DNS spoofing et ne peux donc pas être placé à l'extérieur.
+
+Pour ajouter de la sécurité le serveur SOA interne ainsi que le résolveur sont placés dans la Trusted zone.
+
+## Cloud 
+
+Le serveur de fichier doit être accessible uniquement pour les employés c'est pourquoi il se trouve en Trusted Zone, ceci permet d'apporter de la sécurité.

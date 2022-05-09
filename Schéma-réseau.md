@@ -47,4 +47,4 @@ Pour ajouter de la sécurité le serveur SOA interne ainsi que le résolveur son
 
 ## Cloud 
 
-Le serveur de fichier doit être accessible uniquement pour les employés c'est pourquoi il se trouve en Trusted Zone, ceci permet d'apporter de la sécurité.
+Le serveur de fichiers doit être accessible uniquement pour les employés c'est pourquoi il se trouve en Trusted Zone, ceci permet d'apporter de la sécurité.

@@ -60,10 +60,10 @@ Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix 
 
 ### comparaison
 
-| Solution    |     N° de port  | Utilisatoin en LAN  |  Vitesse de transfert  | Sécurité  | 
-| ----------- | :--------------:|--------------------:|-----------------------:|-------------:|
-| VSFTPD         |     20 & 21     |  Pas oligatoire     |     ⭐️⭐️⭐️⭐️⭐️           | ⭐️⭐️⭐️⭐️⭐️     |
-| SAMBA       |     139 ou 445  |    Obligatoire      |       ⭐️⭐️⭐️            |    ⭐️⭐️⭐️     |
+| Solution    |     N° de port  |  Vitesse de transfert  | Sécurité  | 
+| ----------- | :--------------:|-----------------------:|-------------:|
+| VSFTPD         |     20 & 21  |     ⭐️⭐️⭐️⭐️⭐️           | ⭐️⭐️⭐️⭐️⭐️     |
+| SAMBA       |     139 ou 445  |      ⭐️⭐️⭐️            |    ⭐️⭐️⭐️     |
 
 
 ### Choix de la solution

@@ -1,6 +1,10 @@
+# Besoins fonctionnels
+L'entreprise doit pouvoir être joignable depuis internet en VoIP. Tous les appels doivent arriver sur le poste de la secrétaire.
+Les employés doivent pouvoir communiquer entre depuis l'entreprise mais aussi depuis l'extérieur via un softphone, poste fixe.
+
 # Besoins techniques
 
-TODO : Traduction du Cahier des charges en besoins techniques
+- Un serveur VoIP ( IPBX ) 
 
 # Solutions
 

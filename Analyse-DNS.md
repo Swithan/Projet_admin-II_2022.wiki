@@ -73,7 +73,7 @@ Nous avons opté pour **BIND** car contrairement à ses principaux concurrents, 
 
 Il est sécurisé grâce à sa prise en charge complète du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il propose des APIs afin de s’intégrer à d’autres applications informatiques. Ces intégrations permettent par exemple de se connecter à une base de données ce qui est essentiel car le site www.b2b.woodytoys.be dispose d'une base de données.
 
-##BIND9## est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
+**BIND9** est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
 Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse IP à l'origine de la requête.[10]
 
 Voici la liste des principaux avantages:  [13]
@@ -94,7 +94,7 @@ Voici la liste des principaux avantages:  [13]
 
 – Recherche avancée  
 
-Il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]). L'entreprise cliente ayant besoin d'un serveur SOA et d'une prise en charge DNSSEC (voir besoins techniques), des serveurs DNS comme ##PDNSD## ou ##DJDBNS## ne pourront donc pas répondre à ces exigences techniques. Toutes les caractéristiques de ##BIND## réunies, à savoir le mode autoritaire et la prise en charge DNSSEC, en font le choix le plus adapté et évident pour répondre aux besoins du client.
+Il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]). L'entreprise cliente ayant besoin d'un serveur SOA et d'une prise en charge DNSSEC (voir besoins techniques), des serveurs DNS comme **PDNSD** ou **DJDBNS** ne pourront donc pas répondre à ces exigences techniques. Toutes les caractéristiques de **BIND** réunies, à savoir le mode autoritaire et la prise en charge DNSSEC, en font le choix le plus adapté et évident pour répondre aux besoins du client.
 
 ## Eléments de configuration
 

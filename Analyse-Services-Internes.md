@@ -90,7 +90,7 @@ Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est pl
  - Redémarrer Bind pour activer les nouveaux paramètres
 
 ### Postes Employés
-- Créer des containers docker basé sur une images ubuntu ( 1/sous réseau )
+- Créer des containers docker basé sur une image ubuntu ( 1/sous réseau )
 - Installer les logiciels adéquats :
     - mutt, 
     - dig

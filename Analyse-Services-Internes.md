@@ -37,7 +37,7 @@ Afin de maintenir un bon niveau de sécurité ces services doivent être placés
 
 ### Choix de la solution
 
-Le choix à été d'utiliser BIND9 comme serveur DNS car même si c'est le plus ancien il est le plus utilisé au monde, spécialement sur les systèmes de type UNIX.
+Nous avons choisi d'utiliser BIND9 comme serveur DNS car même si c'est le plus ancien il est le plus utilisé au monde, spécialement sur les systèmes de type UNIX.
 
 En plus d'être très flexible et stable, il peut être utilisé à la fois comme serveur faisant autorité et comme résolveur DNS.
 
@@ -68,7 +68,7 @@ Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix 
 
 ### Choix de la solution
 
-Le choix à été d'utiliser VSFTPD comme serveur de fichier car celui-ci est plus sécurisé et rapide.
+Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est plus sécurisé et rapide.
 
 ### Schéma d'implantation de la solution
 

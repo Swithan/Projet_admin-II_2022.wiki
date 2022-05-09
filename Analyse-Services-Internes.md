@@ -27,7 +27,7 @@ Afin de maintenir un bon niveau de sécurité ces services doivent être placés
 4.  PowerDNS : serveur DNS permettant de gérer des noms de domaines dans une base de données PostgreSQL ou MySQL
 
 
-### comparaison
+### Comparaison
 | Solution    | Documentation | SOA                 | Résolveur DNS      | 
 | ----------- |:-------------:| :------------------:|-------------------:|
 | BIND9       |   ⭐️⭐️⭐️⭐️⭐️    |         ✅          |         ✅         |
@@ -35,7 +35,7 @@ Afin de maintenir un bon niveau de sécurité ces services doivent être placés
 | CoreDNS     |   ⭐️⭐️⭐️       |         🅾️          |         ✅         |
 | PowerDNS    |   ⭐️⭐️⭐️       |         🅾️          |         🅾️         |
 
-### Choix, descriptif précis et justification de la solution
+### Choix de la solution
 
 Le choix à été d'utiliser BIND9 comme serveur DNS car même si c'est le plus ancien il est le plus utilisé au monde, spécialement sur les systèmes de type UNIX.
 
@@ -52,12 +52,23 @@ Malgré ces points positif, il possède un point négatif : obligation de le red
 ## Cloud interne
 
 ### Description des solutions
+Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix entre les protocoles suivant :
+
+1.   FTP ( File Transfer Protocol ): C'est l'un des moyens les plus rapides et les plus fluides de transférer des fichiers d'un ordinateur à un autre au sein du réseau.
+
+2.   SMB (Server Message Block ): C'est un protocole de communication client-serveur qui vous permet de transférer plusieurs messages entre le client et le serveur sur demande. De plus c'est l'un des moyens les plus courant qui permet de mettre en réseau des répertoires entre des machines Unix, Windows et MacOS ( via le logiciel SAMBA ) mais aussi de partager des ressources tel que des imprimantes sur le réseau.
 
 ### comparaison
 
-### Choix, descriptif précis et justification de la solution
-* VSFTPD
-Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes de type UNIX. Il supporte IPv6 , TLS et FTPS.
+| Solution    |     N° de port  | Utilisatoin en LAN  |  Vitesse de transfert  | Sécurité  | 
+| ----------- | :--------------:|--------------------:|-----------------------:|-------------:|
+| VSFTPD         |     20 & 21     |  Pas oligatoire     |     ⭐️⭐️⭐️⭐️⭐️           | ⭐️⭐️⭐️⭐️⭐️     |
+| SAMBA       |     139 ou 445  |    Obligatoire      |       ⭐️⭐️⭐️            |    ⭐️⭐️⭐️     |
+
+
+### Choix de la solution
+
+Le choix à été d'utiliser VSFTPD comme serveur de fichier car celui-ci est plus sécurisé et rapide.
 
 ### Schéma d'implantation de la solution
 
@@ -66,45 +77,65 @@ Il s'agit du serveur FTP le plus sécurisé et le plus rapide pour les systèmes
 
 
 ## Eléments de configuration
+
 ### SOA interne
  - Créer le fichier de configuration Docker
+ - Installer Bind9
  - Configurer le fichier de config de Bind ( named.conf )
- - Configurer le fichier de zone ( intranet.l2-6.ephec-ti.be )
-### Resolveur
+ - Configurer le fichier de zone avec les RR adéquats ( intranet.l2-6.ephec-ti.be )
+
+### Résolveur
  - Créer le fichier de configuration Docker
  - Configurer le fichier de config de Bind ( named.conf )
-
-### DB
+ - Redémarrer Bind pour activer les nouveaux paramètres
 
 ### Postes Employés
+- Créer des containers docker basé sur une images ubuntu ( 1/sous réseau )
+- Installer les logiciels adéquats :
+    - mutt, 
+    - dig
+    - lynx
 
 ### Cloud
- - Mettre en place le serveur FTP
-### Tester les services
- - Tester les services
+ - Créer le fichier de configuration Docker
+ - Installer vsftpd
+ - Ouvrir les ports 20 & 21 dans le friewall
+ - Créer les différents répertoires partagés et privés
+ - Configurer l'acces FTP ( /etc/vsftpd.conf )
+ - Sécuriser les transferts en activant TLS/SSL
+ - Redémarrer vsftpd pour activer les nouveaux paramètres
 
 ## Sources 
 
 ### SOA + Résolveur 
 
 [1] : Comparison of DNS server software 
-* date article : 30 avril 2022, 09:09 ( UTC )
+* date de publication : 30 avril 2022, 09:09 ( UTC )
 * lien :[https://en.wikipedia.org/wiki/Comparison_of_DNS_s erver_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.)
 
 [2] : Documentation ubuntu
-* date article: 08 mai 2022, 02:53
+* date de publication: 08 mai 2022, 02:53
 * lien : [https://doc.ubuntu-fr.org/bind9](https://doc.ubuntu-fr.org/bind9)
 
 [3] : How to use the Linux BIND command to install and configure DNS
-* date article : 30 aout 2021
+* date de publication : 30 aout 2021
 * lien : [https://www.redhat.com/sysadmin/dns-configuration-introduction](https://www.redhat.com/sysadmin/dns-configuration-introduction)
 
 
 ### Cloud interne 
-[1] : vsftpd , Probably the most secure and fastest FTP server for UNIX-like systems , https://security.appspot.com/vsftpd.html#about, Consulté le 30 avril 2022
-[2] : vsftpd , https://en.wikipedia.org/wiki/Vsftpd,Consulté le 30 avril 2022
-[3] : Ubuntu FTP server: How the setup functions
- , https://www.ionos.com/digitalguide/server/configuration/ubuntu-ftp-server-installation-and-configuration/, 05/08/2019, Consulté le 30 avril 2022
-[4] : vsftpd , https://en.wikipedia.org/wiki/Vsftpd,Consulté le 30 avril 2022
-[5] : vsftpd , https://en.wikipedia.org/wiki/Vsftpd,Consulté le 30 avril 2022
+[1] : Difference Between FTP and SMB
+* date de publication : 16 mai 2021
+* lien : [https://webhostingprime.com/difference-between-ftp-and-smb/#:~:text=FTP%20allows%20you%20to%20transfer,serial%20ports%2C%20and%20other%20resources.](https://webhostingprime.com/difference-between-ftp-and-smb/#:~:text=FTP%20allows%20you%20to%20transfer,serial%20ports%2C%20and%20other%20resources.)
+
+[2] : FTP vs SMB – What’s the Difference – (Performance/Speed/Security)
+* date de publication : 15 avril 2022
+* lien : [https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/](https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/)
+
+[3] : vsftpd
+* date de publication : /
+* lien : [https://security.appspot.com/vsftpd.html](https://security.appspot.com/vsftpd.html)
+
+[4] : How To Set Up vsftpd for a User's Directory on Ubuntu 20.04
+* date de publication : 01 octobre 2021
+* lien : [https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-20-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-20-04)
 

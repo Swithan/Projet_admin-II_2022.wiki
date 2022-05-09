@@ -109,15 +109,15 @@ Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est pl
 
 ### SOA + Résolveur 
 
-1. Comparison of DNS server software 
+**1. Comparison of DNS server software **
 * date de publication : 30 avril 2022, 09:09 ( UTC )
 * lien :[https://en.wikipedia.org/wiki/Comparison_of_DNS_s erver_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.)
 
-2. Documentation ubuntu
+**2. Documentation ubuntu
 * date de publication: 08 mai 2022, 02:53
 * lien : [https://doc.ubuntu-fr.org/bind9](https://doc.ubuntu-fr.org/bind9)
 
-3. How to use the Linux BIND command to install and configure DNS
+**3. How to use the Linux BIND command to install and configure DNS
 * date de publication : 30 aout 2021
 * lien : [https://www.redhat.com/sysadmin/dns-configuration-introduction](https://www.redhat.com/sysadmin/dns-configuration-introduction)
 

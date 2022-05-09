@@ -69,12 +69,11 @@ Toutes les zones DNS ont besoin d'un enregistrement SOA afin de se conformer aux
 
 ## Choix et justification
 
-Nous avons opté pour **BIND** car il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]). Contrairement à ses principaux concurrents, BIND bénéficie d'une prise en charge complète du DNSSEC, d'un mode autoritaire et de la prise en charge IPV6. toutes ces caractéristiques réunies en font le choix le plus adapté à nos besoins techniques.
+Nous avons opté pour **BIND** car contrairement à ses principaux concurrents, il peut jouer le rôle de serveur autoritaire mais également de résolveur. 
 
-Il est sécurisé grâce à sa prise en charge complète du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il peut jouer le rôle de serveur autoritaire mais également de résolveur. Il propose des APIs afin de s’intégrer à d’autres applications informatiques. Ces intégrations permettent par exemple de se connecter à une base de données ce qui est essentiel car le site www.b2b.woodytoys.be
-nécessite une base de données, d’échanger des données, ou bien encore de synchroniser des fichiers entre plusieurs programmes informatiques via une extension, un plugin, ou une API. 
+Il est sécurisé grâce à sa prise en charge complète du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il propose des APIs afin de s’intégrer à d’autres applications informatiques. Ces intégrations permettent par exemple de se connecter à une base de données ce qui est essentiel car le site www.b2b.woodytoys.be
 
-BIND9 est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
+##BIND9## est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
 Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse IP à l'origine de la requête.[10]
 
 Voici la liste des principaux avantages:  [13]
@@ -95,6 +94,8 @@ Voici la liste des principaux avantages:  [13]
 
 – Recherche avancée  
 
+Il est open source donc gratuit, c'est le plus répandu (70% environ des dns sur le web en 2005 [8] et 79% en 2008 [9]). L'entreprise cliente ayant besoin d'un serveur SOA et d'une prise en charge DNSSEC (voir besoins techniques), des serveurs DNS comme ##PDNSD## ou ##DJDBNS## ne pourront donc pas répondre à ces exigences techniques. Toutes les caractéristiques de ##BIND## réunies, à savoir le mode autoritaire et la prise en charge DNSSEC, en font le choix le plus adapté et évident pour répondre aux besoins du client.
+
 ## Eléments de configuration
 
 ### installation de bind9:
@@ -107,112 +108,22 @@ On dispose désormais d’un ensemble de fichiers de configuration que l’on va
 - Fichier de zones /etc/named.rfc1912.zones
 - Fichier de clé /etc/named.root.key
 
-### configuration:
+### ajuster les options dans /etc/named.conf
 
-Le fichier /etc/named.conf contient principalement les options de notre serveur DNS maître. Il faut préciser quelle(s) adresse(s) va (ou vont) être autorisé et suivie(s). On doit alors ajouter l’adresse de notre serveur DNS primaire :
+Le fichier /etc/named.conf contient principalement les options de notre serveur DNS maître. 
 
-        options {
-                listen-on port 53 { 192.168.1.172; localhost; };
+On peut ensuite préciser que l’on souhaite utiliser le mode récursif lorsque des requêtes sont émises et autoriser les réseaux ou zones sur lesquelles on peut envoyer ces requêtes en cas de réponse vide
 
-On peut ensuite préciser que l’on souhaite utiliser le mode récursif lorsque des requêtes sont émises et autoriser les réseaux ou zones sur lesquelles on peut envoyer ces requêtes en cas de réponse vide :
+### Créer le fichiers de zones (/var/named)
 
-        recursion yes;
-        allow-query     { 192.168.1.0/24; 127.0.0.1/8; localhost; };
+On va maintenant créer les deux fichiers de zones : l’un pour la résolution standard et l’autre pour la résolution inverse
 
-### Création des fichiers de zones:
-
-On va maintenant créer les deux fichiers de zones : l’un pour la résolution standard et l’autre pour la résolution inverse, le tout pour notre domaine "mydmn.org". Dans le répertoire /var/named on va devoir créer les deux fichiers suivants :
-
-       /var/named/named.mydmn.org
-       /var/named/named .1.168.192.in-addr.arpa
-
-On pourrait les nommer autrement. Mais, l’avantage de donner le nom du domaine et la zone inverse d’adresse, c’est de permettre, lorsque l’on a plusieurs dizaines ou plusieurs centaines de domaines à gérer, de s’y retrouver.
-On devra donc déclarer les lignes suivantes, dans le fichier named.mydmn.org :
-
-       $TTL 3600
-
-         @ IN SOA masterdns.mydmn.org. root.mydmn.org. (
-                 20170423         ; serial
-                 10800              ; refresh
-                 3600                ; retry
-                 604800             ; expire
-                 86400              ; minimum
-         )
-
-         @  IN          NS     masterdns.mydmn.org.
-         @  IN          NS     slavedns.mydmn.org.
-         @  IN          A           192.168.1.150
-         @  IN          A           192.168.1.151
-         @  IN          A           192.168.1.152
-         @  IN          A           192.168.1.153
-
-Pour le fichier de zone reverse, on peut également prendre celui appelé named.loopback et le copier en named.1.168.192.in-addr-arpa. On peut ensuite y déclarer les lignes suivantes :
-
-       $TTL 86400
-
-         @       IN SOA  masterdns.mydmn.org. root.mydmn.org. (
-                                         20170423 ; serial
-                                             3600 ; refresh
-                                             1800 ; retry
-                                           604800 ; expire
-                                           86400 ; minimum
-         )
-         @               IN      NS      masterdns.mydmn.org.
-         @               IN      NS      slavedns.mydmn.org.
-         @               IN      PTR     mydmn.org.
-         masterdns       IN      A       192.168.1.172
-         slavedns        IN      A       192.168.1.173
-         client1         IN      A       192.168.1.150
-         client2         IN      A       192.168.1.151
-         client3         IN      A       192.168.1.152
-         client4         IN      A       192.168.1.153
-         172             IN      PTR     masterdns.mydmn.org.
-         173             IN      PTR     slavedns.mydmn.org.
-         150             IN      PTR     client1.mydmn.org.
-         151             IN      PTR     client2.mydmn.org.
-         152             IN      PTR     client3.mydmn.org.
-         153             IN      PTR     client4.mydmn.org.
 
 ### Déclaration des zones:
 
-Pour finir, on peut déclarer les zones à utiliser directement dans le fichier /etc/named.rfc1912.zones en l’éditant et lui ajoutant les lignes suivantes :
-       …
-       zone "mydmn.org" {
-                 type master;
-                 file "named.mydmn.org";
-                 notify yes;
-                 allow-transfer { 192.168.1.173; };
-                 allow-update { key rndc.key; };
-         };
-  
-       zone "1.168.192.in-addr.arpa" {
-                 type master;
-                 file "named.1.168.192.in-addr.arpa";
-                 notify yes;
-                 allow-transfer { 192.168.1.173; };
-                 allow-update { key rndc.key; };
-       };
+Pour finir, on peut déclarer les zones à utiliser directement dans le fichier /etc/named.rfc1912.zones en l’éditant 
 
-### Vérification de la configuration:
 
-Avant de lancer le service et de commencer à utiliser notre serveur DNS, il convient de s’assurer que l’on n’a rien oublié et que le paramétrage ne contient aucune erreur :
- 
-       named-checkconf /etc/named.conf
-
-Ensuite, on peut passer à la vérification de la configuration, zone par zone, en exécutant les commandes suivantes :
-
-       named-checkzone mydmn.org /var/named/named.mydmn.org
-       zone mydmn.org/IN: loaded serial 20170423
-       OK
-
-       named-checkzone 1.168.192.in-addr.arpa /var/named/1.168.192.in-addr.arpa
-       Zone 0.168.192.in-addr.arpa/IN: loaded serial 20170423
-       OK
-
-Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicite pour corriger et relancer les commandes de vérifications, jusqu’à ce qu’il n’y ait plus aucun problème. On peut alors démarrer le service DNS et le rendre automatique lors des redémarrages du système :
-
-       service named start
-       chkconfig named on
 
 [15]
 
@@ -221,24 +132,37 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
 #
 
 - [1] livre: The DECLINE and Fall of BIND 10
+
+    date de publication: 2014 Mai 14
       
     auteur: Shane Kerr
       
     lien: https://ripe68.ripe.net/presentations/208-The_Decline_and_Fall_of_BIND_10.pdf
 
+    consulté le 18 avril 2022
+
 #
 
 - [2] article de "DBpedia.com"
+
+    date: 17 August 2020, à 17:06 (UTC)
       
     lien: https://dbpedia.org/page/Pdnsd
+
+    consulté le 18 avril 2022
 
 #
 
 - [3] publication internet
       
     auteur: D. J. Bernstein
+
+    date: 2005
       
     lien: http://cr.yp.to/djbdns/guarantee.html
+
+    consulté le 18 avril 2022
+
 
 #
 
@@ -250,9 +174,11 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
       
     lien: https://www.ionos.fr/digitalguide/serveur/know-how/resolution-de-noms-quest-ce-quun-serveur--dns/#:~:text=Serveur%20DNS%20autoritaire%20%3A%20un%20serveur,un%20serveur%20autoritaire%20au%20minimum.
 
+    consulté le 20 avril 2022
+
 #
 
-- [5] article internet
+- [5] "Qu'est-ce que le DNS récursif ?"
       
     auteur: "cloudfare.com"
       
@@ -260,9 +186,11 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
      
     lien: https://www.cloudflare.com/fr-fr/learning/dns/what-is-recursive-dns/
 
+    consulté le 20 avril 2022
+
 #
 
-- [6] article internet
+- [6] "Bind vs dnsmasq vs PowerDNS vs Unbound"
       
     auteur: Kibet John
       
@@ -270,13 +198,19 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
       
     lien: https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
 
+    consulté le 25 avril 2022
+
 #
 
 - [7] livre: "DNS Server (and Related) Software for Unix"
       
     auteur: Rick Moen
+
+    Date: Sat, 23 Nov 2002 14:51:17 
       
     lien: http://linuxmafia.com/faq/Network_Other/dns-servers.html
+
+    consulté le 25 avril 2022
 
 #
 
@@ -288,6 +222,8 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
       
     lien: http://mydns.bboy.net./survey/
 
+    consulté le 26 avril 2022
+
 #
 
 - [9] livre: "Building a Server with FreeBSD 7: A Modular Approach" 
@@ -298,53 +234,87 @@ Lorsqu’il y a une erreur, généralement le texte en est suffisamment explicit
       
     lien : https://books.google.fr/books?id=0yOzQrMYLJQC&pg=PA73&dq=%22slightly+over+79+percent+of+DNS+servers+use+BIND%22#v=onepage&q=%22slightly%20over%2079%20percent%20of%20DNS%20servers%20use%20BIND%22&f=false
 
+     consulté le 26 avril 2022
+
 #
 
 - [10] livre: Geocasting in Mobile Ad Hoc Networks: Location-Based Multicast Algorithms �
       
      auteur: Young-Bae Ko and Nitin H. Vaidya
+
+     date: Mars 1998
       
      lien: http://courses.csail.mit.edu/6.885/spring06/papers/KoVaidya.pdf
 
+     consulté le 26 avril 2022
+
 #
 
-- [11] article du 12 JANVIER 2021 
+- [11]  "Les Meilleurs Serveurs DNS en Termes de Vitesse et de Confidentialité en 2021"
       
      auteur: "ENZO"
+
+     date: 12 JANVIER 2021
       
      lien: https://gtemps.com/meilleurs-serveurs-dns/
 
+     consulté le 26 avril 2022
+
 #
 
-- [12] article du 21 AVRIL 2022
+- [12] "Best DNS servers of 2022: Boost your internet speed with these free, public services"
        
      auteur: Mike Williams
+
+     date: du 21 AVRIL 2022
        
      lien: https://www.techradar.com/news/best-dns-server
 
-- [13] article internet
+     consulté le 26 avril 2022
+
+#
+
+- [13] "BIND9 : Avis, Prix, Présentation et Alternatives"
       
      auteur: www.logiciels.pro
       
      lien: https://www.logiciels.pro/logiciel-saas/bind9/
 
+     consulté le 26 avril 2022
+
 #
 
-- [14] article internet
+- [14] "Quels Sont Les Différents Types De DNS ?"
       
      auteur: www.geekeries.fr
+
+     date: JANVIER 31, 2022
       
      https://www.geekeries.fr/quels-sont-les-differents-types-de-dns/
 
+     consulté le 26 avril 2022
+
 #
 
-- [15] auteur: Philippe PIERRE
+- [15] "DNS : découverte du protocole et mise en oeuvre sous Linux"
+
+     auteur: Philippe PIERRE
+
+     date: 2022
       
      lien: https://www.it-connect.fr/chapitres/dns-installer-un-serveur-bind-sous-linux/
 
+     consulté le 27 avril 2022
+
 #
 
-- [16] auteur: cloudfare.com
+- [16] "Qu'est-ce qu'un enregistrement DNS SOA ?"
+
+     auteur: Cloudflare, Inc
+
+     date: 2022
       
      lien: https://www.cloudflare.com/fr-fr/learning/dns/dns-records/dns-soa-record/
+
+     consulté le 02 MAI 2022
        

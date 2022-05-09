@@ -71,7 +71,7 @@ Toutes les zones DNS ont besoin d'un enregistrement SOA afin de se conformer aux
 
 Nous avons opté pour **BIND** car contrairement à ses principaux concurrents, il peut jouer le rôle de serveur autoritaire mais également de résolveur. 
 
-Il est sécurisé grâce à sa prise en charge complète du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il propose des APIs afin de s’intégrer à d’autres applications informatiques. Ces intégrations permettent par exemple de se connecter à une base de données ce qui est essentiel car le site www.b2b.woodytoys.be
+Il est sécurisé grâce à sa prise en charge complète du DNSSEC qui permet de fournir au client DNS une identification cryptée. Il propose des APIs afin de s’intégrer à d’autres applications informatiques. Ces intégrations permettent par exemple de se connecter à une base de données ce qui est essentiel car le site www.b2b.woodytoys.be dispose d'une base de données.
 
 ##BIND9## est donc compatible avec la plupart des systèmes d’informations d’entreprises ainsi qu’avec la plupart des systèmes d’exploitation (OS) comme Windows, Mac OS, et Linux car il est accessible depuis un navigateur web [13] 
 Le patch GeoDNS permet d'envoyer des réponses DNS différentes selon l'adresse IP à l'origine de la requête.[10]

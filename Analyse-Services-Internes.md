@@ -109,33 +109,33 @@ Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est pl
 
 ### SOA + Résolveur 
 
-[1] : Comparison of DNS server software 
+1. Comparison of DNS server software 
 * date de publication : 30 avril 2022, 09:09 ( UTC )
 * lien :[https://en.wikipedia.org/wiki/Comparison_of_DNS_s erver_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.)
 
-[2] : Documentation ubuntu
+2. Documentation ubuntu
 * date de publication: 08 mai 2022, 02:53
 * lien : [https://doc.ubuntu-fr.org/bind9](https://doc.ubuntu-fr.org/bind9)
 
-[3] : How to use the Linux BIND command to install and configure DNS
+3. How to use the Linux BIND command to install and configure DNS
 * date de publication : 30 aout 2021
 * lien : [https://www.redhat.com/sysadmin/dns-configuration-introduction](https://www.redhat.com/sysadmin/dns-configuration-introduction)
 
 
 ### Cloud interne 
-[1] : Difference Between FTP and SMB
+1. Difference Between FTP and SMB
 * date de publication : 16 mai 2021
 * lien : [https://webhostingprime.com/difference-between-ftp-and-smb/#:~:text=FTP%20allows%20you%20to%20transfer,serial%20ports%2C%20and%20other%20resources.](https://webhostingprime.com/difference-between-ftp-and-smb/#:~:text=FTP%20allows%20you%20to%20transfer,serial%20ports%2C%20and%20other%20resources.)
 
-[2] : FTP vs SMB – What’s the Difference – (Performance/Speed/Security)
+2. FTP vs SMB – What’s the Difference – (Performance/Speed/Security)
 * date de publication : 15 avril 2022
 * lien : [https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/](https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/)
 
-[3] : vsftpd
+3. vsftpd
 * date de publication : /
 * lien : [https://security.appspot.com/vsftpd.html](https://security.appspot.com/vsftpd.html)
 
-[4] : How To Set Up vsftpd for a User's Directory on Ubuntu 20.04
+4. How To Set Up vsftpd for a User's Directory on Ubuntu 20.04
 * date de publication : 01 octobre 2021
 * lien : [https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-20-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-20-04)
 

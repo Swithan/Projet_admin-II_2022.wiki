@@ -10,9 +10,7 @@ Les employés doivent pouvoir communiquer entre depuis l'entreprise mais aussi d
 
 ## Description des solutions
 
-TODO : lister les solutions possibles
-
-- 
+- Asterix 
 - 
 
 ## Comparatif
@@ -20,6 +18,8 @@ TODO : lister les solutions possibles
 TODO : Résumé comparatif (idéalement un tableau)
 
 ## Choix et justification
+
+## Plan de numérotation
 
 ## Sources
 * [https://doc.ubuntu-fr.org/asterisk](https://doc.ubuntu-fr.org/asterisk)

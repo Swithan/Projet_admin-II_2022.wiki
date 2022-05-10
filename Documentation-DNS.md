@@ -104,7 +104,7 @@ Ensuite il faut expliciter les records comme expliqué ci-dessus
 
 Pour que les modifications faites soient effectives sur le serveur, la commande suivant doit être effectuée : 
 
-´´´sudo service bind9 reload´´´
+```sudo service bind9 reload```
 
 # Troubleshooting
 
@@ -168,4 +168,17 @@ Il est nécessaire de désigner les ports et les protocoles utilisés soit lors 
       - "53:53/udp"
 ...
 ```
+
+#TODO
+
+update just bind
+
+ajouter/modifier
+
+
+logs dans syslog (modif config bind)
+
+
+erreur frequentes
+
 

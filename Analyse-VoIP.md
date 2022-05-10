@@ -37,23 +37,41 @@ Cette liste est non exhaustive, mais reprends les solutions les plus utilisées 
 
 ### Asterisk 
 
+Asterisk est un framework gratuit et open source pour la création d'applications de communication et est sponsorisé par Sangoma.
+Il utilise les protocoles : H.230, H.323, SIP ( Session Initiation Protocol ) et IAX ( Inter-Asterix eXchange ).
+Ce dernier permet la communication entre deux serveurs Asterisk par exemple.
 
+De plus Asterisk peut jouer le rôle de registrar mais aussi de passerelle vers d'autres réseaux publiques tels que RTC ( réseau téléphonique commuté ), GSM (Global System for Mobile Communications), etc.
+
+Il possèdent également des fonctionnalités de routage d'appel, menu vocal, boîtes vocales,... 
 
 ### FreeSWITCH
 
+FreeSWITCH est un serveur d'applications gratuit et open-source pour la communication WebRTC, vidéo, VoIP.
+Il est multiplateforme, en effet il peut tourner tant sur Linux que Windows ou MacOS ou encore FreeBSD.
+Il peut servir de passerelle entre PSTN ( Public switched telephone network ), SIP , WebRTC et de nombreux autres protocoles de communication.
+Il fournir des solutions de PBX, IVR, vidéoconférences avec chat et partage d'écran.
 
 ## Comparatif
+
+| Solution                |   Asterisk   |  FreeSWITCH  |   
+| -----------------------|----------  | ----------|
+| Open Source             |       c      |       c      |
+| Gratuit                 |       c      |       c      |
+| SIP                     |       c      |       c      |
+| OS                      |       c      |       c      |
+| Soft-phone              |       c      |       c      |
+| redirection d'appels    |       c      |       c      |
+| boîtes vocales          |       c      |       c      |
+| Encombrement du serveur |       c      |       c      |
 
 
 
 ## Choix et justification
 
-## Plan de numérotation
-
-## Sources
-* [https://doc.ubuntu-fr.org/asterisk](https://doc.ubuntu-fr.org/asterisk)
-
 TODO : Donner la solution choisie et ses raisons
+
+## Plan de numérotation
 
 ## Eléments de configuration
 
@@ -65,3 +83,23 @@ TODO : Liste d'étapes pour l'installation de la solution choisie
 * date de publication : 25 septembre 2020 ( UTC )
 * auteur : François Giffinet
 * lien : [https://sip.goffinet.org/voip/telephonie-logiciels-open-source/](https://sip.goffinet.org/voip/telephonie-logiciels-open-source/)
+
+2. Asterisk (For VoIP)
+* date de publication : 03 fevrier 2022 ( UTC )
+* lien : [https://doc.ubuntu-fr.org/asterisk](https://doc.ubuntu-fr.org/asterisk)
+
+3. Asterisk web site
+* date de publication : 2021 ( UTC )
+* lien :[https://www.asterisk.org/](https://www.asterisk.org/)
+
+4. Astérisque (logiciel)
+* date de publication : 5 mai 2021 13:44 ( UTC )
+* lien :[https://fr.wikipedia.org/wiki/Asterisk_(logiciel)](https://fr.wikipedia.org/wiki/Asterisk_(logiciel))
+
+5. FreeSWITCH web site
+* date de publication : 2020 ( UTC )
+* lien :[https://freeswitch.com/](https://freeswitch.com/)
+
+6. FreeSWITCH
+* date de publication : 20 janvier 2022 01:48 ( UTC )
+* lien :[https://en.wikipedia.org/wiki/FreeSWITCH](https://en.wikipedia.org/wiki/FreeSWITCH)

@@ -78,22 +78,27 @@ De plus vu qu'il est plus ancien, il possède une plus grande documentation, ce 
 
 ## Plan de numérotation
 
+Pour le plan de numérotation nous avons utilisé la logique suivante :
+ 
+[Numéro du site][numéro du département][numéro de l'utilisateur 0 à 99]
+
+Ce ci permettra à l'entreprise de pouvoir facilement évoluer dans le temps.
+
+
 | Departement      |   Utilisateur   |  Matériel  | Numéro | 
-| ---------------- | :----------: | :-----------: | --: |
-| Direction        |  Directeur    |       ✅      | |
-| Direction        |  Secrétaire  |       ✅      | |
-| Departement      |   Utilisateur   |  Matériel  | Numéro | 
-| ---------------- | :----------: | :-----------: | --: |
-| Direction        |  Directeur    |       ✅      | |
-| Direction        |  Secrétaire  |       ✅      | |
-| Comptabilité     |       ✅     |       ✅      | |
-| Comptabilité     |       ✅     |       ✅      | |
-| Comptabilité     |       ✅     |       ✅      | |
-| ---------------- | :----------: | :-----------: | |
-| Commerciaux      |       ✅     |       ✅      | |
-| ---------------- | :----------: | :-----------: | |
-| Ouvriers         |    Atelier   |       ✅      | |
-| Ouvriers         |     Hangar   |       ✅      | |
+| ---------------- | :----------: | :-----------: | --:    |
+| Direction        |              |               | 11**   |
+| Direction        |  Secrétaire  |  Softphone    |  1101   |
+| Direction        |  Directeur   |  Poste Fixe   | 1102    |
+| Comptabilité     |              |               | 12**    |
+| Comptabilité     |   Général    |               | 1200    |
+| Comptabilité     | Comptable 1  |  Poste Fixe   | 1201    |
+| Comptabilité     | Comptable 2  |  Poste Fixe   | 1202    |
+| Commerciaux      |              |               | 13**    |
+| Commerciaux      | comerciale 1 |Poste Fixe & Softphone | 1301    |
+| Ouvriers         |              |               | 14**    |
+| Ouvriers         |    Atelier   |  Poste Fixe   | 1401    |
+| Ouvriers         |     Hangar   |  Poste Fixe   | 1402    |
 
 
 ## Eléments de configuration

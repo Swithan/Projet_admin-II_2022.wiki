@@ -24,17 +24,27 @@
 - Plan d'adressage pouvant évoluer facilement
 - Boîte vocales
 - Postes fixes & Softphones
+- Resource Record adéquat dans les services DNS Interne & Externe
 
 # Solutions
 
+- Asterisk 
+- FreeSWITCH
+
+Cette liste est non exhaustive, mais reprends les solutions les plus utilisées et documentées.
+
 ## Description des solutions
 
-- Asterix 
-- 
+### Asterisk 
+
+
+
+### FreeSWITCH
+
 
 ## Comparatif
 
-TODO : Résumé comparatif (idéalement un tableau)
+
 
 ## Choix et justification
 
@@ -48,3 +58,10 @@ TODO : Donner la solution choisie et ses raisons
 ## Eléments de configuration
 
 TODO : Liste d'étapes pour l'installation de la solution choisie
+
+## Sources
+
+1. Aperçu des logiciels de téléphonie Open Source 
+* date de publication : 25 septembre 2020 ( UTC )
+* auteur : François Giffinet
+* lien : [https://sip.goffinet.org/voip/telephonie-logiciels-open-source/](https://sip.goffinet.org/voip/telephonie-logiciels-open-source/)

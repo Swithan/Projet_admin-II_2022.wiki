@@ -6,10 +6,10 @@ Nous avons choisi de répartir l'implémentation des services sur 3 VPS:
 - VPS Charles: services internes et resolver DNS 
 
 ## avantages:
-Répartir les différents services sur plusieurs VPS assure une meilleure sécurité. ainsi le prototype est moins exposé aux pannes ou aux attaques DNS car le DNS interne n'est pas sur le même VPS que le serveur DNS externe. Cette architecture permet de limiter les risques de panne généralisée des services du réseau.
+Répartir les différents services sur plusieurs VPS assure une meilleure sécurité. ainsi le prototype est moins exposé aux pannes ou aux attaques DNS car le DNS interne n'est pas sur le même VPS que le serveur DNS externe. Cette architecture permet de limiter les risques de pannes généralisées des services du réseau.
 
 ## inconvénients: 
-Cette architecture implique plus de maintenance du fait que le réseau repose sur plusieurs VPS. Il y a besoin de firewall entre les différents VPS afin de protéger le trafic. Ce choix génère un coût plus élevé que car il y a trois VPS au lieu d'un. 
+Cette architecture implique plus de maintenance du fait que le réseau repose sur plusieurs VPS. Il y a besoin de **firewall** entre les différents VPS afin de protéger le trafic. Ce choix génère un coût plus élevé que car il y a trois VPS au lieu d'un. 
 
 # Subnets:
 
@@ -41,3 +41,20 @@ Cette architecture implique plus de maintenance du fait que le réseau repose su
 
 
 TODO : Explication du schéma
+
+
+# Lexique
+
+**firewall**: "Traduit en français par le terme de pare-feu, un firewall désigne dans le monde informatique un logiciel ou un matériel dont la principale fonction est d'assurer la sécurité d'un réseau. Dit autrement, le firewall se présente comme une barrière de sécurité ou un mur empêchant certaines informations de sortir d'un réseau informatique. Côté fonctionnement, le firewall contrôle et filtre le trafic d'informations entre différentes zones (Internet et un réseau interne), grâce à différents critères de filtrage comme l'adresse IP d'origine ou de destination, la taille des données, etc." [1]
+
+# source
+
+[1] "Firewall : définition, traduction et acteurs"
+
+   auteur: la rédaction du journal du net
+
+   dernière date de mise à jour: 09/01/19 09:01
+
+   url: https://www.journaldunet.fr/web-tech/dictionnaire-du-webmastering/1203449-firewall-definition-traduction-et-acteurs/#:~:text=Traduit%20en%20fran%C3%A7ais%20par%20le,la%20s%C3%A9curit%C3%A9%20d'un%20r%C3%A9seau.
+
+

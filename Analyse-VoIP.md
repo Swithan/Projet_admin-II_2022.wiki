@@ -86,7 +86,7 @@ Ce ci permettra à l'entreprise de pouvoir facilement évoluer dans le temps.
 
 
 | Departement      |   Utilisateur   |  Matériel  | Numéro | 
-| ---------------- | :----------: | :-----------: | --:    |
+| ---------------- | :----------: | :-----------: | :--:    |
 | Direction        |              |               | 11**   |
 | Direction        |  Secrétaire  |  Softphone    |  1101   |
 | Direction        |  Directeur   |  Poste Fixe   | 1102    |
@@ -103,7 +103,13 @@ Ce ci permettra à l'entreprise de pouvoir facilement évoluer dans le temps.
 
 ## Eléments de configuration
 
-TODO : Liste d'étapes pour l'installation de la solution choisie
+- Créer le fichier de configuration Docker
+- Télécharger et installer Asterisk
+- configurer le fichier sip.conf ( Configuration globale d'Asterisk )
+- configurer le fichier  user.conf ( Configuration des utilisateurs )
+- configurer le fichier  extension.conf (Configuration des extensions )
+- configurer le fichier  voicemail.conf ( Configuration des messageries )
+- lancer Asterisk
 
 ## Sources
 

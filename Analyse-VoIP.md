@@ -82,7 +82,10 @@ De plus vu qu'il est plus ancien, il possède une plus grande documentation, ce 
 | ---------------- | :----------: | :-----------: | --: |
 | Direction        |  Directeur    |       ✅      | |
 | Direction        |  Secrétaire  |       ✅      | |
-| ---------------- | :----------: | :-----------: | |
+| Departement      |   Utilisateur   |  Matériel  | Numéro | 
+| ---------------- | :----------: | :-----------: | --: |
+| Direction        |  Directeur    |       ✅      | |
+| Direction        |  Secrétaire  |       ✅      | |
 | Comptabilité     |       ✅     |       ✅      | |
 | Comptabilité     |       ✅     |       ✅      | |
 | Comptabilité     |       ✅     |       ✅      | |

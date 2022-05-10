@@ -110,33 +110,54 @@ Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est pl
 
 ### SOA + Résolveur 
 
-1. Comparison of DNS server software 
+1. Comparison of DNS server software
+* auteur : /
+* Affiliation : Wikipedia
 * date de publication : 30 avril 2022, 09:09 ( UTC )
+* date consultation : 09 mai 2022
 * lien :[https://en.wikipedia.org/wiki/Comparison_of_DNS_s erver_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.)
 
 2. Documentation ubuntu
+* auteurs : Contributeurs principaux, lmrv
+* Affiliation : ubuntu-fr
 * date de publication: 08 mai 2022, 02:53
+* date consultation : 09 mai 2022
 * lien : [https://doc.ubuntu-fr.org/bind9](https://doc.ubuntu-fr.org/bind9)
 
 3. How to use the Linux BIND command to install and configure DNS
+* auteur :  Ashish Bharadwaj Madabhushana
+* Affiliation : redhatc
 * date de publication : 30 aout 2021
+* date consultation : 09 mai 2022
 * lien : [https://www.redhat.com/sysadmin/dns-configuration-introduction](https://www.redhat.com/sysadmin/dns-configuration-introduction)
 
 
 ### Cloud interne 
 1. Difference Between FTP and SMB
+* auteur : admin site web
+* Affiliation : webhostingprime
 * date de publication : 16 mai 2021
+* date consultation : 09 mai 2022
 * lien : [https://webhostingprime.com/difference-between-ftp-and-smb/#:~:text=FTP%20allows%20you%20to%20transfer,serial%20ports%2C%20and%20other%20resources.](https://webhostingprime.com/difference-between-ftp-and-smb/#:~:text=FTP%20allows%20you%20to%20transfer,serial%20ports%2C%20and%20other%20resources.)
 
 2. FTP vs SMB – What’s the Difference – (Performance/Speed/Security)
+* auteur : Hitesh Jethva
+* Affiliation : cloudinfrastructureservices
 * date de publication : 15 avril 2022
+* date consultation : 09 mai 2022
 * lien : [https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/](https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/)
 
 3. vsftpd
+* auteur : Chris Evans
+* Affiliation : appspot
 * date de publication : /
+* date consultation : 09 mai 2022
 * lien : [https://security.appspot.com/vsftpd.html](https://security.appspot.com/vsftpd.html)
 
 4. How To Set Up vsftpd for a User's Directory on Ubuntu 20.04
+* auteurs : Melissa AndersonKathleen Juell & Jeanelle Horcasitas
+* Affiliation : digitalocean
 * date de publication : 01 octobre 2021
+* date consultation : 09 mai 2022
 * lien : [https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-20-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-20-04)
 

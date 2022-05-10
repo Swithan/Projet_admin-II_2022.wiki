@@ -26,6 +26,7 @@ Afin de maintenir un bon niveau de sécurité ces services doivent être placés
 3.  CoreDNS : serveur DNS écrit en Go (Go est un langage de programmation open source qui facilite la création de logiciels simples , fiables et efficaces). Il peut être utilisé dans une multitude d'environnements en raison de sa flexibilité.
 4.  PowerDNS : serveur DNS permettant de gérer des noms de domaines dans une base de données PostgreSQL ou MySQL
 
+Cette liste est non exhaustive, mais reprends les solutions les plus utilisées et documentées.
 
 ### Comparaison
 | Solution    | Documentation | SOA                 | Résolveur DNS      | 

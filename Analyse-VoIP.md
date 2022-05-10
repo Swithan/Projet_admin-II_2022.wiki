@@ -26,16 +26,16 @@
 - Postes fixes & Softphones
 - Resource Record adéquat dans les services DNS Interne & Externe
 
-# Solutions
+# Solutions [1]
 
 - Asterisk 
 - FreeSWITCH
 
 Cette liste est non exhaustive, mais reprends les solutions les plus utilisées et documentées.
 
-## Description des solutions
+## Description des solutions 
 
-### Asterisk 
+### Asterisk [3 & 4]
 
 Asterisk est un framework gratuit et open source pour la création d'applications de communication et est sponsorisé par Sangoma.
 Il utilise les protocoles : H.230, H.323, SIP ( Session Initiation Protocol ) et IAX ( Inter-Asterix eXchange ).
@@ -45,14 +45,14 @@ De plus Asterisk peut jouer le rôle de registrar mais aussi de passerelle vers 
 
 Il possèdent également des fonctionnalités de routage d'appel, menu vocal, boîtes vocales,... 
 
-### FreeSWITCH
+### FreeSWITCH [5]
 
 FreeSWITCH est un serveur d'applications gratuit et open-source pour la communication WebRTC, vidéo, VoIP.
 Il est multiplateforme, en effet il peut tourner tant sur Linux que Windows ou MacOS ou encore FreeBSD.
 Il peut servir de passerelle entre PSTN ( Public switched telephone network ), SIP , WebRTC et de nombreux autres protocoles de communication.
 Il fournir des solutions de PBX, IVR, vidéoconférences avec chat et partage d'écran.
 
-## Comparatif
+## Comparatif [6]
  
 | Solution                |   Asterisk   |  FreeSWITCH  |   
 | ----------------------- | :----------: | :-----------: |
@@ -101,9 +101,8 @@ Ce ci permettra à l'entreprise de pouvoir facilement évoluer dans le temps.
 | Ouvriers         |     Hangar   |  Poste Fixe   | 1402    |
 
 
-## Eléments de configuration
+## Eléments de configuration [2]
 
-- Créer le fichier de configuration Docker
 - Télécharger et installer Asterisk
 - configurer le fichier sip.conf ( Configuration globale d'Asterisk )
 - configurer le fichier  user.conf ( Configuration des utilisateurs )
@@ -113,31 +112,43 @@ Ce ci permettra à l'entreprise de pouvoir facilement évoluer dans le temps.
 
 ## Sources
 
-1. Aperçu des logiciels de téléphonie Open Source 
+1. Aperçu des logiciels de téléphonie Open Source
+* auteur : François Goffinet
+* Affiliation : goffinet
 * date de publication : 25 septembre 2020 ( UTC )
-* auteur : François Giffinet
+* date consultation : 10 mai 2022 ( UTC )
 * lien : [https://sip.goffinet.org/voip/telephonie-logiciels-open-source/](https://sip.goffinet.org/voip/telephonie-logiciels-open-source/)
 
 2. Asterisk (For VoIP)
+* auteur : /
+* Affiliation : ubuntu-fr
 * date de publication : 03 fevrier 2022 ( UTC )
 * lien : [https://doc.ubuntu-fr.org/asterisk](https://doc.ubuntu-fr.org/asterisk)
 
 3. Asterisk web site
+* auteur : Sangoma Technologies
+* Affiliation : asterisk
 * date de publication : 2021 ( UTC )
-* lien :[https://www.asterisk.org/](https://www.asterisk.org/)
+* date consultation : 10 mai 2022 ( UTC )
+* lien :[https://www.asterisk.org/get-started/](https://www.asterisk.org/get-started/)
 
 4. Astérisque (logiciel)
+* auteur : /
+* Affiliation : wikipedia
 * date de publication : 5 mai 2021 13:44 ( UTC )
+* date consultation : 10 mai 2022 ( UTC )
 * lien :[https://fr.wikipedia.org/wiki/Asterisk_(logiciel)](https://fr.wikipedia.org/wiki/Asterisk_(logiciel))
 
-5. FreeSWITCH web site
-* date de publication : 2020 ( UTC )
-* lien :[https://freeswitch.com/](https://freeswitch.com/)
-
-6. FreeSWITCH
+5. FreeSWITCH
+* auteur : /
+* Affiliation : wikipedia
 * date de publication : 20 janvier 2022 01:48 ( UTC )
+* date consultation : 10 mai 2022 ( UTC )
 * lien :[https://en.wikipedia.org/wiki/FreeSWITCH](https://en.wikipedia.org/wiki/FreeSWITCH)
 
-7. FreeSWITCH Versus Asterisk Comparison
+6. FreeSWITCH Versus Asterisk Comparison
+* auteur : /
+* Affiliation : whichvoip
 * date de publication : /
-* lien :[https://www.whichvoip.com/articles/freeswitch-vs-asterisk.htm](https://www.whichvoip.com/articles/freeswitch-vs-asterisk.htm#:~:text=FreeSWITCH%20allows%20each%20system%20in,)%2C%20video%20calling%20and%20conferencing.)
+* date consultation : 10 mai 2022 ( UTC )
+* lien :[https://www.whichvoip.com/articles/freeswitch-vs-asterisk.htm](https://www.whichvoip.com/articles/freeswitch-vs-asterisk.htm)

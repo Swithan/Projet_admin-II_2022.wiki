@@ -5,11 +5,12 @@ Nous avons choisi de répartir l'implémentation des services sur 3 VPS:
 - VPS Nathan: service VoIP et base de données mySQL
 - VPS Charles: services internes et resolver DNS 
 
-## avantages:
-Répartir les différents services sur plusieurs VPS assure une meilleure sécurité. ainsi le prototype est moins exposé aux pannes ou aux attaques DNS car le DNS interne n'est pas sur le même VPS que le serveur DNS externe. Cette architecture permet de limiter les risques de pannes généralisées des services du réseau.
+Nous avons opté pour cette répartition afin d'utiliser tous les VPS que nous avons à disposition (3 VPS) ainsi par soucis de confort nous repartissons les différents services sur 3 VPS. Un VPS sera consacré à la zone intranet et les deux autres à la zone DMZ.
+
 
 ## inconvénients: 
-Cette architecture implique plus de maintenance du fait que le réseau repose sur plusieurs VPS. Il y a besoin de **firewall** entre les différents VPS afin de protéger le trafic. Ce choix génère un coût plus élevé que car il y a trois VPS au lieu d'un. 
+
+Il y a besoin de **firewall** entre les différents VPS afin de protéger le trafic. 
 
 # Subnets:
 

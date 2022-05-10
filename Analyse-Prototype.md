@@ -72,7 +72,7 @@ le schéma présente 2 zones, la zone **intranet** et la zone **DMZ**.
 
 Le prototype présenté ici représente le résultat de notre travail dans le cadre du projet d'Admin II. Nous avons donc établi un prototype avec les moyens dont nous disposions afin de répondre au mieux au cahier des charges du client. Bien que ce prototype soit fonctionnel il n'est cependant pas directement transposable dans le réseau réel de l'entreprise sans quelques modifications dans son architecture.
 
-Les postes simulés seront remplacés par des machines réelles, entrainant potentiellement des problèmes d'incompatibilités matérielles ou logicielles dans l'installation. De plus si l'entreprise n'utilise pas Docker chaque container devra être remplacé par une machine réelle, ce qui engendrera des coûts supplémentaires.  
+Les postes simulés seront remplacés par des machines réelles, entrainant potentiellement des problèmes d'incompatibilités matérielles ou logicielles dans l'installation. De plus si l'entreprise n'utilise pas Docker chaque container devra être remplacé par une machine réelle.  
 
 # Lexique
 

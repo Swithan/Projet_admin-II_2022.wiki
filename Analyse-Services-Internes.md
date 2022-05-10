@@ -21,20 +21,21 @@ Afin de maintenir un bon niveau de sécurité ces services doivent être placés
 
 ### Description des solutions
 
-1.  BIND9 : serveur DNS le plus utilisé sur Internet, spécialement conçu pour les systèmes de type UNIX ( Debian, ubuntu,... )
-2.  Dnsmasq : serveur léger conçu pour fournir les services DNS, DHCP, Bootstrap Protocol et TFTP pour un petit réseau,
-3.  CoreDNS : serveur DNS écrit en Go (Go est un langage de programmation open source qui facilite la création de logiciels simples , fiables et efficaces). Il peut être utilisé dans une multitude d'environnements en raison de sa flexibilité.
-4.  PowerDNS : serveur DNS permettant de gérer des noms de domaines dans une base de données PostgreSQL ou MySQL
+1.  BIND9 : serveur DNS le plus utilisé sur Internet, spécialement conçu pour les systèmes de type UNIX ( Debian, ubuntu,... ) [1]
+2.  Dnsmasq : serveur léger conçu pour fournir les services DNS, DHCP et TFTP pour un petit réseau [1]
+3.  CoreDNS : serveur DNS écrit en Go (Go est un langage de programmation open source qui facilite la création de logiciels simples , fiables et efficaces). Il peut être utilisé dans une multitude d'environnements en raison de sa flexibilité. [2]
+4.  PowerDNS : serveur DNS permettant de gérer des noms de domaines dans une base de données PostgreSQL ou MySQL [4]
 
 Cette liste est non exhaustive, mais reprends les solutions les plus utilisées et documentées.
 
-### Comparaison
-| Solution    | Documentation | SOA                 | Résolveur DNS      | 
-| ----------- |:-------------:| :------------------:|-------------------:|
-| BIND9       |   ⭐️⭐️⭐️⭐️⭐️    |         ✅          |         ✅         |
-| Dnsmasq     |   ⭐️⭐️⭐️       |         🅾️          |         ✅         |
-| CoreDNS     |   ⭐️⭐️⭐️       |         🅾️          |         ✅         |
-| PowerDNS    |   ⭐️⭐️⭐️       |         🅾️          |         🅾️         |
+### Comparaison [1]
+
+| Solution    | SOA                 | Résolveur DNS      | 
+| ----------- | :------------------:|-------------------:|
+| BIND9       |         ✅          |         ✅         |
+| Dnsmasq     |         🅾️          |         ✅         |
+| CoreDNS     |         🅾️          |         ✅         |
+| PowerDNS    |         🅾️          |         🅾️         |
 
 ### Choix de la solution
 
@@ -53,23 +54,26 @@ Malgré ces points positif, il possède un point négatif : obligation de le red
 ## Cloud interne
 
 ### Description des solutions
-Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix entre les protocoles suivant :
+Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix entre les solutions suivantes :
 
-1.   FTP ( File Transfer Protocol ): C'est l'un des moyens les plus rapides et les plus fluides de transférer des fichiers d'un ordinateur à un autre au sein du réseau.
+1.   FTP ( File Transfer Protocol ): C'est l'un des moyens les plus rapides et les plus fluides de transférer des fichiers d'un ordinateur à un autre au sein du réseau. [6]
 
-2.   SMB (Server Message Block ): C'est un protocole de communication client-serveur qui vous permet de transférer plusieurs messages entre le client et le serveur sur demande. De plus il permet de mettre en réseau des répertoires entre des machines Unix, Windows et MacOS ( via le logiciel SAMBA ) mais aussi de partager des ressources tel que des imprimantes sur le réseau.
+2.   SMB (Server Message Block ): C'est un protocole de communication client-serveur qui vous permet de transférer plusieurs messages entre le client et le serveur sur demande. De plus il permet de mettre en réseau des répertoires entre des machines Unix, Windows et MacOS ( via le logiciel SAMBA ) mais aussi de partager des ressources tel que des imprimantes sur le réseau. [6]
+
+3.   NFS : c'est est un protocole historique de partage de fichiers entre machines UNIX ( Linux, MacOS ). Les répertoires partagés sont généralement créés sur un serveur de fichiers, exécutant le composant serveur NFS. Les utilisateurs y ajoutent des fichiers, qui sont ensuite partagés avec d'autres utilisateurs ayant accès au dossier.Un partage de fichiers NFS est monté sur une machine cliente, ce qui le rend disponible comme les dossiers que l'utilisateur a créés localement. NFS est particulièrement utile lorsque l'espace disque est limité et que vous devez échanger des données publiques entre les ordinateurs clients. [8 & 9]
 
 ### comparaison
 
-| Solution    |     N° de port  |  Vitesse de transfert  | Sécurité  | 
+| Solution    |     N° de port  |  Vitesse de transfert  | Sécurité     | 
 | ----------- | :--------------:|-----------------------:|-------------:|
-| VSFTPD         |     20 & 21  |     ⭐️⭐️⭐️⭐️⭐️           | ⭐️⭐️⭐️⭐️⭐️     |
-| SAMBA       |     139 ou 445  |      ⭐️⭐️⭐️            |    ⭐️⭐️⭐️     |
+| VSFTPD      |     20 & 21     |     ⭐️⭐️⭐️⭐️⭐️           | ⭐️⭐️⭐️⭐️⭐️    |
+| SAMBA       |     139 ou 445  |      ⭐️⭐️⭐️             |    ⭐️⭐️⭐️     |
+| NFS         |       2049      |                        |              |
 
 
 ### Choix de la solution
 
-Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est plus sécurisé et rapide.
+Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet à des client Windows/MacOS et Linux de se connecter aux serveur directement via l'explorateur de fichier. [8]
 
 ### Schéma d'implantation de la solution
 
@@ -80,18 +84,16 @@ Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est pl
 ## Eléments de configuration
 
 ### SOA interne
- - Créer le fichier de configuration Docker
  - Installer Bind9
  - Configurer le fichier de config de Bind ( named.conf )
  - Configurer le fichier de zone avec les RR adéquats ( intranet.l2-6.ephec-ti.be )
 
 ### Résolveur
- - Créer le fichier de configuration Docker
  - Configurer le fichier de config de Bind ( named.conf )
  - Redémarrer Bind pour activer les nouveaux paramètres
 
 ### Postes Employés
-- Créer des containers docker basé sur une image ubuntu ( 1/sous réseau )
+- Créer les machines basées sur une image ubuntu ( 1/sous réseau )
 - Installer les logiciels adéquats :
     - mutt, 
     - dig
@@ -115,16 +117,30 @@ Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est pl
 * Affiliation : Wikipedia
 * date de publication : 30 avril 2022, 09:09 ( UTC )
 * date consultation : 09 mai 2022
-* lien :[https://en.wikipedia.org/wiki/Comparison_of_DNS_s erver_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.)
+* lien :[https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software)
 
-2. Documentation ubuntu
+2. CoreDNS: DNS and Service Discovery
+* auteur : /
+* Affiliation : coredns
+* date de publication : 07 fevrier 2022 ( UTC )
+* date consultation : 09 mai 2022
+* lien :[https://coredns.io/](https://coredns.io/)
+
+3. Documentation ubuntu
 * auteurs : Contributeurs principaux, lmrv
 * Affiliation : ubuntu-fr
 * date de publication: 08 mai 2022, 02:53
 * date consultation : 09 mai 2022
 * lien : [https://doc.ubuntu-fr.org/bind9](https://doc.ubuntu-fr.org/bind9)
 
-3. How to use the Linux BIND command to install and configure DNS
+4. Serveur DNS : PowerDNS
+* auteur :  stephane arobase
+* Affiliation : ubuntu-fr
+* date de publication : 20 décembre 2021 21:27
+* date consultation : 09 mai 2022
+* lien :[https://doc.ubuntu-fr.org/pdns](https://doc.ubuntu-fr.org/pdns)
+
+5. How to use the Linux BIND command to install and configure DNS
 * auteur :  Ashish Bharadwaj Madabhushana
 * Affiliation : redhatc
 * date de publication : 30 aout 2021
@@ -133,31 +149,31 @@ Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est pl
 
 
 ### Cloud interne 
-1. Difference Between FTP and SMB
+
+6. Difference Between FTP and SMB
 * auteur : admin site web
 * Affiliation : webhostingprime
 * date de publication : 16 mai 2021
 * date consultation : 09 mai 2022
 * lien : [https://webhostingprime.com/difference-between-ftp-and-smb/#:~:text=FTP%20allows%20you%20to%20transfer,serial%20ports%2C%20and%20other%20resources.](https://webhostingprime.com/difference-between-ftp-and-smb/#:~:text=FTP%20allows%20you%20to%20transfer,serial%20ports%2C%20and%20other%20resources.)
 
-2. FTP vs SMB – What’s the Difference – (Performance/Speed/Security)
+7. FTP vs SMB – What’s the Difference – (Performance/Speed/Security)
 * auteur : Hitesh Jethva
 * Affiliation : cloudinfrastructureservices
 * date de publication : 15 avril 2022
 * date consultation : 09 mai 2022
 * lien : [https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/](https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/)
 
-3. vsftpd
-* auteur : Chris Evans
-* Affiliation : appspot
-* date de publication : /
-* date consultation : 09 mai 2022
-* lien : [https://security.appspot.com/vsftpd.html](https://security.appspot.com/vsftpd.html)
+8. Montez un serveur de fichiers sous Linux
+* auteurs : Stiven Guillaume & Etienne Lavanant
+* Affiliation : openclassrooms
+* date de publication : 14 mars 2022
+* date consultation : 10 mai 2022
+* lien : [https://openclassrooms.com/fr/courses/2356316-montez-un-serveur-de-fichiers-sous-linux/5173631-partagez-vos-fichiers-sur-un-reseau-linux-avec-nfs](https://openclassrooms.com/fr/courses/2356316-montez-un-serveur-de-fichiers-sous-linux/5173631-partagez-vos-fichiers-sur-un-reseau-linux-avec-nfs)
 
-4. How To Set Up vsftpd for a User's Directory on Ubuntu 20.04
-* auteurs : Melissa AndersonKathleen Juell & Jeanelle Horcasitas
-* Affiliation : digitalocean
-* date de publication : 01 octobre 2021
-* date consultation : 09 mai 2022
-* lien : [https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-20-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-20-04)
-
+9. Serveur NFS Linux : comment configurer le serveur et le client
+* auteurs : Jeff Whitaker
+* Affiliation : netapp
+* date de publication : 10 decembre 2020
+* date consultation : 10 mai 2022
+* lien : [https://cloud.netapp.com/blog/azure-anf-blg-linux-nfs-server-how-to-set-up-server-and-client](https://cloud.netapp.com/blog/azure-anf-blg-linux-nfs-server-how-to-set-up-server-and-client)

@@ -110,7 +110,7 @@ Nous avons choisi d'utiliser VSFTPD comme serveur de fichier car celui-ci est pl
 
 ### SOA + Résolveur 
 
-1. Comparison of DNS server software **
+1. Comparison of DNS server software 
 * date de publication : 30 avril 2022, 09:09 ( UTC )
 * lien :[https://en.wikipedia.org/wiki/Comparison_of_DNS_s erver_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#:~:text=and%20application%20acceleration.-,BIND,most%20widely%20deployed%20DNS%20server.)
 

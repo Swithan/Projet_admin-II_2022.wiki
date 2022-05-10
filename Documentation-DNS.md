@@ -102,6 +102,10 @@ zone "xxxxxx.ephec-ti.be" {
 
 Ensuite il faut expliciter les records comme expliqué ci-dessus
 
+Pour que les modifications faites soient effectives sur le serveur, la commande suivant doit être effectuée : 
+
+´´´sudo service bind9 reload´´´
+
 # Troubleshooting
 
 ## Collecte d'information

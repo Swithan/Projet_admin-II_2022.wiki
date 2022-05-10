@@ -46,6 +46,8 @@ le schéma présente 2 zones, la zone intranet et la zone **DMZ**.
 
 ### la Zone Intranet: cette zone ne dispose que d'un seul VPS qui héberge: 
 
+**VPS Charles**
+
 - un container Docker contenant BIND9 le service SOA interne  (port: 53)
 - un container Docker contenant BIND9 le resolver
 - un container Docker contenant Apache   (port: 53)

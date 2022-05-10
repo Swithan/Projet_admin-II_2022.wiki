@@ -27,3 +27,5 @@ https://blog.malandra.be/asterisk-configuration/
 - Début d'adressage des postes
 
 https://blog.malandra.be/asterisk-configuration/
+
+https://www.voip-info.org/asterisk-config-extensionsconf/

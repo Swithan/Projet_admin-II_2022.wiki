@@ -40,7 +40,33 @@ Cette architecture implique plus de maintenance du fait que le réseau repose su
 ![admin projet](https://user-images.githubusercontent.com/65119804/159514690-33fd6b8b-0338-45c2-ad5a-87b727ffe677.png)
 
 
-TODO : Explication du schéma
+## explications du schéma:
+
+le schéma présente 2 zones, la zone intranet et la zone **DMZ**. 
+
+### la Zone Intranet: cette zone ne dispose que d'un seul VPS qui héberge: 
+
+- un container Docker contenant BIND9 le service SOA interne  (port: 53)
+- un container Docker contenant BIND9 le resolver
+- un container Docker contenant Apache   (port: 53)
+- un container Docker contenant les services internes
+
+### la Zone DMZ: cette zone dispose des deux autres VPS qui héberge respectivement: 
+
+**VPS Nathan**
+
+- un container Docker contenant Asterisk pour le service VoIP.  (port: 5060)
+- un container Docker contenant MySQL pour le base de données.  (port: 3306)
+- un container Docker contenant Nginx pour héberger le site B2B lié à la base de données MySQL  (port: 80/443)
+
+**VPS Arnaud**
+
+- un container Docker contenant Pop/Imap   (port: 587)
+- un container Docker contenant SMTP pour le service mail.  (port: 25)
+- un container Docker contenant Asterisk pour le service VoIP.  (port: 80/443)
+- un container Docker contenant Nginx pour héberger le site vitrine de l'entreprise
+- un container Docker contenant Bind9 pour le service SOA externe.   (port: 53)
+
 
 
 # Lexique

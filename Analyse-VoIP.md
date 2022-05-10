@@ -79,15 +79,18 @@ De plus vu qu'il est plus ancien, il possède une plus grande documentation, ce 
 ## Plan de numérotation
 
 | Departement      |   Utilisateur   |  Matériel  | Numéro | 
-| ---------------- | :----------: | :-----------: |
-| Direction        | Directeur    |       ✅      |
-| Direction        |  Secrétaire  |       ✅      |
-| Comptabilité     |       ✅     |       ✅      |
-| Comptabilité     |       ✅     |       ✅      |
-| Comptabilité     |       ✅     |       ✅      |
-| Commerciaux      |       ✅     |       ✅      |
-| Ouvriers         |       ✅     |       ✅      |
-| Ouvriers         |       ✅     |       ✅      |
+| ---------------- | :----------: | :-----------: | --: |
+| Direction        |  Directeur    |       ✅      | |
+| Direction        |  Secrétaire  |       ✅      | |
+| ---------------- | :----------: | :-----------: | |
+| Comptabilité     |       ✅     |       ✅      | |
+| Comptabilité     |       ✅     |       ✅      | |
+| Comptabilité     |       ✅     |       ✅      | |
+| ---------------- | :----------: | :-----------: | |
+| Commerciaux      |       ✅     |       ✅      | |
+| ---------------- | :----------: | :-----------: | |
+| Ouvriers         |    Atelier   |       ✅      | |
+| Ouvriers         |     Hangar   |       ✅      | |
 
 
 ## Eléments de configuration

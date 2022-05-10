@@ -53,25 +53,34 @@ Il peut servir de passerelle entre PSTN ( Public switched telephone network ), S
 Il fournir des solutions de PBX, IVR, vidéoconférences avec chat et partage d'écran.
 
 ## Comparatif
-
+ 
 | Solution                |   Asterisk   |  FreeSWITCH  |   
-| -----------------------|----------  | ----------|
-| Open Source             |       c      |       c      |
-| Gratuit                 |       c      |       c      |
-| SIP                     |       c      |       c      |
-| OS                      |       c      |       c      |
-| Soft-phone              |       c      |       c      |
-| redirection d'appels    |       c      |       c      |
-| boîtes vocales          |       c      |       c      |
-| Encombrement du serveur |       c      |       c      |
+| ----------------------- | :----------: | :-----------: |
+| Open Source             |       ✅     |       ✅      |
+| Gratuit                 |       ✅      |      ✅     |
+| SIP                     |       ✅      |      ✅      |
+| OS                      |    LINUX      |   Multiplateforme  |
+| Soft-phone              |       ✅      |      ✅      |
+| redirection d'appels    |       ✅      |      ✅      |
+| boîtes vocales          |       ✅      |      ✅      |
+| Encombrement du serveur |   Faible      |  Important   |
+| Documentation           |   Importante   |  Faible    |
+
 
 
 
 ## Choix et justification
 
-TODO : Donner la solution choisie et ses raisons
+Les deux solutions sont fortement identiques du point du vu des fonctionnalitées mais nous avons choisi d'utiliser **Asterisk**.
+Il répond parfaitement aux besoins de l'entreprise tant du point de vue fonctionnalité que du point de vue évolutivité.
+De plus vu qu'il est plus ancien, il possède une plus grande documentation, ce qui est non négligeable.
+
 
 ## Plan de numérotation
+
+| Solution                |   Asterisk   |  FreeSWITCH  |   
+| ----------------------- | :----------: | :-----------: |
+| Open Source             |       ✅     |       ✅      |
 
 ## Eléments de configuration
 
@@ -103,3 +112,7 @@ TODO : Liste d'étapes pour l'installation de la solution choisie
 6. FreeSWITCH
 * date de publication : 20 janvier 2022 01:48 ( UTC )
 * lien :[https://en.wikipedia.org/wiki/FreeSWITCH](https://en.wikipedia.org/wiki/FreeSWITCH)
+
+7. FreeSWITCH Versus Asterisk Comparison
+* date de publication : /
+* lien :[https://www.whichvoip.com/articles/freeswitch-vs-asterisk.htm](https://www.whichvoip.com/articles/freeswitch-vs-asterisk.htm#:~:text=FreeSWITCH%20allows%20each%20system%20in,)%2C%20video%20calling%20and%20conferencing.)

@@ -65,8 +65,7 @@ le schéma présente 2 zones, la zone intranet et la zone **DMZ**.
 
 - un container Docker contenant Pop/Imap   (port: 587)
 - un container Docker contenant SMTP pour le service mail.  (port: 25)
-- un container Docker contenant Asterisk pour le service VoIP.  (port: 80/443)
-- un container Docker contenant Nginx pour héberger le site vitrine de l'entreprise
+- un container Docker contenant Nginx pour héberger le site vitrine de l'entreprise.  (port: 80/443)
 - un container Docker contenant Bind9 pour le service SOA externe.   (port: 53)
 
 

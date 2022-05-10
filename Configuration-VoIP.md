@@ -10,7 +10,7 @@ Fonctionne :
 - Un user est créé et il est possible de s'y connecter depuis un ordinateur en externe
 - Fail2ban à une configuration de base permettant de limiter l'accès au service
 
-Ne fonctionne pas : (avec explication et pistes de solutions)
+Ne fonctionne pas :
 
 - Pas encore d'adressage correct (utilisateurs Secrétaire, Directeur, ...)
 - Pas encore de gestion de la boite vocale
@@ -19,5 +19,11 @@ Ce problème est lié à une requête dans l'installation d'asterisk, qui requie
   - Solution : ajouter une variable d'environnement définissant la timezone
 
 https://hub.docker.com/r/linuxconfig/asterisk/dockerfile
+
+https://blog.malandra.be/asterisk-configuration/
+
+## 10 mai 2022
+
+- Début d'adressage des postes
 
 https://blog.malandra.be/asterisk-configuration/

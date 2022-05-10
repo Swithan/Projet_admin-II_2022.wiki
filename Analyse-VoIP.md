@@ -78,9 +78,17 @@ De plus vu qu'il est plus ancien, il possède une plus grande documentation, ce 
 
 ## Plan de numérotation
 
-| Solution                |   Asterisk   |  FreeSWITCH  |   
-| ----------------------- | :----------: | :-----------: |
-| Open Source             |       ✅     |       ✅      |
+| Departement      |   Utilisateur   |  Matériel  | Numéro | 
+| ---------------- | :----------: | :-----------: |
+| Direction        | Directeur    |       ✅      |
+| Direction        |  Secrétaire  |       ✅      |
+| Comptabilité     |       ✅     |       ✅      |
+| Comptabilité     |       ✅     |       ✅      |
+| Comptabilité     |       ✅     |       ✅      |
+| Commerciaux      |       ✅     |       ✅      |
+| Ouvriers         |       ✅     |       ✅      |
+| Ouvriers         |       ✅     |       ✅      |
+
 
 ## Eléments de configuration
 

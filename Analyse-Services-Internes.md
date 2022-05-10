@@ -62,7 +62,7 @@ Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix 
 
 3.   NFS : c'est est un protocole historique de partage de fichiers entre machines UNIX ( Linux, MacOS ). Les répertoires partagés sont généralement créés sur un serveur de fichiers, exécutant le composant serveur NFS. Les utilisateurs y ajoutent des fichiers, qui sont ensuite partagés avec d'autres utilisateurs ayant accès au dossier.Un partage de fichiers NFS est monté sur une machine cliente, ce qui le rend disponible comme les dossiers que l'utilisateur a créés localement. NFS est particulièrement utile lorsque l'espace disque est limité et que vous devez échanger des données publiques entre les ordinateurs clients. [8 & 9]
 
-### comparaison
+### comparaison [6 & 7 & 9]
 
 | Solution    |     N° de port  |  Vitesse de transfert  | Sécurité     | 
 | ----------- | :--------------:|-----------------------:|-------------:|
@@ -83,12 +83,12 @@ Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet 
 
 ## Eléments de configuration
 
-### SOA interne
+### SOA interne [3]
  - Installer Bind9
  - Configurer le fichier de config de Bind ( named.conf )
  - Configurer le fichier de zone avec les RR adéquats ( intranet.l2-6.ephec-ti.be )
 
-### Résolveur
+### Résolveur [3]
  - Configurer le fichier de config de Bind ( named.conf )
  - Redémarrer Bind pour activer les nouveaux paramètres
 
@@ -100,13 +100,16 @@ Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet 
     - lynx
 
 ### Cloud
- - Créer le fichier de configuration Docker
- - Installer vsftpd
- - Ouvrir les ports 20 & 21 dans le friewall
- - Créer les différents répertoires partagés et privés
- - Configurer l'acces FTP ( /etc/vsftpd.conf )
- - Sécuriser les transferts en activant TLS/SSL
- - Redémarrer vsftpd pour activer les nouveaux paramètres
+- Serveur [8]
+  - Installer SAMBA
+  - Ouvrir les ports 2049 dans le firewall
+  - Configurer Samba ( /etc/samba/smb.conf )
+  - Créer les différents répertoires partagés et privés
+  - Redémarrer SAMBA pour activer les nouveaux paramètres
+- Client 
+  - Installer les paquets : 
+        smbclient & cifs-utils
+  - Monter les répertoires partagés
 
 ## Sources 
 

@@ -42,7 +42,7 @@ Cette architecture implique plus de maintenance du fait que le réseau repose su
 
 ## explications du schéma:
 
-le schéma présente 2 zones, la zone intranet et la zone **DMZ**. 
+le schéma présente 2 zones, la zone **intranet** et la zone **DMZ**. 
 
 ### la Zone Intranet: cette zone ne dispose que d'un seul VPS qui héberge: 
 

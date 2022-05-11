@@ -24,9 +24,6 @@ Les différents fichiers de configuration sont configurés :
 * ### mail
 ![](https://github.com/Swithan/Projet_admin-II_2022/blob/DNS/IMAGES%20WIKI/mxtoolbox.com-MX.png )
 
-Ne Fonctionne pas : 
-
-Actuellement le service VOIP ne fonctionne pas
 
 Bugs/erreurs connu(e)s
 

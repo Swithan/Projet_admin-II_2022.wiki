@@ -37,8 +37,8 @@ Il y a besoin de **firewall** entre les différents VPS afin de protéger le tra
 172.17.0.21 : VOIP
 
 # Schéma du prototype
+![admin projet (2)](https://user-images.githubusercontent.com/65119804/167860003-76237cd7-722e-47a4-b4cc-4d136ab78d49.png)
 
-![admin projet (1)](https://user-images.githubusercontent.com/65119804/167859836-fca8db22-d42c-4521-bff8-88aad66df598.png)
 
 
 ## explications du schéma:

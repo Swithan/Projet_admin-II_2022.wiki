@@ -23,31 +23,12 @@ Un fichier docker-compose permet de faciliter la construction d'une image Docker
 ### Mettre à jour le serveur
 
 ```
-sudo apt update  # récupère les mises à jour disponibles
-sudo apt upgrade # installe les mises à jour récupérées ci-dessus
+_sudo apt upgrade bind9 # récupère les mises à jour disponibles_
 ```
 
 ### Ajouter des records DNS à la zone l2-6.ephec-ti.be
 
-Dans le fichier ls-6.ephec-ti.be : 
-
-- Changer le name server (xxxxxx.l2-6.ephec-ti.be)
-
-```
-@       IN      SOA     xxxxxx.l2-6.ephec-ti.be. x.ephec-ti.be (
-                        2022     ; Serial
-                        3600     ; Refresh [1 h]
-                        600      ; Retry [10 min]
-                        86400    ; Expire [1 jour ]
-                        600 )    ; Negative Cache TTL [1 h ]
-;
-; name servers - NS record
-@           IN      NS      xxxxxx.l2-6.ephec-ti.be.
-
-; name servers - A record
-xxxxxx      IN      A       176.96.231.190
-
-```
+Dans le fichier l2-6.ephec-ti.be : 
 
 - Record pour un nouveau site web (xxxxxx.l2-6.ephec-ti.be) : 
 
@@ -135,7 +116,7 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 De plus amples informations sont disponibles dans les logs de bind9 : 
 
 ```
-sudo cat /var/log/syslog
+sudo cat /var/log/bind/bind.log
 ```
 
 Pour s'assurer que les configurations de zones sont fonctionnelles, utilisez la commande suivante : 
@@ -157,9 +138,10 @@ ping xxx.l2-6.ephec-ti.be
 
 # Erreurs fréquentes
 
-1. Le Docker n'expose pas le port 53 en UDP et TCP
+1. Bind9 est configuré pour localhost
 
 Il est nécessaire de désigner les ports et les protocoles utilisés soit lors du docker run avec le flag -p "53:53/udp" -p "53:53/tcp" ou avec docker compose : 
+
 ```
 # docker-compose.yml
 ...
@@ -171,13 +153,7 @@ Il est nécessaire de désigner les ports et les protocoles utilisés soit lors 
 
 #TODO
 
-update just bind
-
-ajouter/modifier
-
-
 logs dans syslog (modif config bind)
-
 
 erreur frequentes
 

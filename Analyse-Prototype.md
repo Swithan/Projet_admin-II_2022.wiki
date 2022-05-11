@@ -38,7 +38,7 @@ Il y a besoin de **firewall** entre les différents VPS afin de protéger le tra
 
 # Schéma du prototype
 
-![admin projet](https://user-images.githubusercontent.com/65119804/159514690-33fd6b8b-0338-45c2-ad5a-87b727ffe677.png)
+![admin projet](https://user-images.githubusercontent.com/65119804/167858566-e9b054c5-7a2d-48c8-bb5e-2b0ebb4b5814.png)
 
 
 ## explications du schéma:

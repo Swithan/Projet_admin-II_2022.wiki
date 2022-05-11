@@ -5,7 +5,9 @@ Nous avons choisi de répartir l'implémentation des services sur 3 VPS:
 - VPS Nathan: service VoIP et base de données mySQL
 - VPS Charles: services internes et resolver DNS 
 
-Nous avons opté pour cette répartition afin d'utiliser tous les VPS que nous avons à disposition (3 VPS) ainsi par soucis de confort nous repartissons les différents services sur 3 VPS. Un VPS sera consacré à la zone intranet et les deux autres à la zone DMZ.
+Nous avons opté pour cette répartition afin d'utiliser tous les VPS que nous avons à disposition (3 VPS). Un VPS sera consacré à la zone intranet et les deux autres à la zone DMZ. Nous avons choisi cette répartition car dans le cadre du projet d'adminII nous avons un VPS chacun a disposition, de plus nous devons nous plier aux contraintes de répartition des tâches dans le but de valider suffisamment de compétences nécessaires. C'est pourquoi nous avons choisi de répartir de cette manière les différents services, ainsi la répartition des tâches est équitable, de plus le fait de disposer de plusieurs VPS va permettre de soulager leurs charges de travail ainsi les performances seront plus fiables que si tous les services reposaient sur un seul VPS. 
+
+ 
 
 
 ## inconvénients: 
@@ -73,7 +75,8 @@ le schéma présente 2 zones, la zone **intranet** et la zone **DMZ**.
 
 Le prototype présenté ici représente le résultat de notre travail dans le cadre du projet d'Admin II. Nous avons donc établi un prototype avec les moyens dont nous disposions afin de répondre au mieux au cahier des charges du client. Bien que ce prototype soit fonctionnel il n'est cependant pas directement transposable dans le réseau réel de l'entreprise sans quelques modifications dans son architecture.
 
-Les postes simulés seront remplacés par des machines réelles, entrainant potentiellement des problèmes d'incompatibilités matérielles ou logicielles dans l'installation. De plus si l'entreprise n'utilise pas Docker chaque container devra être remplacé par une machine réelle.  
+Les postes du personnel sont simulé dans le prototype, il y aura probablement plus de postes à prévoir pour chaque zone par rapport au prototype donc des modifications dans la répartition des adresses IP à prévoir. Docker permet aussi d'éviter les incompatibilités logicielles, si le réseau de l'entreprise ne travail pas sur Linux certaine incompatibilités pourraient se révéler avec des logiciels lors de la mise en place sur les machines.
+Il sera préférable d'utiliser des serveurs réels plutôt que des VPS lors de la mise en place définitive dans le réseau réel de l'entreprise, pour des raisons de sécurité et de performances évidentes.
 
 # Lexique
 

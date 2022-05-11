@@ -49,25 +49,25 @@ le schéma présente 2 zones, la zone **intranet** et la zone **DMZ**.
 
 **VPS Charles**
 
-- un container Docker contenant BIND9 le service SOA interne  (port: 53)
-- un container Docker contenant BIND9 le resolver
-- un container Docker contenant Apache   (port: 53)
-- un container Docker contenant les services internes
+- un container Docker contenant BIND9 le service SOA interne  (port: 53 --> udp/tcp) 
+- un container Docker contenant BIND9 le resolver (port 53 --> udp/tcp)
+- un container Docker contenant Apache   (port: 53 --> udp/tcp)
+- un container Docker contenant les services internes (port 389 --> udp/tcp)
 
 ### la Zone DMZ: cette zone dispose des deux autres VPS qui héberge respectivement: 
 
 **VPS Nathan**
 
-- un container Docker contenant Asterisk pour le service VoIP.  (port: 5060)
-- un container Docker contenant MySQL pour le base de données.  (port: 3306)
-- un container Docker contenant Nginx pour héberger le site B2B lié à la base de données MySQL  (port: 80/443)
+- un container Docker contenant Asterisk pour le service VoIP.  (port: 5060 --> udp)
+- un container Docker contenant MySQL pour le base de données.  (port: 3306 --> tcp)
+- un container Docker contenant Nginx pour héberger le site B2B lié à la base de données MySQL  (port: 80/443 --> udp/tcp)
 
 **VPS Arnaud**
 
-- un container Docker contenant Pop/Imap   (port: 587)
-- un container Docker contenant SMTP pour le service mail.  (port: 25)
-- un container Docker contenant Nginx pour héberger le site vitrine de l'entreprise.  (port: 80/443)
-- un container Docker contenant Bind9 pour le service SOA externe.   (port: 53)
+- un container Docker contenant Pop/Imap   (port: 587 --> tcp)
+- un container Docker contenant SMTP pour le service mail.  (port: 25 --> tcp)
+- un container Docker contenant Nginx pour héberger le site vitrine de l'entreprise.  (port: 80/443 --> udp/tcp)
+- un container Docker contenant Bind9 pour le service SOA externe.   (port: 53 --> udp/tcp)
 
 # Limites du prototype
 

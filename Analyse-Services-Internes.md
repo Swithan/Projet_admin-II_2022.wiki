@@ -63,11 +63,11 @@ Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix 
 
 ### comparaison [5 & 6 & 7]
 
-| Solution    |     N° de port  |  Vitesse de transfert  | Sécurité     | 
-| ----------- | :--------------:|-----------------------:|-------------:|
-| VSFTPD      |     20 & 21     |                        |              |
-| SAMBA       |     139 ou 445  |                        |              |
-| NFS         |       2049      |                        |              |
+| Solution    |     N° de port  |  Accès via Navigateur fichiers | PLateforme   | 
+| ----------- | :--------------:|-----------------------------:|-------------:|
+| VSFTPD      |     20 & 21     |    Non                       |     Multi    |
+| SAMBA       |     139 ou 445  |        Oui                   |       Windows,Unix    |
+| NFS         |       2049      |          Oui                 |      Unix        |
 
 
 ### Choix de la solution
@@ -183,3 +183,10 @@ Un inconvénient de Samba qui peut être aussi considéré comme un plus pour la
 * date de publication : 10 decembre 2020
 * date consultation : 10 mai 2022
 * lien : [https://cloud.netapp.com/blog/azure-anf-blg-linux-nfs-server-how-to-set-up-server-and-client](https://cloud.netapp.com/blog/azure-anf-blg-linux-nfs-server-how-to-set-up-server-and-client)
+
+10. The difference between Ftp server, Samba server and NFS server
+* auteurs : /
+* Affiliation : DayDayNews
+* date de publication : 04 decembre 2019
+* date consultation : 12 mai 2022
+* lien :[https://daydaynews.cc/en/technology/250615.html](https://daydaynews.cc/en/technology/250615.html)

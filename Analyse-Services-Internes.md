@@ -42,7 +42,7 @@ Nous avons choisi d'utiliser BIND9 comme serveur DNS car même si c'est le plus 
 En plus d'être très flexible et stable, il peut être utilisé à la fois comme serveur faisant autorité et comme résolveur DNS.
 Il est aussi sécurisé grâce à sa prise en charge complète du DNSSEC qui permet de fournir au client DNS une identification cryptée.
 
-Malgré ces points positif, il possède un point négatif : obligation de le redémarrer après une modification.
+Malgré ces points positifs, il possède un point négatif : obligation de le redémarrer après une modification.
 
 ### Schéma d'implantation de la solution
 
@@ -55,25 +55,25 @@ Malgré ces points positif, il possède un point négatif : obligation de le red
 ### Description des solutions
 Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix entre les solutions suivantes :
 
-1.   FTP ( File Transfer Protocol ): C'est l'un des moyens les plus rapides et les plus fluides de transférer des fichiers d'un ordinateur à un autre au sein du réseau. [5]
+1.   FTP ( File Transfer Protocol ): C'est l'un des moyens les plus rapides et les plus fluides de transférer des fichiers d'un ordinateur à un autre au sein du réseau.( via le logiciel VSFTPD, serveur FTP par défaut des distributions linux )  [5]
 
-2.   SMB (Server Message Block ): C'est un protocole de communication client-serveur qui vous permet de transférer plusieurs messages entre le client et le serveur sur demande. De plus il permet de mettre en réseau des répertoires entre des machines Unix, Windows et MacOS ( via le logiciel SAMBA ) mais aussi de partager des ressources tel que des imprimantes sur le réseau. [6]
+2.   SMB (Server Message Block ): C'est un protocole de communication client-serveur qui permet de transférer plusieurs messages entre le client et le serveur. De plus il permet de mettre en réseau des répertoires entre des machines Unix, Windows et MacOS ( via le logiciel SAMBA ) mais aussi de partager des ressources tels que des imprimantes sur le réseau. [6]
 
-3.   NFS : c'est est un protocole historique de partage de fichiers entre machines UNIX ( Linux, MacOS ). Les répertoires partagés sont généralement créés sur un serveur de fichiers, exécutant le composant serveur NFS. Les utilisateurs y ajoutent des fichiers, qui sont ensuite partagés avec d'autres utilisateurs ayant accès au dossier.Un partage de fichiers NFS est monté sur une machine cliente, ce qui le rend disponible comme les dossiers que l'utilisateur a créés localement. NFS est particulièrement utile lorsque l'espace disque est limité et que vous devez échanger des données publiques entre les ordinateurs clients. [7-9]
+3.   NFS : c'est est un protocole historique de partage de fichiers entre machines UNIX ( Linux, MacOS ). Les répertoires partagés sont généralement créés sur un serveur de fichiers, exécutant le composant serveur NFS. Les utilisateurs y ajoutent des fichiers, qui sont ensuite partagés avec d'autres utilisateurs ayant accès au dossier. Un partage de fichiers NFS est monté sur une machine cliente, ce qui le rend disponible comme les dossiers que l'utilisateur a créés localement. [7-9]
 
 ### comparaison [5 & 6 & 7]
 
-| Solution    |     N° de port  |  Accès via Navigateur fichiers | PLateforme   | 
+| Solution    |     N° de port  |  Accès via explorateur de fichiers | PLateforme   | 
 | ----------- | :--------------:|-----------------------------:|-------------:|
-| VSFTPD      |     20 & 21     |    Non                       |     Multi    |
+| VSFTPD      |     20 & 21     | Non  ( utilisation d'un logiciel )  |     Multi    |
 | SAMBA       |     139 ou 445  |        Oui                   |       Windows,Unix    |
 | NFS         |       2049      |          Oui                 |      Unix        |
 
 
 ### Choix de la solution
 
-Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet à des client Windows/MacOS et Linux de se connecter aux serveur directement via l'explorateur de fichier. [7]
-Un inconvénient de Samba qui peut être aussi considéré comme un plus pour la sécurité est qu'il s'agit d'une solution interne à l'entreprise, par conséquent si un employé en déplacement désire se connecter au serveur de fichier de l'entreprise celui-ci devra passer par un VPN.
+Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet à des client Windows/MacOS et Linux de se connecter aux serveur directement via l'explorateur de fichiers. [7]
+Un inconvénient de Samba qui peut être aussi considéré comme un plus pour la sécurité est qu'il s'agit d'une solution interne à l'entreprise, par conséquent si un employé en déplacement désire se connecter au serveur de fichiers de l'entreprise celui-ci devra passer par un VPN.
 
 ### Schéma d'implantation de la solution
 

@@ -23,25 +23,24 @@ Afin de maintenir un bon niveau de sécurité ces services doivent être placés
 
 1.  BIND9 : serveur DNS le plus utilisé sur Internet, spécialement conçu pour les systèmes de type UNIX ( Debian, ubuntu,... ) [1]
 2.  Dnsmasq : serveur léger conçu pour fournir les services DNS, DHCP et TFTP pour un petit réseau [1]
-3.  CoreDNS : serveur DNS écrit en Go (Go est un langage de programmation open source qui facilite la création de logiciels simples , fiables et efficaces). Il peut être utilisé dans une multitude d'environnements en raison de sa flexibilité. [2]
-4.  PowerDNS : serveur DNS permettant de gérer des noms de domaines dans une base de données PostgreSQL ou MySQL [4]
+4.  PowerDNS : serveur DNS permettant de gérer des noms de domaines dans une base de données PostgreSQL ou MySQL [2]
 
 Cette liste est non exhaustive, mais reprends les solutions les plus utilisées et documentées.
 
-### Comparaison [1]
+### Comparaison [1 & 2]
 
-| Solution    | SOA                 | Résolveur DNS      | 
-| ----------- | :------------------:|-------------------:|
-| BIND9       |         ✅          |         ✅         |
-| Dnsmasq     |         🅾️          |         ✅         |
-| CoreDNS     |         🅾️          |         ✅         |
-| PowerDNS    |         🅾️          |         🅾️         |
+| Solution    | SOA                 | Résolveur DNS     |  DNSSEC |  IPV6  | Documentation  | 
+| ----------- | :------------------:|------------------:|--------:| -------:| -------------:|
+| BIND9       |         ✅          |         ✅         |     ✅  |      ✅ |  Bien fournie | 
+| Dnsmasq     |         🅾️          |         ✅         |     ✅  |      ✅ |  Bien fournie | 
+| PowerDNS    |         ✅          |          ✅        |     ✅  |      ✅ |  Bien fournie | 
 
 ### Choix de la solution
 
 Nous avons choisi d'utiliser BIND9 comme serveur DNS car même si c'est le plus ancien il est le plus utilisé au monde, spécialement sur les systèmes de type UNIX.
 
 En plus d'être très flexible et stable, il peut être utilisé à la fois comme serveur faisant autorité et comme résolveur DNS.
+Il est aussi sécurisé grâce à sa prise en charge complète du DNSSEC qui permet de fournir au client DNS une identification cryptée.
 
 Malgré ces points positif, il possède un point négatif : obligation de le redémarrer après une modification.
 
@@ -56,13 +55,13 @@ Malgré ces points positif, il possède un point négatif : obligation de le red
 ### Description des solutions
 Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix entre les solutions suivantes :
 
-1.   FTP ( File Transfer Protocol ): C'est l'un des moyens les plus rapides et les plus fluides de transférer des fichiers d'un ordinateur à un autre au sein du réseau. [6]
+1.   FTP ( File Transfer Protocol ): C'est l'un des moyens les plus rapides et les plus fluides de transférer des fichiers d'un ordinateur à un autre au sein du réseau. [7]
 
-2.   SMB (Server Message Block ): C'est un protocole de communication client-serveur qui vous permet de transférer plusieurs messages entre le client et le serveur sur demande. De plus il permet de mettre en réseau des répertoires entre des machines Unix, Windows et MacOS ( via le logiciel SAMBA ) mais aussi de partager des ressources tel que des imprimantes sur le réseau. [6]
+2.   SMB (Server Message Block ): C'est un protocole de communication client-serveur qui vous permet de transférer plusieurs messages entre le client et le serveur sur demande. De plus il permet de mettre en réseau des répertoires entre des machines Unix, Windows et MacOS ( via le logiciel SAMBA ) mais aussi de partager des ressources tel que des imprimantes sur le réseau. [7]
 
-3.   NFS : c'est est un protocole historique de partage de fichiers entre machines UNIX ( Linux, MacOS ). Les répertoires partagés sont généralement créés sur un serveur de fichiers, exécutant le composant serveur NFS. Les utilisateurs y ajoutent des fichiers, qui sont ensuite partagés avec d'autres utilisateurs ayant accès au dossier.Un partage de fichiers NFS est monté sur une machine cliente, ce qui le rend disponible comme les dossiers que l'utilisateur a créés localement. NFS est particulièrement utile lorsque l'espace disque est limité et que vous devez échanger des données publiques entre les ordinateurs clients. [8 & 9]
+3.   NFS : c'est est un protocole historique de partage de fichiers entre machines UNIX ( Linux, MacOS ). Les répertoires partagés sont généralement créés sur un serveur de fichiers, exécutant le composant serveur NFS. Les utilisateurs y ajoutent des fichiers, qui sont ensuite partagés avec d'autres utilisateurs ayant accès au dossier.Un partage de fichiers NFS est monté sur une machine cliente, ce qui le rend disponible comme les dossiers que l'utilisateur a créés localement. NFS est particulièrement utile lorsque l'espace disque est limité et que vous devez échanger des données publiques entre les ordinateurs clients. [9 & 10]
 
-### comparaison [6 & 7 & 9]
+### comparaison [7 & 8 & 10]
 
 | Solution    |     N° de port  |  Vitesse de transfert  | Sécurité     | 
 | ----------- | :--------------:|-----------------------:|-------------:|
@@ -83,14 +82,17 @@ Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet 
 
 ## Eléments de configuration
 
-### SOA interne [3]
- - Installer Bind9
- - Configurer le fichier de config de Bind ( named.conf )
- - Configurer le fichier de zone avec les RR adéquats ( intranet.l2-6.ephec-ti.be )
+### SOA interne [3 & 4]
+- Installer Bind9
+- Dans le dossier : /etc/bind
+    - Configurer le fichier de config de Bind ( named.conf )
+    - Configurer le fichier de zone avec les RR adéquats ( intranet.l2-6.ephec-ti.be )
+- Redémarrer Bind pour activer les nouveaux paramètres
 
-### Résolveur [3]
- - Configurer le fichier de config de Bind ( named.conf )
- - Redémarrer Bind pour activer les nouveaux paramètres
+### Résolveur [3 & 4]
+- Dans le dossier : /etc/bind
+    - Configurer le fichier de config de Bind ( named.conf )
+- Redémarrer Bind pour activer les nouveaux paramètres
 
 ### Postes Employés
 - Créer les machines basées sur une image ubuntu ( 1/sous réseau )
@@ -122,12 +124,12 @@ Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet 
 * date consultation : 09 mai 2022
 * lien :[https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software)
 
-2. CoreDNS: DNS and Service Discovery
-* auteur : /
-* Affiliation : coredns
-* date de publication : 07 fevrier 2022 ( UTC )
+2. Bind vs dnsmasq vs PowerDNS vs Unbound
+* auteur : Kibet John
+* Affiliation : computingforgeeks
+* date de publication : 22 Septembre 2021 ( UTC )
 * date consultation : 09 mai 2022
-* lien :[https://coredns.io/](https://coredns.io/)
+* lien : [https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/](https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/)
 
 3. Documentation ubuntu
 * auteurs : Contributeurs principaux, lmrv
@@ -136,14 +138,7 @@ Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet 
 * date consultation : 09 mai 2022
 * lien : [https://doc.ubuntu-fr.org/bind9](https://doc.ubuntu-fr.org/bind9)
 
-4. Serveur DNS : PowerDNS
-* auteur :  stephane arobase
-* Affiliation : ubuntu-fr
-* date de publication : 20 décembre 2021 21:27
-* date consultation : 09 mai 2022
-* lien :[https://doc.ubuntu-fr.org/pdns](https://doc.ubuntu-fr.org/pdns)
-
-5. How to use the Linux BIND command to install and configure DNS
+4. How to use the Linux BIND command to install and configure DNS
 * auteur :  Ashish Bharadwaj Madabhushana
 * Affiliation : redhatc
 * date de publication : 30 aout 2021

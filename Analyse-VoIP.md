@@ -63,7 +63,6 @@ Il fournir des solutions de PBX, IVR, vidéoconférences avec chat et partage d'
 | Soft-phone              |       ✅      |      ✅      |
 | redirection d'appels    |       ✅      |      ✅      |
 | boîtes vocales          |       ✅      |      ✅      |
-| Encombrement du serveur |   Faible      |  Important   |
 | Documentation           |   Importante   |  Faible    |
 
 
@@ -72,7 +71,9 @@ Il fournir des solutions de PBX, IVR, vidéoconférences avec chat et partage d'
 ## Choix et justification
 
 Les deux solutions sont fortement identiques du point du vu des fonctionnalitées mais nous avons choisi d'utiliser **Asterisk**.
-Il répond parfaitement aux besoins de l'entreprise tant du point de vue fonctionnalité que du point de vue évolutivité.
+
+Ce dernier répond parfaitement aux besoins de l'entreprise tant du point de vue fonctionnalité que du point de vue évolutivité, ceci permettra à l'entreprise d'évoluer facilement.
+
 De plus vu qu'il est plus ancien, il possède une plus grande documentation, ce qui est non négligeable.
 
 
@@ -82,7 +83,7 @@ Pour le plan de numérotation nous avons utilisé la logique suivante :
  
 [Numéro du site][numéro du département][numéro de l'utilisateur 0 à 99]
 
-Ce ci permettra à l'entreprise de pouvoir facilement évoluer dans le temps.
+Ceci permettra à l'entreprise de pouvoir facilement évoluer dans le temps.
 
 
 | Departement      |   Utilisateur   |  Matériel  | Numéro | 

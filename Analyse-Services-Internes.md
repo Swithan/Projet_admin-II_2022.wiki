@@ -33,7 +33,7 @@ Cette liste est non exhaustive, mais reprends les solutions les plus utilisées 
 | ----------- | :------------------:|------------------:|--------:| -------:| -------------:|
 | BIND9       |         ✅          |         ✅         |     ✅  |      ✅ |  Bien fournie | 
 | Dnsmasq     |         🅾️          |         ✅         |     ✅  |      ✅ |  Bien fournie | 
-| PowerDNS    |         ✅          |          ✅        |     ✅  |      ✅ |  Bien fournie | 
+| PowerDNS    |         ✅         |          ✅        |     ✅  |      ✅ |  Bien fournie | 
 
 ### Choix de la solution
 
@@ -59,7 +59,7 @@ Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix 
 
 2.   SMB (Server Message Block ): C'est un protocole de communication client-serveur qui vous permet de transférer plusieurs messages entre le client et le serveur sur demande. De plus il permet de mettre en réseau des répertoires entre des machines Unix, Windows et MacOS ( via le logiciel SAMBA ) mais aussi de partager des ressources tel que des imprimantes sur le réseau. [6]
 
-3.   NFS : c'est est un protocole historique de partage de fichiers entre machines UNIX ( Linux, MacOS ). Les répertoires partagés sont généralement créés sur un serveur de fichiers, exécutant le composant serveur NFS. Les utilisateurs y ajoutent des fichiers, qui sont ensuite partagés avec d'autres utilisateurs ayant accès au dossier.Un partage de fichiers NFS est monté sur une machine cliente, ce qui le rend disponible comme les dossiers que l'utilisateur a créés localement. NFS est particulièrement utile lorsque l'espace disque est limité et que vous devez échanger des données publiques entre les ordinateurs clients. [9 & 10]
+3.   NFS : c'est est un protocole historique de partage de fichiers entre machines UNIX ( Linux, MacOS ). Les répertoires partagés sont généralement créés sur un serveur de fichiers, exécutant le composant serveur NFS. Les utilisateurs y ajoutent des fichiers, qui sont ensuite partagés avec d'autres utilisateurs ayant accès au dossier.Un partage de fichiers NFS est monté sur une machine cliente, ce qui le rend disponible comme les dossiers que l'utilisateur a créés localement. NFS est particulièrement utile lorsque l'espace disque est limité et que vous devez échanger des données publiques entre les ordinateurs clients. [7-9]
 
 ### comparaison [5 & 6 & 7]
 
@@ -73,6 +73,7 @@ Pour de partager des répertoires/fichiers dans l'entreprise nous avon le choix 
 ### Choix de la solution
 
 Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet à des client Windows/MacOS et Linux de se connecter aux serveur directement via l'explorateur de fichier. [7]
+Un inconvénient de Samba qui peut être aussi considéré comme un plus pour la sécurité est qu'il s'agit d'une solution interne à l'entreprise, par conséquent si un employé en déplacement désire se connecter au serveur de fichier de l'entreprise celui-ci devra passer par un VPN.
 
 ### Schéma d'implantation de la solution
 
@@ -102,7 +103,7 @@ Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet 
     - lynx
 
 ### Cloud
-- Serveur [7]
+- Serveur [8]
   - Installer SAMBA
   - Ouvrir les ports 2049 dans le firewall
   - Configurer Samba ( /etc/samba/smb.conf )
@@ -158,18 +159,25 @@ Nous avons choisi d'utiliser SAMBA comme serveur de fichier car celui-ci permet 
 6. FTP vs SMB – What’s the Difference – (Performance/Speed/Security)
 * auteur : Hitesh Jethva
 * Affiliation : cloudinfrastructureservices
-* date de publication : 15 avril 2022
+* date de publication : 15 avril 
 * date consultation : 09 mai 2022
 * lien : [https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/](https://cloudinfrastructureservices.co.uk/ftp-vs-smb-whats-the-difference-performance-speed-security/)
 
-7. Montez un serveur de fichiers sous Linux
+7. NFS vs SMB – What’s the Difference (Pros and Cons)
+* auteur : Hitesh Jethva
+* Affiliation : cloudinfrastructureservices
+* date de publication : 13 decembre
+* date consultation : 12 mai 2022
+* lien :[https://cloudinfrastructureservices.co.uk/nfs-vs-smb/](https://cloudinfrastructureservices.co.uk/nfs-vs-smb/)
+
+8. Montez un serveur de fichiers sous Linux
 * auteurs : Stiven Guillaume & Etienne Lavanant
 * Affiliation : openclassrooms
 * date de publication : 14 mars 2022
 * date consultation : 10 mai 2022
 * lien : [https://openclassrooms.com/fr/courses/2356316-montez-un-serveur-de-fichiers-sous-linux/5173631-partagez-vos-fichiers-sur-un-reseau-linux-avec-nfs](https://openclassrooms.com/fr/courses/2356316-montez-un-serveur-de-fichiers-sous-linux/5173631-partagez-vos-fichiers-sur-un-reseau-linux-avec-nfs)
 
-8. Serveur NFS Linux : comment configurer le serveur et le client
+9. Serveur NFS Linux : comment configurer le serveur et le client
 * auteurs : Jeff Whitaker
 * Affiliation : netapp
 * date de publication : 10 decembre 2020

@@ -105,7 +105,7 @@ Un inconvénient de Samba qui peut être aussi considéré comme un plus pour la
 ### Cloud
 - Serveur [8]
   - Installer SAMBA
-  - Ouvrir les ports 2049 dans le firewall
+  - Ouvrir le port 445 dans le firewall
   - Configurer Samba ( /etc/samba/smb.conf )
   - Créer les différents répertoires partagés et privés
   - Redémarrer SAMBA pour activer les nouveaux paramètres

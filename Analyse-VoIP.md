@@ -110,6 +110,7 @@ Ceci permettra à l'entreprise de pouvoir facilement évoluer dans le temps.
 - configurer le fichier  extension.conf (Configuration des extensions )
 - configurer le fichier  voicemail.conf ( Configuration des messageries )
 - lancer Asterisk
+- ouvrir les ports suivants dans le firewall : 5060,5061,5004,5005
 
 ## Sources
 

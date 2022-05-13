@@ -1,6 +1,7 @@
 Le réseau de l'entreprise WoodyToys est divisé en plusieurs Zones protégées par un Pare-feu, dans chacunes des zones on retrouve des éléments physiques/Lieux de l'entreprise ( [voir plan d'adressage](https://github.com/Swithan/Projet_admin-II_2022/wiki/Sch%C3%A9ma-r%C3%A9seau#plan-dadressage) ) : 
 
-![Uploading Woodytoys.png…]()
+![Woodytoys](https://user-images.githubusercontent.com/43784062/168302610-ba1d3940-c296-459d-a6e5-68517cdd4e17.png)
+
 
 
 # Plan D'adressage
@@ -49,3 +50,8 @@ Pour ajouter de la sécurité le serveur SOA interne ainsi que le résolveur son
 ## Cloud 
 
 Le serveur de fichiers doit être accessible uniquement pour les employés c'est pourquoi il se trouve en Trusted Zone, ceci permet d'apporter de la sécurité.
+
+
+## VOIP 
+
+Le services VOIP doit être disponible aux employés de l'entreprise en interne, depuis l'extérieur mais aussi aux personnes externes. Pour la sécurité, le serveur Asterix doit donc être dans la zone DMZ pour être accessible pour depuis l'extérieur sans compromettre les services internes de l'entreprise. 

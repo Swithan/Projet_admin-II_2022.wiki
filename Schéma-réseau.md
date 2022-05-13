@@ -1,6 +1,7 @@
 Le réseau de l'entreprise WoodyToys est divisé en plusieurs Zones protégées par un Pare-feu, dans chacunes des zones on retrouve des éléments physiques/Lieux de l'entreprise ( [voir plan d'adressage](https://github.com/Swithan/Projet_admin-II_2022/wiki/Sch%C3%A9ma-r%C3%A9seau#plan-dadressage) ) : 
 
-![Woodytoys](https://github.com/Swithan/Projet_admin-II_2022/blob/SERVICES-INTERNES/Images%20wiki/Woodytoys%20sch%C3%A9ma%20r%C3%A9seau.png)
+![Uploading Woodytoys.png…]()
+
 
 # Plan D'adressage
 

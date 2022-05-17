@@ -28,8 +28,8 @@ ssh < utilisateur >@< ip_du_vps >
 
 # Démarrer un service sur un VPS
 
-* Installer et configurer Fail2Ban 
-* Installer et configurer UFW
+* Installer et configurer [Fail2Ban](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-Prototype#Fail2Ban)
+* Installer et configurer [UFW](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-Prototype#ufw)
 
 ### *Soit Récupérer les images sur le dockerHub 
   * `docker pull < image >`

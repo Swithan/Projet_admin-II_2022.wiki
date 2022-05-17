@@ -140,21 +140,11 @@ ping xxx.l2-6.ephec-ti.be
 
 1. Bind9 est configuré pour localhost
 
-Il est nécessaire de désigner les ports et les protocoles utilisés soit lors du docker run avec le flag -p "53:53/udp" -p "53:53/tcp" ou avec docker compose : 
+Bind9 est configuré par défaut sur le réseau local. Pour modifier cela, il ne faut pas oublier de modifier le fichier `named.conf.options` et d'y modifier ceci : 
 
 ```
-# docker-compose.yml
-...
-    ports:
-      - "53:53/tcp"
-      - "53:53/udp"
-...
+# named.conf.options
+
+allow-query { any; };
+
 ```
-
-#TODO
-
-logs dans syslog (modif config bind)
-
-erreur frequentes
-
-

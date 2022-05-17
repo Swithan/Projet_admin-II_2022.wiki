@@ -1,13 +1,13 @@
 # Etat de fonctionnement
 
-TODO : Chaque semaine (depuis le début de la configuration)
+### 10 mai 
 
-## Date
+- Postfix tourne en local dans un container docker, on sait envoyer et recevoir des mails en local.
+- Utilisation de boîtes aux lettres virtuelles mais sans la base de données
+- Dovecot est installé
 
-Fonctionne : 
+- Problème lors de l'installation de la base de donnée MariaDB
+- Problème avec le VPS, pas possible de pull l'image
 
-TODO : Lister ce qui fonctionne
+### 17 mai
 
-Ne fonctionne pas : (avec explication et pistes de solutions)
-
-TODO : Bugs/erreurs connu(e)s

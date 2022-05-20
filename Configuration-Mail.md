@@ -10,4 +10,9 @@
 - Problème avec le VPS, pas possible de pull l'image
 
 ### 17 mai
+- Problème avec le VPS, pas possible de pull l'image
+- Test sur un second VPS
 
+### 20 mai 
+- Pull de l'image Docker sur un Troisième VPS ( VPS perso hébergé chez IONOS )
+- Envoi Email ok

@@ -21,3 +21,6 @@
 - Db fonctionne
 - Postfix fonctionne
 - Dovecot fonctionne 
+
+#Sources
+https://www.digitalocean.com/community/tutorials/openssl-essentials-working-with-ssl-certificates-private-keys-and-csrs, consulté le 20 mai 2022

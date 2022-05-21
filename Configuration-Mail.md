@@ -16,3 +16,8 @@
 ### 20 mai 
 - Pull de l'image Docker sur un Troisième VPS ( VPS perso hébergé chez IONOS )
 - Envoi Email ok
+
+### 21 mai
+- Db fonctionne
+- Postfix fonctionne
+- Dovecot fonctionne 

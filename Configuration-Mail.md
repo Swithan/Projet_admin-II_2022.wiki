@@ -22,5 +22,12 @@
 - Postfix fonctionne
 - Dovecot fonctionne 
 
+### 23 mai
+- Ajout de spamassassin
+- Ajout de SSL/TLS
+- AJout Plugin sieve dans dovecot
+ 
+Le service mail est opérationnel
+
 #Sources
 https://www.digitalocean.com/community/tutorials/openssl-essentials-working-with-ssl-certificates-private-keys-and-csrs, consulté le 20 mai 2022

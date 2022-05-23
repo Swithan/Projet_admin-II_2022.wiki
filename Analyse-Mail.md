@@ -48,11 +48,11 @@ Schéma et justification : [Schéma réseau](https://github.com/Swithan/Projet_a
 
 ## Eléments de configuration [6]
 
-- [ ] S'assurer de la configuration DNS
-- [ ] Installer de Postfix et Dovecot
-- [ ] Configurer Postfix
-- [ ] Créer un certificat SSL
-- [ ] Configurer Dovecot
+- [X] S'assurer de la configuration DNS
+- [X] Installer de Postfix et Dovecot
+- [X] Configurer Postfix
+- [X] Créer un certificat SSL
+- [X] Configurer Dovecot
 
 ## Sources 
 

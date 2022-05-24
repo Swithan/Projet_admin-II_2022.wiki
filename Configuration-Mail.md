@@ -30,7 +30,4 @@
 Le service mail est opérationnel
 
 - [X] : 
-
-#Sources
-https://www.digitalocean.com/community/tutorials/openssl-essentials-working-with-ssl-certificates-private-keys-and-csrs, consulté le 20 mai 2022
-[https://openclassrooms.com/fr/courses/2340511-maitrisez-vos-applications-et-reseaux-tcp-ip, consulté le 3 mai 2022 , date de la source : 12/01/2022, auteurs : ](https://openclassrooms.com/fr/courses/2340511-maitrisez-vos-applications-et-reseaux-tcp-ip)
+ 

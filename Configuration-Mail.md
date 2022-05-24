@@ -27,7 +27,7 @@
 - Ajout de SSL/TLS
 - AJout Plugin sieve dans dovecot
  
-Le service mail est opérationnel
+# Le service mail est opérationnel
 
 - [X] : Chaque employé possède son adresse mail
 - [X] : L’adresse contact@<domaine du groupe> existe
@@ -63,5 +63,11 @@ https://user-images.githubusercontent.com/43784062/169984874-186b53c8-7a75-476b-
 - [X] : Il est possible d'envoyer un mail depuis une adresse de l’entreprise vers l’extérieur
 
 https://user-images.githubusercontent.com/43784062/169984110-039a9dd9-f571-4c50-be5c-b51c31a19e8e.mp4
+
+- [X] : Vérifictation via Mxtoolbox
+
+<img width="1344" alt="Screenshot 2022-05-24 at 09 55 58" src="https://user-images.githubusercontent.com/43784062/169998860-89053c8d-56c6-45b7-82ef-cf2e4171abf3.png">
+<img width="1343" alt="Screenshot 2022-05-24 at 09 56 08" src="https://user-images.githubusercontent.com/43784062/169998917-9852de15-9ab5-4eaa-b5d7-26393e7b7b75.png">
+
 
  

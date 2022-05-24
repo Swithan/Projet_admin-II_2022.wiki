@@ -29,5 +29,12 @@
  
 Le service mail est opérationnel
 
-- [X] : 
+- [X] : Chaque employé possède son adresse mail
+- [X] : L’adresse contact@<domaine du groupe> existe
+- [X] : Les boîtes mail liées à ces adresses sont consultables depuis le serveur (fichier mailbox)
+- [X] : Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis l’entreprise
+- [X] : Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis n’importe où
+- [X] : Il est possible d'envoyer des mails entre personnes de l’entreprise
+- [X] : Il est possible d’envoyer des mails depuis n’importe quelle adresse vers une adresse de l’entreprise
+- [X] : Il est possible d'envoyer un mail depuis une adresse de l’entreprise vers l’extérieur
  

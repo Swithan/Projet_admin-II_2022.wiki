@@ -31,6 +31,10 @@ Le service mail est opérationnel
 
 - [X] : Chaque employé possède son adresse mail
 - [X] : L’adresse contact@<domaine du groupe> existe
+
+![Screenshot 2022-05-24 at 10 53 10](https://user-images.githubusercontent.com/43784062/169991820-c96547de-547a-4b57-8282-11daed40a79a.png)
+
+
 - [X] : Les boîtes mail liées à ces adresses sont consultables depuis le serveur (fichier mailbox)
 
 

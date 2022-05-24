@@ -33,10 +33,16 @@ Le service mail est opérationnel
 - [X] : L’adresse contact@<domaine du groupe> existe
 - [X] : Les boîtes mail liées à ces adresses sont consultables depuis le serveur (fichier mailbox)
 
+
+https://user-images.githubusercontent.com/43784062/169990631-8b2c926f-fdd0-409b-8b09-5cf6fa1454a8.mp4
+
+
+
 - [X] : Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis l’entreprise
 - [X] : Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis n’importe où
 
 ![Screenshot 2022-05-24 at 10 24 10](https://user-images.githubusercontent.com/43784062/169985375-80de027e-8897-4033-b2a2-905b437e0159.png)
+
 https://user-images.githubusercontent.com/43784062/169985285-130db143-a528-4ba6-b0f9-0c4d9e746cd5.mp4
 
 - [X] : Il est possible d'envoyer des mails entre personnes de l’entreprise

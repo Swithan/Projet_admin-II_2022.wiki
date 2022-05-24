@@ -32,9 +32,26 @@ Le service mail est opérationnel
 - [X] : Chaque employé possède son adresse mail
 - [X] : L’adresse contact@<domaine du groupe> existe
 - [X] : Les boîtes mail liées à ces adresses sont consultables depuis le serveur (fichier mailbox)
+
 - [X] : Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis l’entreprise
 - [X] : Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis n’importe où
+
+![Screenshot 2022-05-24 at 10 24 10](https://user-images.githubusercontent.com/43784062/169985375-80de027e-8897-4033-b2a2-905b437e0159.png)
+https://user-images.githubusercontent.com/43784062/169985285-130db143-a528-4ba6-b0f9-0c4d9e746cd5.mp4
+
 - [X] : Il est possible d'envoyer des mails entre personnes de l’entreprise
+
+https://user-images.githubusercontent.com/43784062/169984461-e41bfb7a-b1e8-4a4f-a23f-2b757deba7de.mp4
+
+
 - [X] : Il est possible d’envoyer des mails depuis n’importe quelle adresse vers une adresse de l’entreprise
+
+https://user-images.githubusercontent.com/43784062/169984874-186b53c8-7a75-476b-8fbf-5c7647bcb01c.mp4
+
+
+
 - [X] : Il est possible d'envoyer un mail depuis une adresse de l’entreprise vers l’extérieur
+
+https://user-images.githubusercontent.com/43784062/169984110-039a9dd9-f571-4c50-be5c-b51c31a19e8e.mp4
+
  

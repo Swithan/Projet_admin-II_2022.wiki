@@ -46,8 +46,6 @@ https://user-images.githubusercontent.com/43784062/169990631-8b2c926f-fdd0-409b-
 - [X] : Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis n’importe où
 
 ![Screenshot 2022-05-24 at 11 05 11](https://user-images.githubusercontent.com/43784062/169994491-f78449d8-db26-4cf3-9812-57ed9f1b0db3.png)
-com/43784062/169985375-80de027e-8897-4033-b2a2-905b437e0159.png)
-
 
 https://user-images.githubusercontent.com/43784062/169985285-130db143-a528-4ba6-b0f9-0c4d9e746cd5.mp4
 

@@ -35,4 +35,4 @@ Pas validé
 
 * ### HTTPS
 Utilisation de certbot pour fournir un certificat ssl aux sites web.
-Ces certificats ssl permettent que l’écoute des échanges serveur-client soit impossible afin que les données interceptées ne puissent pas être utilisées par des tiers ( voir sécu prototype )
+Ces certificats ssl permettent que l’écoute des échanges serveur-client soit impossible afin que les données interceptées ne puissent pas être utilisées par des tiers.

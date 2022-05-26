@@ -1,4 +1,4 @@
-Pas validé
+Pas validé, service web non fonctionnel
 ***
 
 # Risques et Vulnérabilités
@@ -16,22 +16,59 @@ Pas validé
 # Contre-mesures possibles
 
 * Mise en place D'HTTPS pour les sites web
-* Mise à jour régulière du serveur Apache
+* Mise à jour régulière du serveur web
 * Mise en place de redondance
 * Crypter les données importantes ( crédentials,.. ) 
 * Utiliser un certificat SSL/TLS pour l'établissement d'une liaison cryptée
 * Utiliser un système de double authentification
 
 # Contre-mesures mises en place et justifications
-## VPS
+
+## Au niveau du VPS
 * Mise à jour du vps
 * Utilisation de Fail2Ban
 * Utilisation de private Key et public Key via une connection ssh
-* Utilisation d'un fireWall ( voir sécu prototype )
-* Utilisation de fail2ban ( voir sécu prototype )
+* Utilisation d'un fireWall 
+* Utilisation de fail2ban 
 
-## Container Docker
+## Au niveau du container Docker
+
 * ### Sécurité au niveau du serveur
+
+  * Nginx est installé automatiquement avec un grand nombre de modules, il est donc recommandé de désactiver les modules non utilisés. 
+ 
+  * Cacher le numéro de version de Nginx dans le header http, Pour ce faire il faut modifier la ligne `server_tokens` par `server_tokens off;` dans le fichier `/etc/nginx/nginx.conf`
+  
+  * il est possible de tromper une personne mal intentionnée en changeant le nom du server web. On peut indiquer qu'il s'agit d'un serveur Apache par exemple. Pour ce faire il faut modifier la ligne `  more_set_headers 'Server: apache';` dans le fichier de configuration `/etc/nginx/nginx.conf`
+
+  * Pour prévenir d'éventuelles attaques par déni de service il est possible de limiter la taille des mémoires tampons en modifiant les lignes suivantes dans le fichier `/etc/nginx/nginx.conf` la valeur par défaut est de 8K ou 16K mais il est préférable de la mettre à 1k : 
+
+    * `client_body_buffer_size 1k`
+    * `client_header_buffer_size 1k`
+    * `client_max_body_size 1k`
+    * `large_client_header_buffers 2 1k `
+
+  * Ajouter des headers http supplémentaires : 
+
+    *  Prévenir les attaques de détournement de clic ( clickjacking ) <br>
+       `add_header X-Frame-Options "SAMEORIGIN" always;`
+    *  Ajoutez un en-tête HSTS <br>
+       `add_header Strict-Transport-Security "max-age=31536000; includeSubdomains; always";`
+    *  Protection contre les scripts intersites <br> 
+       `add_header X-XSS-Protection "1; mode=block"; ` 
+       `default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';`
+    *  Prévention des attaques basées sur la confusion MIME <br>
+       ` add_header X-Content-Type-Options "nosniff" always;`
+    *  Masquer l'en-tête X-Powered-By <br>
+      `proxy_hide_header X-Powered-By;` 
+      `more_clear_headers 'X-Powered-By';`
+    * Politique de parrainage <br>
+      `add_header Referrer-Policy "origin-when-cross-origin" always;`
+  * Il est aussi recommandé de n'autoriser que les dernières version du protocoles TLS pour ce faire il faut modifier les lignes suivantes dans le fichier  `/etc/nginx/nginx.conf` : 
+    `ssl_protocols TLSv1.2 TLSv1.3;` 
+    `ssl_prefer_server_ciphers on;`
+La dernière ligne permet que ca soit le serveur et non le client qui décide de la version TLS à utiliser.
+    
 
 * ### HTTPS
 Utilisation de certbot pour fournir un certificat ssl aux sites web.

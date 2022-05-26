@@ -130,8 +130,9 @@ le fichier est composé de plusieurs paramètres dont voici les principaux :
 ## DockerFile
 le fichier est composé de plusieurs paramètres dont voici les principaux : 
 * `FROM` : Défini l'image que l'on veut utiliser ainsi que sa version
-* `RUN` : lance une commande
+* `RUN` : lance une commande lors de la création de l'image
 * `COPY` : Permet de copier un fichier vers un dossier cible
+* `CMD` : lance une commande lors lancement du conteneur
 
 # Fonctionnement du groupe
 

@@ -31,7 +31,7 @@ Pas validé, service web non fonctionnel
 * Utilisation d'un fireWall 
 * Utilisation de fail2ban 
 
-## Au niveau du container Docker
+## Au niveau du container Docker serveur web 
 
 * ### Sécurité au niveau du serveur
 
@@ -73,3 +73,57 @@ La dernière ligne permet que ca soit le serveur et non le client qui décide de
 * ### HTTPS
 Utilisation de certbot pour fournir un certificat ssl aux sites web.
 Ces certificats ssl permettent que l’écoute des échanges serveur-client soit impossible afin que les données interceptées ne puissent pas être utilisées par des tiers.
+
+## Au niveau du container Docker base de donnée
+* ### Utilisateur
+Pour apporter de la sécurité dans la base de donné, on peut y ajouter différents utilisateurs avec des droits appropriés ainsi que l'utilisation de mots de passe forts.
+En effet il est préférable de ne pas utiliser l'utilisateur root pour accéder à la DB, car celui-ci possède un accès total à toute les DB et tables du serveur Mysql. Pour ce faire il faut : 
+
+1) Modifier le mot de passe du compte root.
+2) Créer un compte pour l'administrateur de la DB avec les permissions adéquates.
+> Voici une configuration possible pour l'administrateur : 
+On crée les utilisateurs.
+```
+CREATE USER 'woody_admin'@'localhost' IDENTIFIED BY 'admin';
+CREATE USER 'woody_admin'@'ip du conteneur docker' IDENTIFIED BY 'admin';
+CREATE USER 'woody_admin'@'ip du serveur' IDENTIFIED BY 'admin';
+```
+On ajoute les permissions
+```
+GRANT ALL PRIVILEGES ON woodytoys_db.* TO 'woody_admin'@'localhost';
+GRANT ALL PRIVILEGES ON woodytoys_db.* TO 'woody_admin'@'ip du conteneur docker';
+GRANT ALL PRIVILEGES ON woodytoys_db.* TO 'woody_admin'@'ip du serveur';
+```
+
+3) Créer un/ou plusieurs compte(s) en fonction des besoins avec les permissions adéquates.
+> Voici une configuration possible pour un compte un utilisateur marketing: 
+> Celui pourra lire, ajouter ou modifier des données de la table client.
+On crée les utilisateurs.
+```
+CREATE USER 'woody_marketing'@'localhost' IDENTIFIED BY 'Passw0rd!';
+CREATE USER 'woody_marketing'@'ip du conteneur docker' IDENTIFIED BY 'Passw0rd!';
+CREATE USER 'woody_marketing'@'ip du serveur' IDENTIFIED BY 'Passw0rd!';
+```
+On ajoute les permissions
+```
+GRANT INSERT,SELECT,UPDATE ON woodytoys_db.client TO 'woody_marketing'@'localhost';
+GRANT INSERT,SELECT,UPDATE ON woodytoys_db.client TO 'woody_marketing'@'ip du conteneur docker';
+GRANT INSERT,SELECT,UPDATE ON woodytoys_db.client TO 'woody_marketing'@'ip du serveur';
+```
+
+_**Le nom des tables et des utilisateurs est juste utilisé à titre d'exemple et ne correspond pas forcément avec la configuration de notre base de donnée**_
+
+* ### SQL INJECTION
+Une personne mal intentionnée peut utiliser les données saisies par l’utilisateur via un formulaire en utilisant des caractères utilisés en sql( les guillemets, point-virgule,...), ce qui lui permettrait d'altérer la base de donnée.
+
+Pour se protéger d'une attaque de type SQL INJECTION, plusieurs solutions sont possibles : 
+
+* Vérifier la saisie automatique des formulaires
+  * en vérifiant si le type de données envoyés et bien le type de données attendu.
+  * en remplaçant les caractères problématique par '\' via l'utilisation de `mysqli_real_escape_string()` en php
+
+* Ne pas envoyer de message d'erreur qui indique la structure de notre base de donnée
+* Supprimer les comptes utilisateurs inutiles
+* Mettre à jour régulièrement le serveur SQL
+* Enregistrer dans la DB les données sensibles ( tel que les credentials ) de manière chiffrée
+

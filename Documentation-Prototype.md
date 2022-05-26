@@ -133,3 +133,11 @@ le fichier est composé de plusieurs paramètres dont voici les principaux :
 * `RUN` : lance une commande
 * `COPY` : Permet de copier un fichier vers un dossier cible
 
+# Fonctionnement du groupe
+
+Nous avons utilisé discord pour discuter entre nous de nos avancées, problèmes, ... 
+Ce qui nous a permis d'avancer sur certains points en plus de nos discussions de groupe lors des différents TP. 
+
+Néanmoins nous aurions dû réaliser un plan de travail et s'en tenir ce qui nous aurait permis de mieux nous organiser, visualiser l'état d'avancement de chacun ainsi que des différents services .
+
+

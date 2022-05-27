@@ -22,7 +22,7 @@ Pas validé, service web non fonctionnel
 * Utiliser un certificat SSL/TLS pour l'établissement d'une liaison cryptée
 * Utiliser un système de double authentification
 
-# Contre-mesures mises en place et justifications
+# Contre-mesures à mettre en place et justifications
 
 ## Au niveau du VPS
 * Mise à jour du vps

@@ -11,7 +11,7 @@ apt-get upgrade
 cat /etc/passwd 
 ```
 # Créer une clé SSH et l'importer sur le VPS
-* Créer la clé
+* Créer la clé sur notre pc via la commande suivante 
 ```
 ssh-keygen -t rsa -b 4096
 ```

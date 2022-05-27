@@ -71,7 +71,7 @@ La dernière ligne permet que ca soit le serveur et non le client qui décide de
     
 
 * ### HTTPS
-Utilisation de certbot pour fournir un certificat ssl aux sites web.
+Utilisation de certbot ou openssl pour fournir un certificat ssl aux sites web.
 Ces certificats ssl permettent que l’écoute des échanges serveur-client soit impossible afin que les données interceptées ne puissent pas être utilisées par des tiers.
 
 ## Au niveau du container Docker base de donnée

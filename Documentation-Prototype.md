@@ -31,8 +31,8 @@ ssh < utilisateur >@< ip_du_vps >
 * Installer et configurer [Fail2Ban](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-Prototype#Fail2Ban)
 * Installer et configurer [UFW](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-Prototype#ufw)
 
-### *Soit Récupérer les images sur le dockerHub 
-  * `docker pull < image >`
+### *Soit Récupérer les images sur le dockerHub de notre groupe ( https://hub.docker.com/u/groupe7l2 ) en utilisant le tag approprié ( mail, soa-ext,... )
+  * `docker pull groupe7l2/admin2:< tag >`
 ### ou 
 ### * Récupérer les fichiers sur le github
 ```

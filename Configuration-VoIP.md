@@ -29,3 +29,10 @@ https://blog.malandra.be/asterisk-configuration/
 https://blog.malandra.be/asterisk-configuration/
 
 https://www.voip-info.org/asterisk-config-extensionsconf/
+
+## 2 juin
+
+- adressage terminé
+- mise en place des boîtes vocales
+
+https://www.networklab.fr/call-parking/#:~:text=Le%20fonctionnement%20recherché%20est%20le,propose%20de%20transférer%20l%27appel.&text=Durant%20un%20appel%2C%20un%20double,de%20faire%20un%20transfert%20aveugle.

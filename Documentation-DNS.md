@@ -23,7 +23,7 @@ Un fichier docker-compose permet de faciliter la construction d'une image Docker
 ### Mettre à jour le serveur
 
 ```
-_sudo apt upgrade bind9 # récupère les mises à jour disponibles_
+sudo apt upgrade bind9 # récupère les mises à jour disponibles
 ```
 
 ### Ajouter des records DNS à la zone l2-6.ephec-ti.be
@@ -113,12 +113,6 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 
   - dig srv sip.l2-6.ephec-ti.be
 
-De plus amples informations sont disponibles dans les logs de bind9 : 
-
-```
-sudo cat /var/log/bind/bind.log
-```
-
 Pour s'assurer que les configurations de zones sont fonctionnelles, utilisez la commande suivante : 
 
 ```
@@ -140,7 +134,7 @@ ping xxx.l2-6.ephec-ti.be
 
 1. Bind9 est configuré pour localhost
 
-Bind9 est configuré par défaut sur le réseau local. Pour modifier cela, il ne faut pas oublier de modifier le fichier `named.conf.options` et d'y modifier ceci : 
+Bind9 est configuré par défaut sur le réseau local. Pour modifier cela, il ne faut pas oublier de récupérer le fichier `named.conf.options` et d'y changer ceci : 
 
 ```
 # named.conf.options

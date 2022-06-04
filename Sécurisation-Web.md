@@ -74,6 +74,34 @@ La dernière ligne permet que ca soit le serveur et non le client qui décide de
 Utilisation de certbot ou openssl pour fournir un certificat ssl aux sites web.
 Ces certificats ssl permettent que l’écoute des échanges serveur-client soit impossible afin que les données interceptées ne puissent pas être utilisées par des tiers.
 
+Le HTTPS à été mis en place sur server web Nginx contenant une simple page index.html via Certbot/Letsencrypt.
+
+Aprés avoir installer les différents packages : 
+```
+sudo apt-get install certbot
+apt-get install python3-certbot-nginx 
+```
+On crée le certificat on remplace "domaine" par notre domaine "secu.l2-6.ephec-ti.be": 
+``` 
+sudo certbot --nginx -d domaine
+```
+Le certificat expire aprés 90 jours.
+
+<img width="618" alt="Screenshot 2022-06-04 at 14 36 01" src="https://user-images.githubusercontent.com/43784062/171999176-703f8a50-1704-4521-9b6d-7880e4b40574.png">
+
+
+Vérification via MXTOOLBOX : 
+
+<img width="1251" alt="Screenshot 2022-06-04 at 14 02 14" src="https://user-images.githubusercontent.com/43784062/171998768-99478b15-0f13-43b9-b633-ed738ce505c3.png">
+
+Vérification via un navigateur web :
+
+ 
+<img width="1078" alt="Screenshot 2022-06-04 at 14 03 21" src="https://user-images.githubusercontent.com/43784062/171998829-15ff61a2-0b3d-4464-9039-aa6f025cea1f.png">
+
+<img width="1030" alt="Screenshot 2022-06-04 at 14 03 42" src="https://user-images.githubusercontent.com/43784062/171998831-7d2650c4-f323-4d0f-a3a8-d52390c3f00b.png">
+
+
 ## Au niveau du container Docker base de donnée
 * ### Utilisateur
 Pour apporter de la sécurité dans la base de donné, on peut y ajouter différents utilisateurs avec des droits appropriés ainsi que l'utilisation de mots de passe forts.

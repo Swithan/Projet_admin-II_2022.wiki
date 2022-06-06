@@ -126,11 +126,16 @@ Il faut utiliser la commande suivante :
 Pour Ajouter une nouvelle adresse mail il faut effectuer les commandes suivantes : 
 
 * Se connecter dans la base de données : 
+
 `mysql -u mailUser -p maildb`
+
 * Indiquer le mot de passe de l'utilisateur mailUser
+
 `admin2-6`
+
 * Ajouter l'adresse via le script sql 
 Ne pas oubliez de remplacer **utilisateur** par le nom de l'utilisateur à ajouter
+
 ```
 INSERT INTO `virtual_users`
 (`id`, `domain_id`, `password` , `email`, `maildir`)

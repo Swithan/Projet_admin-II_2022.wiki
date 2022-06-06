@@ -244,10 +244,11 @@ service <nom du service > start
 
 # Troubleshooting
 
-## Vérifier les logs dans le dossier 
-```
+## Vérifier les logs 
+les différents fichiers de logs se trouvent dans le dossier 
+`
 /var/log/
-```
+`
 
 * Postfix/Dovecot/Etc.
 

@@ -138,17 +138,63 @@ Ne pas oubliez de remplacer < **utilisateur** > par le nom de l'utilisateur à a
 
 ```
 INSERT INTO `virtual_users`
-(`id`, `domain_id`, `password` , `email`, `maildir`)
+(`domain_id`, `password` , `email`, `maildir`)
 VALUES
-('1', '1', ENCRYPT('< utilisateur >', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), '< utilisateur >@l2-6.ephec-ti.be', 'l2-6.ephec-ti.be/< utilisateur >/');
+('1', ENCRYPT('< utilisateur >', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), '< utilisateur >@l2-6.ephec-ti.be', 'l2-6.ephec-ti.be/< utilisateur >/');
+```
+
+Lorsque l'utilisateur va recevoir son premier mail, postfix va automatique créer le répertoire de l'utilisateur dans le dossier 
+
+```
+/var/mail/vhosts/l2-6.ephec-ti.be
 ```
 
 ## Modifier une boite mail
+Pour Ajouter une nouvelle adresse mail il faut effectuer les commandes suivantes : 
+
+* Se connecter dans la base de données : 
+
+`mysql -u mailUser -p maildb`
+
+* Indiquer le mot de passe de l'utilisateur mailUser
+
+`admin2-6`
+
+* Modifier l'adresse mail d'un utilisateur via le script sql 
+
+```
+UPDATE `virtual_users` SET email='<nouveau nom de l'utilisateur>@l2-6.ephec-ti.be' WHERE email='<nom de l'utilisateur>@l2-6.ephec-ti.be';
+```
+
+* Modifier le répertoire de l'adresse mail d'un utilisateur via le script sql 
+
+```
+UPDATE `virtual_users` SET maildir='l2-6.ephec-ti.be/<nouveau nom de l'utilisateur>/' WHERE maildir='l2-6.ephec-ti.be/<nom de l'utilisateur>/';
+```
 
 ## Supprimer une boite mail
 
+Pour Supprimer une adresse mail il faut effectuer les commandes suivantes : 
 
+* Se connecter dans la base de données : 
 
+`mysql -u mailUser -p maildb`
+
+* Indiquer le mot de passe de l'utilisateur mailUser
+
+`admin2-6`
+
+* Supprimer l'adresse mail d'un utilisateur dans la base de donnée
+
+```
+Delete FROM `virtual_users` WHERE email='<nom de l'utilisateur>@l2-6.ephec-ti.be';
+```
+
+* Il faudra ensuite supprimer le répertoire de l'utilisateur 
+
+```
+rm -r /var/mail/vhosts/l2-6.ephec-ti.be/<nom de l'utilisateur>/
+```
 
 # Troubleshooting
 

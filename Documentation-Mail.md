@@ -121,6 +121,32 @@ Il faut utiliser la commande suivante :
 
 ## Mise à jour
 
+Pour mettre à jour un des services (Postfix, Dovecot, SpamAssassin, etc. ) il faut effectuer les commandes suivantes : 
+
+* Stopper le service
+
+```
+service < nom du service > stop
+```
+
+* Télécharger les nouveaux packages 
+
+```
+apt-get update
+```
+
+* Mettre à jour le service en question
+
+```
+apt-get upgrade < nom du service >
+```
+
+* Relancer le service 
+
+```
+service < nom du service > start
+```
+
 ## Ajouter une boite mail
 
 Pour Ajouter une nouvelle adresse mail il faut effectuer les commandes suivantes : 
@@ -146,7 +172,7 @@ VALUES
 Lorsque l'utilisateur va recevoir son premier mail, postfix va automatique créer le répertoire de l'utilisateur dans le dossier 
 
 ```
-/var/mail/vhosts/l2-6.ephec-ti.be
+/var/mail/vhosts/l2-6.ephec-ti.be/
 ```
 
 ## Modifier une boite mail
@@ -196,14 +222,88 @@ Delete FROM `virtual_users` WHERE email='<nom de l'utilisateur>@l2-6.ephec-ti.be
 rm -r /var/mail/vhosts/l2-6.ephec-ti.be/<nom de l'utilisateur>/
 ```
 
+## Modifier un des fichiers de configuration
+
+* Stopper le service via la commande : 
+
+```
+service <nom du service > stop
+```
+
+* Modifier le fichier via la commande :
+
+```
+nano /< Chemin du Fichier >/< nom du Fichier >
+```
+
+* relancer le service via la commande : 
+
+```
+service <nom du service > start
+```
+
 # Troubleshooting
 
-## Collecte d'information
+## Vérifier les logs dans le dossier 
+```
+/var/log/
+```
 
-En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
+* Postfix/Dovecot/Etc.
 
-TODO : Liste des endroit ou trouver les informations (fichiers de log, procédure de test, ...)
+```
+cat /var/log/syslog
+```
+
+* SpamAssassin 
+```
+cat /var/log/spamassassin/spamd.log
+```
+
+## Vérifier le bon fonctionnement du service via : 
+
+* des outils tel que[mxtoolbox.com](https://mxtoolbox.com/) ou [www.mail-tester.com](https://www.mail-tester.com/)
+
+* un test du RR de type mx
+```
+dig mx l2-6.ephec-ti.be    
+```
+
+* un test du RR de type TXT SPFT
+```
+dig l2-6.ephec-ti.be txt    
+```
+
+* un test du RR de type TXT DKIM
+```
+dig default._domainkey.l2-6.ephec-ti.be txt   
+```
+
+* un test du RR de type TXT DMARC
+```
+dig _dmarc.l2-6.ephec-ti.be txt   
+```
+
+* un test du RR de type A
+```
+dig mail.l2-6.ephec-ti.be  
+```
+
+* un test du RR de type PTR
+```
+dig -x 82.165.248.136  
+```
+
+## Vérifier l'état de Postfix/Dovecot,spamassassin,etc
+```
+service --status-all
+```
+
 
 ## Erreurs fréquentes
 
-TODO : Liste des erreurs faites
+* Oublie de relancer le service aprés une modification d'un fichier de configuration
+
+* Bien vérifier la syntax des fichiers de configuration
+
+

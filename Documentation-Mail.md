@@ -8,22 +8,39 @@ Tous nos fichiers de configurations se trouvent dans le dossier Mail, dont voici
 ***
 ![Untitled-Page-2](https://user-images.githubusercontent.com/43784062/172132969-28151b06-8ca2-4bac-84b8-a65da2526713.png)
 
+On retrouve dans ce dossier les fichiers de configuration du serveur POP/IMAP "DOVECOT"
+
 * 10-auth.conf 
+
+Indique qu'on utilise SSL/TLS pour les connexion à distance et où trouver les informations d'authentification.
 
 * 10-mail.conf 
 
+Indique où se trouve les boites mails des utilisateurs ainsi que le groupe utilisateur à utiliser pour apporter des modifications dans les répertoires des mails. On y définit également les différents répertoires des boîtes mails à savoir inbox, Drafts, Sent et Trash.
+
 * 10-ssl.conf 
+
+Indique qu'on utilise SSL/TLS et le chemin vers les certificats.
 
 * 20-lmtp.conf 
 
+Indique à Dovecot qu'on utilise le plugin "sieve", ce qui nous permet d'ajouter les répertoires Sent, Trash, etc.
+
 * auth-sql.conf.ext 
+
+Indique à Dovecot les informations où trouver les information permettant d'accéder aux boîtes mails dans la base de données SQL
 
 * default.sieve 
 
+Fichier de configuration du plugin "Sieve"
+
 * dovecot-sql.conf.ext 
+
+Indique à Dovecot toutes les informations nécessaires pour se connecter à la db ainsi que l'algorithme utilisé pour chiffrer les mots de passes à savoir : `SHA512` et la requête permettant de récupérer ceux-ci. 
 
 * dovecot.conf
 
+Fichier de configuration principale de Dovecot, il contient les liens vers les différents fichiers de configuration via des `include ... `
 
 ***
 
@@ -31,16 +48,28 @@ Tous nos fichiers de configurations se trouvent dans le dossier Mail, dont voici
 
 * vmailbox
 
+Ce fichier permet de définir les adresse mails virtuels ainsi que l'adresse des répertoires de celles-ci. Ce fichier ne nous sert plus comme nous utilisons une base de données SQL pour stocker toutes ces informations.
+
 * generic
+
+Permet de remplacer l'adresse mail `root@...` en `no-reply@l2-6.ephec-ti.be` lorsqu'on envoie un mail directement depuis le serveur. 
 
 * main.cf
 
+Fichier de configuration principale de Postfix. On y indique les informations tels que le nom du système de messagerie, le domaine, la taille limite d'un fichier dans une boîte mail mais aussi qu'on utilise une base de données pour stocker nos boîtes mails, comment Postfix doit communiquer avec Dovecot, les paramètres pour sécuriser les mails, comment postfix doit communiquer avec OpenDKIM, etc.
+
 * master.cf
+
+On indique à Postfix qu'on veut pouvoir envoyer des mails depuis l'extérieur et qu'on utilise SpamAssassin.
+On indique aussi qu'il doit vérifier l'enregistrement SPF des mails entrants ( ce qui aide à détecter les mails falsifiés).
 
 * mysql-virtual-mailbox-domains.cf
 
+Fichier contenant les informations permettant de récupérer le nom de domaine virtuel sur la DB 
+
 * mysql-virtual-mailbox-maps.cf
 
+Fichier contenant les informations permettant de récupérer les mails stockés sur la DB.
 
 ***
 
@@ -48,25 +77,44 @@ Tous nos fichiers de configurations se trouvent dans le dossier Mail, dont voici
 
 * local.cf
 
+Définit le seuil à partir duquel un message est considéré comme spam.
+ 
 * spamassassin
+
+Contient les informations permettant le bon fonctionnement de SpamAssassin ainsi que le répertoire des logs.
 
 ![Untitled-Page-2 (3)](https://user-images.githubusercontent.com/43784062/172140960-a4dc9ffe-d825-49fd-a3ad-f52a846017c8.png)
 
 * create-db.sql
 
+Contient les informations permettant de créer la base de données
+
 * create-users.sql
+
+Contient le informations des utilisateurs pour le projet.
 
 ![Untitled-Page-2 (4)](https://user-images.githubusercontent.com/43784062/172140983-c8cda326-b77a-4eb5-abed-aed8960af157.png)
 
 * opendkim.conf
 
-* signing.table
+Fichier de configuration principale de OpenDkim. Contient entre autres le liens vers les fichiers ci dessous : 
 
-* key.table
+*   signing.table
 
-* trusted.hosts
+Indique la clé à utiliser pour signer les mails de notre domaine
+
+*   key.table
+
+Indique l'emplacement de notre clé privée. Celle-ci se trouve dans le dossier `/etc/opendkim/keys/l2-6.ephec-ti.be/`
+
+*   trusted.hosts
+
+ Liste les domaines à signer
 
 # Maintenance
+
+
+
 
 ## Mise à jour
 

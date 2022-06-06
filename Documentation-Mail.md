@@ -1,6 +1,10 @@
 # Organisation des configurations
 
-TODO : expliquer les fichiers de config et leur utilité
+Tous nos fichiers de configurations se trouvent dans le dossier Mail, dont voici l'arborescence, une description plus détaillée de chaque fichier se trouvent dans les sections ci-dessous.
+
+![arborescence](https://user-images.githubusercontent.com/43784062/172131623-65361249-f247-40d3-9e3e-e616c9392e96.png)
+
+
 
 # Maintenance
 

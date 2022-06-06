@@ -99,15 +99,15 @@ Contient le informations des utilisateurs pour le projet.
 
 Fichier de configuration principale de OpenDkim. Contient entre autres le liens vers les fichiers ci dessous : 
 
-*   signing.table
+   *   signing.table
 
 Indique la clé à utiliser pour signer les mails de notre domaine
 
-*   key.table
+   *   key.table
 
 Indique l'emplacement de notre clé privée. Celle-ci se trouve dans le dossier `/etc/opendkim/keys/l2-6.ephec-ti.be/`
 
-*   trusted.hosts
+   *   trusted.hosts
 
  Liste les domaines à signer
 

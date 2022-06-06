@@ -113,12 +113,30 @@ Fichier de configuration principale de OpenDkim. Contient entre autres le liens 
 
 # Maintenance
 
+Pour apporter des modifications, il faut se rendre dans le container docker du service Mail.
+Il faut utiliser la commande suivante : 
 
-
+`docker exec -it < container > bash`
+---> il faut remplacer < container > par soit l'id du container Docker soit par son nom ( ici mail )
 
 ## Mise à jour
 
 ## Ajouter une boite mail
+
+Pour Ajouter une nouvelle adresse mail il faut effectuer les commandes suivantes : 
+
+* Se connecter dans la base de données : 
+`mysql -u mailUser -p maildb`
+* Indiquer le mot de passe de l'utilisateur mailUser
+`admin2-6`
+* Ajouter l'adresse via le script sql 
+Ne pas oubliez de remplacer **utilisateur** par le nom de l'utilisateur à ajouter
+```
+INSERT INTO `virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('1', '1', ENCRYPT('**utilisateur**', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), '**utilisateur**@l2-6.ephec-ti.be', 'l2-6.ephec-ti.be/**utilisateur**/');
+```
 
 ## Modifier une boite mail
 

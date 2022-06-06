@@ -2,7 +2,7 @@
 
 Tous nos fichiers de configurations se trouvent dans le dossier Mail, dont voici l'arborescence, une description plus détaillée de chaque fichier se trouvent dans les sections ci-dessous.
 
-![arborescence](https://user-images.githubusercontent.com/43784062/172131623-65361249-f247-40d3-9e3e-e616c9392e96.png)
+![arborescence](https://user-images.githubusercontent.com/43784062/172131774-822ddb38-cdfc-43f0-a6e1-80d4ee1049ea.png)
 
 
 

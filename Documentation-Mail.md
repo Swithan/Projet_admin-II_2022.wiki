@@ -134,13 +134,13 @@ Pour Ajouter une nouvelle adresse mail il faut effectuer les commandes suivantes
 `admin2-6`
 
 * Ajouter l'adresse via le script sql 
-Ne pas oubliez de remplacer **utilisateur** par le nom de l'utilisateur à ajouter
+Ne pas oubliez de remplacer < **utilisateur** > par le nom de l'utilisateur à ajouter
 
 ```
 INSERT INTO `virtual_users`
 (`id`, `domain_id`, `password` , `email`, `maildir`)
 VALUES
-('1', '1', ENCRYPT('**utilisateur**', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), '**utilisateur**@l2-6.ephec-ti.be', 'l2-6.ephec-ti.be/**utilisateur**/');
+('1', '1', ENCRYPT('< utilisateur >', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), '< utilisateur >@l2-6.ephec-ti.be', 'l2-6.ephec-ti.be/< utilisateur >/');
 ```
 
 ## Modifier une boite mail

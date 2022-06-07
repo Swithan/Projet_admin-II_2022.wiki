@@ -305,6 +305,6 @@ service --status-all
 
 * Oublie de relancer le service aprés une modification d'un fichier de configuration
 
-* Bien vérifier la syntax des fichiers de configuration
+* Bien vérifier la syntaxe des fichiers de configuration
 
 

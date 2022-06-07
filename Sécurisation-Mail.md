@@ -39,7 +39,7 @@ Nous avons utilisé openssl pour mettre en place le certificat SSL/TLS et ainsi 
 
 Dans la vidéo ci-dessous, nous pouvons voir que les communications sont chiffrées : 
 
-https://user-images.githubusercontent.com/43784062/172404271-270d9dc1-4792-42fb-85bf-0d6bdb4dc943.mov
+https://user-images.githubusercontent.com/43784062/172457287-219c2b85-bcb2-458a-80f2-690fdf55b4ba.mp4
 
 
 * Base de donnée SQL

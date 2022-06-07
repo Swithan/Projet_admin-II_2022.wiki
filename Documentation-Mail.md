@@ -307,4 +307,6 @@ service --status-all
 
 * Bien vérifier la syntaxe des fichiers de configuration
 
+* Il ne faut pas oublier d'ouvrir les ports sur le VPS à savoir : 
+   - 143, 465, 587 et 993.
 

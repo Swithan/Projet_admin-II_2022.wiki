@@ -68,7 +68,7 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
      * J'ai aussi configurer Postfix afin qu'il vérifie l'enregistrement SPF des mails entrants, ce qui permet de détecter si le mail à été falsifié ou non.
      Il faut installer les packages suivant : `postfix-policyd-spf-python` et ensuite modifier le fichier `/etc/postfix/master.cf` et `/etc/postfix/main.cf`.
 
-    Lorsqu'on va recevoir un mail, on peut voir le résultat de la vérification SPF dans l'en-tête de l'e-mail. Si l'expéditeur possède un enregistrement SPF valide on aura `Received-SPF: Pass (mailfrom) ...`
+       Lorsqu'on va recevoir un mail, on peut voir le résultat de la vérification SPF dans l'en-tête de l'e-mail. Si l'expéditeur possède un enregistrement SPF valide on aura `Received-SPF: Pass (mailfrom) ...`
 
    * DKIM
 

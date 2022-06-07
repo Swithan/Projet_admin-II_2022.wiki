@@ -80,6 +80,11 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
    
     ![Screenshot 2022-06-07 at 16 45 59](https://user-images.githubusercontent.com/43784062/172410082-b28e0fdf-45b7-48eb-8006-104443d7b66c.png)
 
+# Vérification via Mxtoolbox et mail-tester
+
+https://user-images.githubusercontent.com/43784062/172458380-add9a9ae-a0ab-4295-b38f-779e6ccee7e9.mov
+
+
 
 # Sources 
 

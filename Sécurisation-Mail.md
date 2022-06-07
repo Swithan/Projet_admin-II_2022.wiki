@@ -8,12 +8,19 @@
 
    * Attaque qui consiste à écouter un mail et/ou le relayer modifié. Cette attaque se produit lorsque les mails ne sont pas chiffrés. 
 
+* Phishing 
+
+   * Attaque qui consiste à s'emparer de manière frauduleuse des informations confidentielles tels que mots de passe et autres codes pour se connecter sur les comptes bancaires par internet.
+
+
 ## Liste des contre-mesures
 
-TODO : Lister les contre-mesures existantes
-
-- 
-- 
+* Chiffrer les communications mail via l'utilisation de SSL/TLS
+* Sécuriser la base de données SQL
+* Utiliser les mécanismes SPF, DKIM, DMARC
+* Activer des filtres anti-spam
+* Relayer uniquement les mails issus de l'entreprise
+* Utiliser un RR de type PTR afin de pouvoir effectuer un rDNS
 
 ## Choix des contre-mesures
 
@@ -21,22 +28,4 @@ TODO : Justification
 
 ## Risques résiduels
 
-TODO : Lister les risques non couverts
 
-(Faire la même chose pour chaque risque identifié)
-
-# Risque
-
-TODO : Définir le risque
-
-## Liste des contre-mesures
-
-TODO : Lister les contre-mesures existantes
-
-## Choix de contre-mesure
-
-TODO : Expliquer le choix de contre-mesure
-
-# Risques résiduels
-
-TODO : Lister les risques non couverts

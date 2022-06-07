@@ -64,14 +64,13 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
      ![Screenshot 2022-06-07 at 16 44 39](https://user-images.githubusercontent.com/43784062/172409693-65919038-6811-416d-b7dc-2573e4d039d7.png)
 
    * DKIM
-   ![Screenshot 2022-06-07 at 17 02 24](https://user-images.githubusercontent.com/43784062/172414049-d09578fe-b03d-4113-a3df-be8d026186f8.png)
+    ![Screenshot 2022-06-07 at 17 02 24](https://user-images.githubusercontent.com/43784062/172414049-d09578fe-b03d-4113-a3df-be8d026186f8.png)
 
    
 
    * DMARC
    
-   
-   ![Screenshot 2022-06-07 at 16 45 59](https://user-images.githubusercontent.com/43784062/172410082-b28e0fdf-45b7-48eb-8006-104443d7b66c.png)
+    ![Screenshot 2022-06-07 at 16 45 59](https://user-images.githubusercontent.com/43784062/172410082-b28e0fdf-45b7-48eb-8006-104443d7b66c.png)
 
 
 # Sources 

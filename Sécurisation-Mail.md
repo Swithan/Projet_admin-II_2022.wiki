@@ -55,15 +55,23 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
  
 * Mécanismes SPF, DKIM, DMARC
 
-   * SPF
-     Permet de garantir que notre domaine envoie uniquement des e-mails à partir de notre serveur.
-     Pour mettre en place SPF, il faut ajouter ce RR TXT dans notre fichier de zone DNS : 
+   * SPF ( Sender Policy Framework )
+     Permet de spécifier les hôtes qui peuvent envoyer des mails pour notre domaine. 
+
+     * Pour mettre en place SPF pour les mails sortant, il faut ajouter ce RR TXT dans notre fichier de zone DNS : 
      `"v=spf1 a mx ip4:82.165.248.136  ~all"`
+
      Vérification via un terminal 
 
      ![Screenshot 2022-06-07 at 16 44 39](https://user-images.githubusercontent.com/43784062/172409693-65919038-6811-416d-b7dc-2573e4d039d7.png)
+     
+     * J'ai aussi configurer Postfix afin qu'il vérifie l'enregistrement SPF des mails entrants, ce qui permet de détecter si le mail à été falsifié ou non.
+     Il faut installer les packages suivant : `postfix-policyd-spf-python` et ensuite modifier le fichier `/etc/postfix/master.cf` et `/etc/postfix/main.cf`.
+
+    Lorsqu'on va recevoir un mail, on peut voir le résultat de la vérification SPF dans l'en-tête de l'e-mail. Si l'expéditeur possède un enregistrement SPF valide on aura `Received-SPF: Pass (mailfrom) ...`
 
    * DKIM
+
     ![Screenshot 2022-06-07 at 17 02 24](https://user-images.githubusercontent.com/43784062/172414049-d09578fe-b03d-4113-a3df-be8d026186f8.png)
 
    

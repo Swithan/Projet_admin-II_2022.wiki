@@ -25,9 +25,9 @@
 
 ## Mise en place des contre-mesures
 
-* Chiffrement SSL/TLS ( Transport Layer Security )
+### Chiffrement SSL/TLS ( Transport Layer Security )
 
-Nous avons utilisé openssl pour mettre en place le certificat SSL/TLS et ainsi chiffrer les communications.
+J'ai utilisé openssl pour mettre en place le certificat SSL/TLS et ainsi chiffrer les communications.
 
    * le certificat ssl se trouve dans le fichier
 
@@ -45,7 +45,7 @@ Nous avons utilisé openssl pour mettre en place le certificat SSL/TLS et ainsi 
 
 
 
-* Base de donnée SQL
+### Base de donnée SQL
 
 Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes : 
    
@@ -56,7 +56,7 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
      `GRANT ALL PRIVILEGES ON maildb.* to 'mailUser'@'localhost' identified by 'admin2-6'`
 
  
-* Mécanismes SPF, DKIM, DMARC
+### Mécanismes SPF, DKIM, DMARC
 
    * SPF ( Sender Policy Framework )
      Permet de spécifier les hôtes qui peuvent envoyer des mails pour notre domaine. 
@@ -175,9 +175,48 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
 
        <img width="1245" alt="Screenshot 2022-06-08 at 11 26 37" src="https://user-images.githubusercontent.com/43784062/172589075-849a9ba6-5391-4302-abaa-ca002572ad03.png">
 
-* filtres anti-spam
+### filtres anti-spam
+
+J'ai utilisé, SpamAssassin pour filtrer les mails.
+Pour mettre en place SpamAssassin voici les étapes :  
+
+     * Installer SpamAssassin
+      
+      `apt-get install -y spamassassin spamc`
+
+     * Configurer l'utilisateur 
+      
+       `useradd -g spamd -s /bin/false -d /var/log/spamassassin spamd`
+
+       Explication de la commande :
+  
+        * `-g` : groupe de l'utilisateur spamd
+        * `-s` : désactive l'accès au shell
+        * `-d` : définit le dossier des logs
+
+     * Configurer SpamAssassin
+
+       Il faut modifier deux fichiers à savoir : `/etc/default/spamassassin` & `/etc/spamassassin/local.cf`.
+       
+        Dans le premier on active SpamAssassin et indique le répertoire des logs.
+
+       ![Screenshot 2022-06-08 at 13 06 05](https://user-images.githubusercontent.com/43784062/172601674-410437a8-2dec-4746-9b82-169e0bc163c2.png)
 
 
+       Dans le deuxième on indique le niveau du filtre entre 1 et 4.
+      
+       ![Screenshot 2022-06-08 at 13 05 51](https://user-images.githubusercontent.com/43784062/172601641-762fb171-fc34-420e-aecc-96017dbda7fe.png)
+
+     * Configurer Postfix
+ 
+       Il faut modifier le fichier : `/etc/postfix/master.cf` en y ajoutant le bloc suivant qui indique à POstfix qu'on utilise 
+       SpamAssassin.
+
+       ![Screenshot 2022-06-08 at 13 08 21](https://user-images.githubusercontent.com/43784062/172602015-03791de3-2ad5-407f-beb4-707e3e493ab4.png)
+
+### Relayer uniquement les mails de notre domaine
+
+### RR de type PTR  
 
 # Sources 
 

@@ -37,9 +37,12 @@ Nous avons utilisé openssl pour mettre en place le certificat SSL/TLS et ainsi 
 
      `/etc/ssl/private/mailserver.pem`
 
-Dans la vidéo ci-dessous, nous pouvons voir que les communications sont chiffrées : 
+     * Vérification via [checktls](www.checktls.com)
+      
+       ![Screenshot 2022-06-08 at 11 59 42](https://user-images.githubusercontent.com/43784062/172589662-3d12ea71-02bb-465b-b26f-b3ccfcb983ef.png)
+        
+       ![Screenshot 2022-06-08 at 12 00 06](https://user-images.githubusercontent.com/43784062/172589692-ba9ce8f3-3b24-4d8d-aeae-6588a4dd067b.png)
 
-https://user-images.githubusercontent.com/43784062/172457287-219c2b85-bcb2-458a-80f2-690fdf55b4ba.mp4
 
 
 * Base de donnée SQL
@@ -59,11 +62,24 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
      Permet de spécifier les hôtes qui peuvent envoyer des mails pour notre domaine. 
 
      * Pour mettre en place SPF pour les mails sortant, il faut ajouter ce RR TXT dans notre fichier de zone DNS : 
-     `"v=spf1 a mx ip4:82.165.248.136  ~all"`
+     `"v=spf1 a:mail.l2-6.ephec-ti.be  mx:mail.l2-6.ephec-ti.be  ip4:82.165.248.136  ~all"`
 
-     Vérification via un terminal 
+       Explication du champ TXT :
+  
+        * `v` : version du protocole
+        * `a` : spécifie le nom du domaine
+        * `mx` : spécifie le nom du domaine
+        * `ip4` : Indique l'adresse IPv4 autorisée
+        * `~all` : Autoriser uniquement le MX du domaine à envoyer des mails pour notre domaine
+
+     * Vérification via un terminal 
 
      ![Screenshot 2022-06-07 at 16 44 39](https://user-images.githubusercontent.com/43784062/172409693-65919038-6811-416d-b7dc-2573e4d039d7.png)
+
+     * Vérification via MxToolBox
+      
+     <img width="1246" alt="Screenshot 2022-06-08 at 11 54 49" src="https://user-images.githubusercontent.com/43784062/172588662-aedd90ee-5fba-4c9c-9f13-1cc0740d2e97.png">
+
      
      * J'ai aussi configurer Postfix afin qu'il vérifie l'enregistrement SPF des mails entrants, ce qui permet de détecter si le mail à été falsifié ou non.
      Il faut installer les packages suivant : `postfix-policyd-spf-python` et ensuite modifier le fichier `/etc/postfix/master.cf` et `/etc/postfix/main.cf`.
@@ -110,7 +126,6 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
 
      * Ajouter la clé publique dans notre fichier de zone
 
-      ![Screenshot 2022-06-07 at 17 02 24](https://user-images.githubusercontent.com/43784062/172414049-d09578fe-b03d-4113-a3df-be8d026186f8.png)
 
      * Connecter Postfix avec OpenDKIM
 
@@ -124,16 +139,48 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
 
        `service postfix restart`
 
+     * Vérification via un terminal 
+
+      ![Screenshot 2022-06-07 at 17 02 24](https://user-images.githubusercontent.com/43784062/172414049-d09578fe-b03d-4113-a3df-be8d026186f8.png)
+
+     * Vérification via MxToolBox
+
+       <img width="1253" alt="Screenshot 2022-06-08 at 11 26 23" src="https://user-images.githubusercontent.com/43784062/172588916-93d506b3-f7b1-4521-9c7b-185afd339f34.png">
+
+
    * DMARC
    
+     Pour mettre en place le mécanisme DMARC j'ai effectué les étapes suivantes : 
+ 
+     * Ajouter le RR TXT dans le fichier de zone
+
+       `_dmarc           IN      TXT   "v=DMARC1; p=reject;pct=100;sp=reject;adkim=s;aspf=s;rua=mailto:a.leveau@students.ephec-ti.be;ruf=mailto:a.leveau@students.ephec-ti.be;"
+`
+
+       Explication du champ TXT :
+  
+        * `v` : version du protocole
+        * `p` : Indique que le destinataire est invité à rejeter le mail s'il n'a pas réussi la vérification DMARC
+        * `pct` : Indique le pourcentage d'e-mails à filtrer
+        * `sp` : Indique que le destinataire est invité à rejeter le mail s'il n'a pas réussi la vérification DMARC
+        * `adkim` : Indique que l'en-tête des mails doit correspondre exactement aux valeur de la signature DKIM
+        * `aspf` : Indique que l'en-tête des mails doit correspondre exactement aux valeur de la signature SPF
+        * `rua` : Adresse e-mail à laquelle les rapports d'état agrégés sont envoyés 
+        * `ruf` : Adresse e-mail à laquelle les rapports d'erreurs sont envoyés
+
     ![Screenshot 2022-06-07 at 16 45 59](https://user-images.githubusercontent.com/43784062/172410082-b28e0fdf-45b7-48eb-8006-104443d7b66c.png)
 
-# Vérification via Mxtoolbox et mail-tester
 
-https://user-images.githubusercontent.com/43784062/172458380-add9a9ae-a0ab-4295-b38f-779e6ccee7e9.mov
+     * Vérification via MxToolBox
+
+       <img width="1245" alt="Screenshot 2022-06-08 at 11 26 37" src="https://user-images.githubusercontent.com/43784062/172589075-849a9ba6-5391-4302-abaa-ca002572ad03.png">
+
+* filtres anti-spam
 
 
 
 # Sources 
 
 [https://www.linuxtechi.com/install-mariadb-in-ubuntu/](https://www.linuxtechi.com/install-mariadb-in-ubuntu/) 
+[https://www.ionos.com/help/domains/configuring-mail-servers-and-other-related-records/configuring-a-dmarc-record-for-a-domain/](https://www.ionos.com/help/domains/configuring-mail-servers-and-other-related-records/configuring-a-dmarc-record-for-a-domain/)
+[https://dmarcian.com/spf-syntax-table/](https://dmarcian.com/spf-syntax-table/)

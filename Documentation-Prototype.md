@@ -65,7 +65,7 @@ sudo nano jail.conf
 ```
 sudo service fail2ban restart
 ```
-4. Vérifiez que fail2ban ait bien pris en compte les nouvelles configurations
+4. Vérifier que fail2ban ait bien pris en compte les nouvelles configurations
 ```
 sudo fail2ban-client status
 ```

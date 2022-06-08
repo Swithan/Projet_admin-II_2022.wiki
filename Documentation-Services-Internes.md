@@ -1,16 +1,26 @@
 # Organisation des configurations
 
-TODO : expliquer les fichiers de config et leur utilité
+/
 
 # Maintenance
 
 ## Mise à jour
 
-TODO : Liste des commandes avec explication de chaque étape
+### SOA + Résolveur interne
 
-## Autres changements potentiels
+Mettre a jour la version de Bind9 : 
+```
+sudo apt update 
+sudo apt upgrade bind9
+```
 
-TODO : Liste des commandes avec explication de chaque étape
+### Serveur de fichiers SAMBA
+
+Mettre a jour Samba
+```
+sudo apt update
+sudo apt upgrade samba
+```
 
 # Troubleshooting
 
@@ -18,8 +28,16 @@ TODO : Liste des commandes avec explication de chaque étape
 
 En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
 
-TODO : Liste des endroit ou trouver les informations (fichiers de log, procédure de test, ...)
+### DNS
+
+Voir [Documentation DNS](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-DNS)
+
+### SAMBA
+
+Les logs de Samba sont par défaut configurés pour apparaître dans le dossier : /var/log/samba
+
+### 
 
 ## Erreurs fréquentes
 
-TODO : Liste des erreurs faites
+Voir [Documentation DNS](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-DNS)

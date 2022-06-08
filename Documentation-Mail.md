@@ -138,7 +138,7 @@ apt-get update
 * Mettre à jour le service en question
 
 ```
-apt-get upgrade < nom du service >
+apt-get apt-get --only-upgrade install < nom du service >
 ```
 
 * Relancer le service 

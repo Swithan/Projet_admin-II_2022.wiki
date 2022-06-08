@@ -2,11 +2,64 @@
 
 ## Identification des risques
 
+- **(D)DoS (Denial of Service)** : Attaques visant à rendre un service indisponible. DDoS en particulier regroupe les attaques faites depuis une multitude de sources.
+- **MitM (Man in the Middle)** :  Interception d'une communication et se faire passer pour le destinataire afin d'écouter le trafique.
+
 ## Contre-mesures contrant les risques identifiés
 
-## Choix des contre-mesures et justification.
+- SSH
 
-## Identification des risques résiduels (non-couverts par des contre-mesures)
+Utilisation de clés SSH pour se connecter à un serveur distant depuis un appareil authentifié à l'aide d'une paire de clés publique et privée. Cette solution permet également d'éviter la connexion par mot de passe. Cela empêche les attaques par brute force et les attaques de type MitM. 
+
+- Pare-feu
+
+Configurer un pare-feu permet de filtrer les accès au réseau et ses services. 
+
+- Fail2Ban
+
+Permet d'éviter les attaques DoS en bloquant les IP tenant un nombre de requêtes trop élevées.
 
 # Contre-mesures mises en place
-Liste des contre-mesures réellement mises en place sur les VPS et leur configuration (Fail2Ban, Firewall etc.) + état des lieux de leur fonctionnement.
+
+## SSH
+
+A effectuer pour chaque utilisateur/appareil.
+
+1. Générer les clés
+```ssh-keygen -t rsa```
+
+Lors de la création des clés, il faut créer la 'passphrase', le mot de passe qui sera utiliser pour s'authentifier.
+
+2. Copier la clé publique sur le serveur
+```ssh-copy-id -i ~/.ssh/id_rsa.pub <utilisateur>@<ip serveur>```
+
+3. Désactiver la connexion par mot de passe
+```
+#fichier /etc/ssh/sshd_config
+PasswordAuthentication no
+```
+
+4. Relancer ssh sur le serveur
+```sudo service sshd restart```
+
+## Fail2Ban
+
+1. Installation 
+
+```
+sudo apt-get install fail2ban
+```
+2. Démarrer le service fail2ban
+```
+sudo service fail2ban start
+```
+
+## Pare-feu UFW
+
+Limiter l'accès aux services
+
+1. Installation
+```sudo apt install ufw```
+
+2. Démarrer le service ufw
+```sudo service ufw start```

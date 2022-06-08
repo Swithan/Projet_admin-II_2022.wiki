@@ -1,5 +1,3 @@
-TODO : https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Configuration
-
 # Conventions et bonnes pratiques pour le repository
 
 1. Conventions Commits : 
@@ -87,3 +85,10 @@ Configuration : Terminée (à valider)
 Documentation : En cours
 
 Sécurisation : En cours
+
+
+# Organisation du travail
+
+Pour assurer que tous les membres du groupe ait un nombre suffisant d'étoiles et que tous participent a la mise en place de chaque service, nous avons dès le début fait la répartition des tâches. Ensuite, l'objectif était de respecter la deadline pour la mise en place du DNS. 
+
+Par la suite, nous avons chacun avancés à notre rythme sur nos tâches respectives. La communication dans le groupe était organisée autour d'un groupe discord. Celui-ci nous a permis de nous aider et de connaître l'état d'avancement des autres services.

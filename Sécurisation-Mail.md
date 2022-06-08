@@ -198,12 +198,12 @@ Pour mettre en place SpamAssassin voici les étapes :
 
        Il faut modifier deux fichiers à savoir : `/etc/default/spamassassin` & `/etc/spamassassin/local.cf`.
        
-        Dans le premier on active SpamAssassin et indique le répertoire des logs.
+        * Dans le premier on active SpamAssassin et indique le répertoire des logs.
 
        ![Screenshot 2022-06-08 at 13 06 05](https://user-images.githubusercontent.com/43784062/172601674-410437a8-2dec-4746-9b82-169e0bc163c2.png)
 
 
-       Dans le deuxième on indique le niveau du filtre entre 1 et 4.
+       * Dans le deuxième on indique le niveau du filtre entre 1 et 4.
       
        ![Screenshot 2022-06-08 at 13 05 51](https://user-images.githubusercontent.com/43784062/172601641-762fb171-fc34-420e-aecc-96017dbda7fe.png)
 
@@ -218,18 +218,35 @@ Pour mettre en place SpamAssassin voici les étapes :
 
 ### Relayer uniquement les mails de notre domaine
 
-    Dans le fichier de configuration de Postfix : ``, les lignes suivantes permettent de définir les règles de relais: 
+Dans le fichier de configuration de Postfix : 
+    `/etc/postfix/main.cf` 
+les lignes suivantes permettent de définir les règles de relais: 
 
-    * `smtpd_relay_restrictions = < options >` ,Les Options suivantes indique que Postfix accepte de relayer uniquement les mails dont provenant des réseaux de confiance, des clients qui se sont authentifiés avec SASL : 
+   * `smtpd_relay_restrictions = < options >` , les options suivantes indique que Postfix accepte de relayer uniquement les mails dont provenant des réseaux de confiance, des clients qui se sont authentifiés avec SASL : 
 
        * `permit_mynetworks`
        * `permit_sasl_authenticated` 
        * `defer_unauth_destination`
 
-    * `relay_domains = < vide >`,  indique que postfix ne relais aucun mail venant de l'extérieur.
+   * `relay_domains = < vide >`,  indique que postfix ne relais aucun mail venant de l'extérieur.
+
+![Screenshot 2022-06-08 at 14 21 03](https://user-images.githubusercontent.com/43784062/172614861-31a7b4c3-2099-483f-8f22-2225dbc55a67.png)
+
 
 
 ### RR de type PTR  
+
+Enregistrement DNS qui permet une recherche inversée, ceci permet de vérifier que le serveur de messagerie qui envoie un mail correspond bien à l'adresse IP qu'il prétend utiliser.
+
+Pour mettre en place le RR Il faut  : 
+
+   * modifier notre fichier de zone en y ajoutant la ligne suivante : 
+   
+     `136.248.165.82.in-addr.arpa. IN PTR mail.l2-6.ephec-ti.be`
+
+   * Vérification via MxToolBox
+     <img width="1246" alt="Screenshot 2022-06-08 at 14 32 12" src="https://user-images.githubusercontent.com/43784062/172616953-ba7e3552-2d91-479d-8d6c-03edf231658f.png">
+
 
 # Sources 
 
@@ -237,3 +254,4 @@ Pour mettre en place SpamAssassin voici les étapes :
 [https://www.ionos.com/help/domains/configuring-mail-servers-and-other-related-records/configuring-a-dmarc-record-for-a-domain/](https://www.ionos.com/help/domains/configuring-mail-servers-and-other-related-records/configuring-a-dmarc-record-for-a-domain/)
 [https://dmarcian.com/spf-syntax-table/](https://dmarcian.com/spf-syntax-table/)
 [https://postfix.traduc.org/index.php/BASIC_CONFIGURATION_README.html](https://postfix.traduc.org/index.php/BASIC_CONFIGURATION_README.html)
+[https://www.ionos.com/digitalguide/hosting/technical-matters/ptr-record/](https://www.ionos.com/digitalguide/hosting/technical-matters/ptr-record/)

@@ -2,7 +2,7 @@
 
 * Spamming 
 
-   * Attaque qui consiste qui consiste à envoyer en masse des emails non sollicités. Le spammeur peut soit envoyer des emails sur les adresses mails de notre serveur ou se servir de notre serveur pour attaquer d'autres adresses mails. Parmi les spammers, on peut distinguer plusieurs types tels que : les entreprises à des fins commerciales ou les auteurs de virus par exemple.
+   * Attaque qui consiste à envoyer en masse des emails non sollicités. Le spammeur peut soit envoyer des emails sur les adresses mails de notre serveur ou se servir de notre serveur pour attaquer d'autres adresses mails. Parmi les spammeurs, on peut distinguer plusieurs types tels que : les entreprises à des fins commerciales ou les auteurs de virus par exemple.
 
 * Man-in-the-middle
 
@@ -12,6 +12,7 @@
 
    * Attaque qui consiste à s'emparer de manière frauduleuse des informations confidentielles tels que mots de passe et autres codes pour se connecter sur les comptes bancaires par internet.
 
+* Risque que nos mails soient considérés comme des spams 
 
 ## Liste des contre-mesures
 
@@ -81,7 +82,7 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
      <img width="1246" alt="Screenshot 2022-06-08 at 11 54 49" src="https://user-images.githubusercontent.com/43784062/172588662-aedd90ee-5fba-4c9c-9f13-1cc0740d2e97.png">
 
      
-     * J'ai aussi configurer Postfix afin qu'il vérifie l'enregistrement SPF des mails entrants, ce qui permet de détecter si le mail à été falsifié ou non.
+     * J'ai aussi configuré Postfix afin qu'il vérifie l'enregistrement SPF des mails entrants, ce qui permet de détecter si le mail à été falsifié ou non.
      Il faut installer les packages suivant : `postfix-policyd-spf-python` et ensuite modifier le fichier `/etc/postfix/master.cf` et `/etc/postfix/main.cf`.
 
        Lorsqu'on va recevoir un mail, on peut voir le résultat de la vérification SPF dans l'en-tête de l'e-mail. Si l'expéditeur possède un enregistrement SPF valide on aura `Received-SPF: Pass (mailfrom) ...`
@@ -104,11 +105,11 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
  
      * Configurer OpenDKIM : 
 
-       Les modifications ont été apportée dans le fichier suivant : `/etc/opendkim.conf`
+       Les modifications ont été apportées dans le fichier suivant : `/etc/opendkim.conf`
      
      * Créer et configurer les fichiers suivant : 
 
-        * `/etc/opendkim/signing.table` indique qu'elle clé utiliser pour signer les mails de notre domaine
+        * `/etc/opendkim/signing.table` indique la clé à utiliser pour signer les mails de notre domaine
         * `/etc/opendkim/key.table` indique l'emplacement de la clé privé 
         * `/etc/opendkim/trusted.hosts` indique que si un mail est envoyé en local alors pas besoin d'effectuer une vérification DKIM sur le 
         mail
@@ -129,7 +130,7 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
 
      * Connecter Postfix avec OpenDKIM
 
-       Postfix communique avec OpenDKIM via un 'socket Unix', j'ai donc modifier deux fichiers : 
+       Postfix communique avec OpenDKIM via un 'socket Unix', j'ai donc modifié ces deux fichiers : 
 
         * dans les fichiers `/etc/default/opendkim` et `/etc/opendkim.conf`, j'indique l'emplacement du socket à savoir ' /var/spool/postfix/opendkim/opendkim.sock' 
 
@@ -163,8 +164,8 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
         * `p` : Indique que le destinataire est invité à rejeter le mail s'il n'a pas réussi la vérification DMARC
         * `pct` : Indique le pourcentage d'e-mails à filtrer
         * `sp` : Indique que le destinataire est invité à rejeter le mail s'il n'a pas réussi la vérification DMARC
-        * `adkim` : Indique que l'en-tête des mails doit correspondre exactement aux valeur de la signature DKIM
-        * `aspf` : Indique que l'en-tête des mails doit correspondre exactement aux valeur de la signature SPF
+        * `adkim` : Indique que l'en-tête des mails doit correspondre exactement aux valeurs de la signature DKIM
+        * `aspf` : Indique que l'en-tête des mails doit correspondre exactement aux valeurs de la signature SPF
         * `rua` : Adresse e-mail à laquelle les rapports d'état agrégés sont envoyés 
         * `ruf` : Adresse e-mail à laquelle les rapports d'erreurs sont envoyés
 
@@ -209,7 +210,7 @@ Pour mettre en place SpamAssassin voici les étapes :
 
    * Configurer Postfix
  
-       Il faut modifier le fichier : `/etc/postfix/master.cf` en y ajoutant le bloc suivant qui indique à POstfix qu'on utilise 
+       Il faut modifier le fichier : `/etc/postfix/master.cf` en y ajoutant le bloc suivant qui indique à Postfix qu'on utilise 
        SpamAssassin.
 
        ![Screenshot 2022-06-08 at 13 08 21](https://user-images.githubusercontent.com/43784062/172602015-03791de3-2ad5-407f-beb4-707e3e493ab4.png)
@@ -222,13 +223,13 @@ Dans le fichier de configuration de Postfix :
     `/etc/postfix/main.cf` 
 les lignes suivantes permettent de définir les règles de relais: 
 
-   * `smtpd_relay_restrictions = < options >` , les options suivantes indique que Postfix accepte de relayer uniquement les mails dont provenant des réseaux de confiance, des clients qui se sont authentifiés avec SASL : 
+   * `smtpd_relay_restrictions = < options >` , les options suivantes indique que Postfix accepte de relayer uniquement les mails provenant des réseaux de confiance, des clients qui se sont authentifiés avec SASL : 
 
        * `permit_mynetworks`
        * `permit_sasl_authenticated` 
        * `defer_unauth_destination`
 
-   * `relay_domains = < vide >`,  indique que postfix ne relais aucun mail venant de l'extérieur.
+   * `relay_domains = < vide >`,  indique que postfix ne relaie aucun mail venant de l'extérieur.
 
 ![Screenshot 2022-06-08 at 14 21 03](https://user-images.githubusercontent.com/43784062/172614861-31a7b4c3-2099-483f-8f22-2225dbc55a67.png)
 
@@ -240,7 +241,7 @@ les lignes suivantes permettent de définir les règles de relais:
     
 ### RR de type PTR  
 
-Enregistrement DNS qui permet une recherche inversée, ceci permet de vérifier que le serveur de messagerie qui envoie un mail correspond bien à l'adresse IP qu'il prétend utiliser.
+Enregistrement DNS qui permet une recherche inversée, ceci permet de vérifier que l'IP du serveur de messagerie qui nous envoie un mail correspond bien à l'adresse IP qu'il prétend utiliser.
 
 Pour mettre en place le RR Il faut  : 
 

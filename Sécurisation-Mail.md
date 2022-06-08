@@ -103,10 +103,10 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
        
        Explication de la commande :
   
-          * -b : clés de 2048 bits
-          * -d : notre domaine
-          * -D : répertoire où sont stockées les clés
-          * -s : le selecteur, nom de notre paire de clés
+          * `-b` : clés de 2048 bits
+          * `-d` : notre domaine
+          * `-D` : répertoire où sont stockées les clés
+          * `-s` : le selecteur, nom de notre paire de clés
 
      * Ajouter la clé publique dans notre fichier de zone
 

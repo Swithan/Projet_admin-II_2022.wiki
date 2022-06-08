@@ -103,14 +103,26 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
        
        Explication de la commande :
   
-          * `-b` : clés de 2048 bits
-          * `-d` : notre domaine
-          * `-D` : répertoire où sont stockées les clés
-          * `-s` : le selecteur, nom de notre paire de clés
+        * `-b` : clés de 2048 bits
+        * `-d` : notre domaine
+        * `-D` : répertoire où sont stockées les clés
+        * `-s` : le selecteur, nom de notre paire de clés
 
      * Ajouter la clé publique dans notre fichier de zone
 
-    ![Screenshot 2022-06-07 at 17 02 24](https://user-images.githubusercontent.com/43784062/172414049-d09578fe-b03d-4113-a3df-be8d026186f8.png)
+      ![Screenshot 2022-06-07 at 17 02 24](https://user-images.githubusercontent.com/43784062/172414049-d09578fe-b03d-4113-a3df-be8d026186f8.png)
+
+     * Connecter Postfix avec OpenDKIM
+
+       Postfix communique avec OpenDKIM via un 'socket Unix', j'ai donc modifier deux fichiers : 
+
+        * dans les fichiers `/etc/default/opendkim` et `/etc/opendkim.conf`, j'indique l'emplacement du socket à savoir ' /var/spool/postfix/opendkim/opendkim.sock' 
+
+        * dans le fichiers de configuration de postfix`/etc/postfix/main.cf`, j'indique à Postfix comment il doit communiquer avec OpenDKIM via le protocol 'Milter'
+
+     * Redémarrer Postfix 
+
+       `service postfix restart`
 
    * DMARC
    

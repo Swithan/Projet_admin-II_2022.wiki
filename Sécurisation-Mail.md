@@ -214,7 +214,20 @@ Pour mettre en place SpamAssassin voici les étapes :
 
        ![Screenshot 2022-06-08 at 13 08 21](https://user-images.githubusercontent.com/43784062/172602015-03791de3-2ad5-407f-beb4-707e3e493ab4.png)
 
+   * Redémarrer Postfix et SpamAssassin pour activer les nouvelles configurations
+
 ### Relayer uniquement les mails de notre domaine
+
+    Dans le fichier de configuration de Postfix : ``, les lignes suivantes permettent de définir les règles de relais: 
+
+    * `smtpd_relay_restrictions = < options >` ,Les Options suivantes indique que Postfix accepte de relayer uniquement les mails dont provenant des réseaux de confiance, des clients qui se sont authentifiés avec SASL : 
+
+       * `permit_mynetworks`
+       * `permit_sasl_authenticated` 
+       * `defer_unauth_destination`
+
+    * `relay_domains = < vide >`,  indique que postfix ne relais aucun mail venant de l'extérieur.
+
 
 ### RR de type PTR  
 
@@ -223,3 +236,4 @@ Pour mettre en place SpamAssassin voici les étapes :
 [https://www.linuxtechi.com/install-mariadb-in-ubuntu/](https://www.linuxtechi.com/install-mariadb-in-ubuntu/) 
 [https://www.ionos.com/help/domains/configuring-mail-servers-and-other-related-records/configuring-a-dmarc-record-for-a-domain/](https://www.ionos.com/help/domains/configuring-mail-servers-and-other-related-records/configuring-a-dmarc-record-for-a-domain/)
 [https://dmarcian.com/spf-syntax-table/](https://dmarcian.com/spf-syntax-table/)
+[https://postfix.traduc.org/index.php/BASIC_CONFIGURATION_README.html](https://postfix.traduc.org/index.php/BASIC_CONFIGURATION_README.html)

@@ -1,6 +1,6 @@
 # Organisation des configurations
 
-Tous nos fichiers de configurations se trouvent dans le dossier Mail, dont voici l'arborescence, une description plus détaillée de chaque fichier se trouvent dans les sections ci-dessous.
+Tous nos fichiers de configurations se trouvent dans le dossier Mail, dont voici l'arborescence, une description plus détaillée de chaque fichier se trouve dans les sections ci-dessous.
 
 ![arborescence](https://user-images.githubusercontent.com/43784062/172140470-e1cb0199-7630-43f7-80aa-b4f1deb2ab36.png)
 
@@ -12,7 +12,7 @@ On retrouve dans ce dossier les fichiers de configuration du serveur POP/IMAP "D
 
 * 10-auth.conf 
 
-Indique qu'on utilise SSL/TLS pour les connexion à distance et où trouver les informations d'authentification.
+Indique qu'on utilise SSL/TLS pour les connexions à distance et où trouver les informations d'authentification.
 
 * 10-mail.conf 
 
@@ -28,7 +28,7 @@ Indique à Dovecot qu'on utilise le plugin "sieve", ce qui nous permet d'ajouter
 
 * auth-sql.conf.ext 
 
-Indique à Dovecot les informations où trouver les information permettant d'accéder aux boîtes mails dans la base de données SQL
+Indique à Dovecot où trouver les informations permettant d'accéder aux boîtes mails dans la base de données SQL
 
 * default.sieve 
 
@@ -48,7 +48,7 @@ Fichier de configuration principale de Dovecot, il contient les liens vers les d
 
 * vmailbox
 
-Ce fichier permet de définir les adresse mails virtuels ainsi que l'adresse des répertoires de celles-ci. Ce fichier ne nous sert plus comme nous utilisons une base de données SQL pour stocker toutes ces informations.
+Ce fichier permet de définir les adresses mails virtuels ainsi que l'adresse des répertoires de celles-ci. Ce fichier ne nous sert plus comme nous utilisons une base de données SQL pour stocker toutes ces informations.
 
 * generic
 
@@ -91,7 +91,7 @@ Contient les informations permettant de créer la base de données
 
 * create-users.sql
 
-Contient le informations des utilisateurs pour le projet.
+Contient le informations des utilisateurs ( Adresses mails ) pour le projet.
 
 ![Untitled-Page-2 (4)](https://user-images.githubusercontent.com/43784062/172140983-c8cda326-b77a-4eb5-abed-aed8960af157.png)
 
@@ -236,7 +236,7 @@ service <nom du service > stop
 nano /< Chemin du Fichier >/< nom du Fichier >
 ```
 
-* relancer le service via la commande : 
+* Relancer le service via la commande : 
 
 ```
 service <nom du service > start
@@ -245,7 +245,7 @@ service <nom du service > start
 # Troubleshooting
 
 ## Vérifier les logs 
-les différents fichiers de logs se trouvent dans le dossier 
+Les différents fichiers de logs se trouvent dans le dossier 
 `
 /var/log/
 `
@@ -263,7 +263,7 @@ cat /var/log/spamassassin/spamd.log
 
 ## Vérifier le bon fonctionnement du service via : 
 
-* des outils tel que[mxtoolbox.com](https://mxtoolbox.com/) ou [www.mail-tester.com](https://www.mail-tester.com/)
+* des outils tels que [mxtoolbox.com](https://mxtoolbox.com/) ou [www.mail-tester.com](https://www.mail-tester.com/)
 
 * un test du RR de type mx
 ```

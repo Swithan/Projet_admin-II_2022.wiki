@@ -41,34 +41,49 @@ SINON : Retour au point 1.
 ## DNS
 
 Analyse : OK
+
 Configuration : OK
+
 Documentation : En validation
+
 Sécurisation : En cours
 
 ## Web
 
 Analyse : OK
+
 Configuration : En cours
+
 Documentation : En cours
+
 Sécurisation : En cours
 
 ## Services Internes
 
 Analyse : OK
+
 Configuration : En cours
+
 Documentation : En cours
+
 Sécurisation : En cours
 
 ## Mail
 
 Analyse : OK
+
 Configuration : En cours
+
 Documentation : En cours
+
 Sécurisation : En cours
 
 ## VoIP
 
 Analyse : OK
+
 Configuration : Terminée (à valider)
+
 Documentation : En cours
+
 Sécurisation : En cours

@@ -168,7 +168,7 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
         * `rua` : Adresse e-mail à laquelle les rapports d'état agrégés sont envoyés 
         * `ruf` : Adresse e-mail à laquelle les rapports d'erreurs sont envoyés
 
-    ![Screenshot 2022-06-07 at 16 45 59](https://user-images.githubusercontent.com/43784062/172410082-b28e0fdf-45b7-48eb-8006-104443d7b66c.png)
+        ![Screenshot 2022-06-07 at 16 45 59](https://user-images.githubusercontent.com/43784062/172410082-b28e0fdf-45b7-48eb-8006-104443d7b66c.png)
 
 
      * Vérification via MxToolBox
@@ -234,7 +234,7 @@ les lignes suivantes permettent de définir les règles de relais:
 
    * Vérification via MxToolBox
 
-    <img width="1234" alt="Screenshot 2022-06-08 at 14 39 35" src="https://user-images.githubusercontent.com/43784062/172618662-c3627d70-27a8-4fb7-b7b8-d3f820e91bff.png">
+    
 
 
 ### RR de type PTR  

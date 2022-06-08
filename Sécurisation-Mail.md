@@ -180,11 +180,11 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
 J'ai utilisé, SpamAssassin pour filtrer les mails.
 Pour mettre en place SpamAssassin voici les étapes :  
 
-     * Installer SpamAssassin
+   * Installer SpamAssassin
       
       `apt-get install -y spamassassin spamc`
 
-     * Configurer l'utilisateur 
+   * Configurer l'utilisateur 
       
        `useradd -g spamd -s /bin/false -d /var/log/spamassassin spamd`
 
@@ -194,7 +194,7 @@ Pour mettre en place SpamAssassin voici les étapes :
         * `-s` : désactive l'accès au shell
         * `-d` : définit le dossier des logs
 
-     * Configurer SpamAssassin
+   * Configurer SpamAssassin
 
        Il faut modifier deux fichiers à savoir : `/etc/default/spamassassin` & `/etc/spamassassin/local.cf`.
        
@@ -207,7 +207,7 @@ Pour mettre en place SpamAssassin voici les étapes :
       
        ![Screenshot 2022-06-08 at 13 05 51](https://user-images.githubusercontent.com/43784062/172601641-762fb171-fc34-420e-aecc-96017dbda7fe.png)
 
-     * Configurer Postfix
+   * Configurer Postfix
  
        Il faut modifier le fichier : `/etc/postfix/master.cf` en y ajoutant le bloc suivant qui indique à POstfix qu'on utilise 
        SpamAssassin.

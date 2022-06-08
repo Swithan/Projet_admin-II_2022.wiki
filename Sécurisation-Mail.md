@@ -25,7 +25,7 @@
 
 ## Mise en place des contre-mesures
 
-* Chiffrement SSL
+* Chiffrement SSL/TLS ( Transport Layer Security )
 
 Nous avons utilisé openssl pour mettre en place le certificat SSL/TLS et ainsi chiffrer les communications.
 
@@ -70,11 +70,47 @@ Pour sécuriser notre base de données MariaDB, j'ai effectué deux étapes :
 
        Lorsqu'on va recevoir un mail, on peut voir le résultat de la vérification SPF dans l'en-tête de l'e-mail. Si l'expéditeur possède un enregistrement SPF valide on aura `Received-SPF: Pass (mailfrom) ...`
 
-   * DKIM
+   * DKIM ( DomainKeys Identified Mail )
+     
+     Permet de signer les mails sortants mais aussi de vérifier les mails entrants, via l'utilisation d'une paire de clés privée / publique.
+     La clé privée permet de signer les mails sortants tant dis que la clé publique permet aux destinataires de vérifier 
+     l'authenticité de notre mail et par conséquence l'intégrité de son contenu, cette dernière se trouve dans notre fichier de zone.
+     
+     Pour mettre en place le mécanisme DKIM j'ai effectué les étapes suivantes : 
+
+     * Installer OpenDKIM ( implémentation open-source du système d'authentification de l'expéditeur DKIM )
+       
+       `apt install opendkim opendkim-tools`
+
+     * Accorder les permissions à Postfix
+       
+      `gpasswd -a postfix opendkim`
+ 
+     * Configurer OpenDKIM : 
+
+       Les modifications ont été apportée dans le fichier suivant : `/etc/opendkim.conf`
+     
+     * Créer et configurer les fichiers suivant : 
+
+        * `/etc/opendkim/signing.table` indique qu'elle clé utiliser pour signer les mails de notre domaine
+        * `/etc/opendkim/key.table` indique l'emplacement de la clé privé 
+        * `/etc/opendkim/trusted.hosts` indique que si un mail est envoyé en local alors pas besoin d'effectuer une vérification DKIM sur le 
+        mail
+
+     * Générer la paire de clés privée/publique via opendkim-genkey
+
+      `opendkim-genkey -b 2048 -d l2-6.ephec-ti.be -D /etc/opendkim/keys/l2-6.ephec-ti.be -s default -v 
+       
+       Explication de la commande :
+  
+          * -b : clés de 2048 bits
+          * -d : notre domaine
+          * -D : répertoire où sont stockées les clés
+          * -s : le selecteur, nom de notre paire de clés
+
+     * Ajouter la clé publique dans notre fichier de zone
 
     ![Screenshot 2022-06-07 at 17 02 24](https://user-images.githubusercontent.com/43784062/172414049-d09578fe-b03d-4113-a3df-be8d026186f8.png)
-
-   
 
    * DMARC
    

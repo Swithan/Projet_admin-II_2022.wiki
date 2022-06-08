@@ -1,5 +1,6 @@
 # Etat de fonctionnement
 
+⚠️ La configuration n'est pas complète et se trouve encore sur la [branche VoIP](https://github.com/Swithan/Projet_admin-II_2022/tree/VoIP)
 
 ## Date : 03/05
 

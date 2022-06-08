@@ -89,6 +89,7 @@ Le certificat expire aprés 90 jours.
 
 <img width="618" alt="Screenshot 2022-06-04 at 14 36 01" src="https://user-images.githubusercontent.com/43784062/171999176-703f8a50-1704-4521-9b6d-7880e4b40574.png">
 
+Le certificat se trouve dans le dossier : `/etc/letsencrypt/live/secu.l2-6.ephec-ti.be/`
 
 Vérification via MXTOOLBOX : 
 

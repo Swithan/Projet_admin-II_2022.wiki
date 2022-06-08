@@ -6,7 +6,7 @@
 
 ## semaine 25/04:
 déploiement du service sur le vps. Le VPS supposé héberger le service rencontre des problèmes, afin de contourner le problème nous nous sommes servis d'un autre vps à disposition.
-- [X] : site vitrine accessible à tous.
+- [X] : site vitrine mis en ligne et accessible à tous
 
 ## semaine 02/05:
 création et configuration du service web B2B en local.
@@ -18,7 +18,7 @@ création et configuration du service web B2B en local.
 
 ## semaine 16/05:
 déploiement du service web B2B sur vps, pour contourner les problèmes que nous rencontrons avec certains de nos vps le service a été déployé sur le vps de charles
-- [X] : site b2b accesible a tous
+- [X] : site b2b en ligne et accesible a tous
 
 ## semaine 23/05:
 configuration du fichier php et de la base de données afin d'afficher correctement les données sur le site. la page php ne communique pas comme elle devrait avec la base de données une fois mise en ligne. 

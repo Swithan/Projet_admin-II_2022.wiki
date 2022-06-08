@@ -234,9 +234,10 @@ les lignes suivantes permettent de définir les règles de relais:
 
    * Vérification via MxToolBox
 
+
+<img width="1234" alt="Screenshot 2022-06-08 at 14 39 35" src="https://user-images.githubusercontent.com/43784062/172677891-d78a7bc0-7745-4604-a6d1-4606ae67ce9e.png">
+
     
-
-
 ### RR de type PTR  
 
 Enregistrement DNS qui permet une recherche inversée, ceci permet de vérifier que le serveur de messagerie qui envoie un mail correspond bien à l'adresse IP qu'il prétend utiliser.

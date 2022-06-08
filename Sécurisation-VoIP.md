@@ -160,3 +160,5 @@ https://www.mybreev.international/post/vishing-recognize-and-protect-yourself-ef
 https://wiki.asterisk.org/wiki/display/AST/Secure+Calling+Tutorial#:~:text=Setting%20up%20TLS%20between%20Asterisk,connect%20to%20Asterisk%20over%20TLS., 8 juin 2022
 
 https://blog.malandra.be/comment-configurer-fail2ban-pour-votre-serveur-asterisk/, 8 juin 2022
+
+https://hotkey404.com/asterisk-security-using-self-signed-ssl-certificate-for-tls-registration/, 8 juin 2022

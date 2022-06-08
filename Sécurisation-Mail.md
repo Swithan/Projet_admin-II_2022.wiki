@@ -232,6 +232,9 @@ les lignes suivantes permettent de définir les règles de relais:
 
 ![Screenshot 2022-06-08 at 14 21 03](https://user-images.githubusercontent.com/43784062/172614861-31a7b4c3-2099-483f-8f22-2225dbc55a67.png)
 
+   * Vérification via MxToolBox
+
+    <img width="1234" alt="Screenshot 2022-06-08 at 14 39 35" src="https://user-images.githubusercontent.com/43784062/172618662-c3627d70-27a8-4fb7-b7b8-d3f820e91bff.png">
 
 
 ### RR de type PTR  

@@ -41,3 +41,7 @@ Les logs de Samba sont par défaut configurés pour apparaître dans le dossier 
 ## Erreurs fréquentes
 
 Voir [Documentation DNS](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-DNS)
+
+# Sources
+
+DebuggingSamba, Documentation officielle Ubuntu, https://wiki.ubuntu.com/DebuggingSamba, Dernière modification le 8 juillet 2010, Visité le 8 juin 2022

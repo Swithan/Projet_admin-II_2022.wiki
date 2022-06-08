@@ -113,9 +113,7 @@ Autres commandes intéressantes :
 ```sudo iptables -nL fail2ban-ASTERISK``` : permet de voir la liste des IPs bannies 
 
 
-### TLS et SRTP
-
-1. TLS
+### TLS 
 
 TLS permet de sécuriser la communication SIP. 
 
@@ -126,6 +124,7 @@ _**Mise en place**_
 ```sudo apt-get install srtp-utils openssl```
 
 J'ai également du télécharger les fichiers de l'application asterisk pour accéder au fichier de création de clés de chiffrement
+
 ```
 cd /usr/src/
 wget http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-16-current.tar.gz
@@ -137,13 +136,47 @@ cd asterisk-*/
 2. Création des clés
 
 ```
+mkdir /etc/asterisk/keys 
+
 contrib/scripts/ast_tls_cert -C l2-6.ephec-ti.be -O "Woodytoys" -d /etc/asterisk/keys
 ```
 
-## Risques résiduels
+Pour voir les clés créées : 
 
-TODO : Lister les risques non couverts
+```
+ls /etc/asterisk/keys
+```
 
+3. Activer tls dans la configuration SIP
+
+Fichier : /etc/asterisk/sip.conf
+
+```
+...
+tlsenable=yes
+tlscertfile=/etc/asterisk/keys/asterisk.pem
+transport=udp,tls # Ligne déjà existante
+```
+
+4. Connexion client
+
+Pour le soft-phone MicroSIP, il suffit de modifier le protocole de 'UDP vers TLS
+
+![tls](https://user-images.githubusercontent.com/56077782/172689043-d0ed645d-1b68-4f15-9c46-c0cc24b8912d.png)
+
+### SRTP
+
+1. Installer la librairie SRTP : ```sudo apt install libsrtp2-dev```
+2. Ajouter la ligne ```encryption=yes``` pour les utilisateurs de users.conf
+3. Reconstruire asterisk
+
+Dans le dossier /usr/src/asterisk-XX (dépends de la version installée)
+
+```
+./configure
+make
+make install
+```
 
 # Sources
 

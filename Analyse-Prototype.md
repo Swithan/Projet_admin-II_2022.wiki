@@ -75,9 +75,10 @@ le schéma présente 2 zones, la zone **intranet** et la zone **DMZ**.
 
 Le prototype présenté ici représente le résultat de notre travail dans le cadre du projet d'Admin II. Nous avons donc établi un prototype avec les moyens dont nous disposions afin de répondre au mieux au cahier des charges du client. Bien que ce prototype soit fonctionnel il n'est cependant pas directement transposable dans le réseau réel de l'entreprise sans quelques modifications dans son architecture.
 
-Les postes du personnel sont simulé dans le prototype, il y aura probablement plus de postes à prévoir pour chaque zone par rapport au prototype donc des modifications dans la répartition des adresses IP à prévoir. Docker permet aussi d'éviter les incompatibilités logicielles, si le réseau de l'entreprise ne travail pas sur Linux certaine incompatibilités pourraient se révéler avec des logiciels lors de la mise en place sur les machines.
+Les postes du personnel sont simulé dans le prototype, il y aura probablement plus de postes à prévoir pour chaque zone par rapport au prototype donc des modifications dans la répartition des adresses IP à prévoir. Docker permet aussi d'éviter les incompatibilités logicielles, si le réseau de l'entreprise ne travail pas sur Linux des incompatibilités pourraient se révéler avec des logiciels lors de la mise en place sur les machines.
 Il sera préférable d'utiliser des serveurs réels plutôt que des VPS lors de la mise en place définitive dans le réseau réel de l'entreprise, pour des raisons de sécurité et de performances évidentes. 
-Les services web hébergent ici des sites maquettes afin de s'assurer du bon fonctionnement de toute la configuration du réseau. Ils ne sont donc pas du tout représentatifs des sites web de l'entreprise et ne peuvent être transposés dans leur état actuel. 
+Les services web hébergent ici des sites maquettes afin de s'assurer du bon fonctionnement de toute la configuration du réseau. Ils ne sont donc pas du tout représentatifs des sites web de l'entreprise et ne peuvent être transposés dans leur état actuel.
+Tout comme la base de données de l'entreprise devra remplacer celle du prototype les sites web aussi devront être remplacés par ceux de client.  
 
 # Lexique
 

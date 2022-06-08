@@ -1,6 +1,3 @@
-Pas validé, service web non fonctionnel
-***
-
 # Risques et Vulnérabilités
 * Attaques DOS ou DDOS
   * Attaque qui consiste à envoyer de multiples requêtes à une ressource Web dans le but de bloquer son fonctionnement
@@ -81,7 +78,7 @@ Aprés avoir installer les différents packages :
 sudo apt-get install certbot
 apt-get install python3-certbot-nginx 
 ```
-On crée le certificat on remplace "domaine" par notre domaine "secu.l2-6.ephec-ti.be": 
+On crée le certificat, on remplace "domaine" par notre domaine "secu.l2-6.ephec-ti.be": 
 ``` 
 sudo certbot --nginx -d domaine
 ```

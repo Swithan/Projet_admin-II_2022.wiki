@@ -24,7 +24,7 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub < utilisateur >@< ip_du_vps >
 ```
 ssh < utilisateur >@< ip_du_vps > 
 ```
-* tapez ensuite le mot de passe de l'utilisateur ou le mot de passe de votre clé publique
+* taper ensuite le mot de passe de l'utilisateur
 
 # Démarrer un service sur un VPS
 

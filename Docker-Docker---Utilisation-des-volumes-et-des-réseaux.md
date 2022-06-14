@@ -22,14 +22,25 @@ Le système réseau de Docker utilise des drivers :
 
 - driver Bridge
    - type de réseau le plus couramment utilisé, limité aux containers d'un même hôte.
+   ![image](https://user-images.githubusercontent.com/43784062/173581596-e1a075a1-8caa-47ac-94ed-bd191ac657bd.png)
+
 - driver none
    - supprime l'interface réseaux
+  
 - driver host
    - permet aux conteneurs d'utiliser la même interface que l'hôte. Il supprime donc l'isolation réseau entre les conteneurs et seront par défaut accessibles de l'extérieur
+
+ ![image](https://user-images.githubusercontent.com/43784062/173581683-b99ac1c0-0e59-4d43-b53a-6c2ddd2682bd.png)
+
 - driver overlay
    - permet d'utiliser les même réseaux docker sur plusieurs hôtes
+
+  ![image](https://user-images.githubusercontent.com/43784062/173581758-37a528f4-035d-4cf4-b402-ab269aa1fc1d.png)
+
 - driver macvlan
    - Associe une adresse mac à chaque container docker.
+
+   ![image](https://user-images.githubusercontent.com/43784062/173581857-56df48f4-d822-474d-90e7-03777ad0e1b5.png)
 
 Voici un exemple de l'utilisation des réseaux Docker sur un de nos VPS.
 

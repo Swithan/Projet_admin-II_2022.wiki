@@ -245,7 +245,7 @@ Enregistrement DNS qui permet une recherche inversée, ceci permet de vérifier 
 
 Pour mettre en place le RR Il faut  : 
 
-   * modifier notre fichier de zone en y ajoutant la ligne suivante : 
+   * Il faut indique le record au niveau du propriétaire de l'adresse ip du VPS( dans notre cas IONOS ) : 
    
      `136.248.165.82.in-addr.arpa. IN PTR mail.l2-6.ephec-ti.be`
 

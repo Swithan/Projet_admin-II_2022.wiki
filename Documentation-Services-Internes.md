@@ -26,10 +26,23 @@ Dans ce fichier apparaissent toutes les options actives ou non dans la configura
 
 ### SOA + Résolveur interne
 
-Mettre a jour la version de Bind9 : 
+1. Mettre a jour la version de Bind9 : 
 ```
 sudo apt update 
 sudo apt upgrade bind9
+```
+
+2. Mettre a jour l'adressage 
+```
+# /etc/bind/named.conf
+
+allow-recursion { 
+    172.17.0.0/28;
+    172.17.1.0/24;
+    172.17.2.0/24;
+    172.17.3.0/24;
+    172.17.4.0/24;
+};
 ```
 
 ### Serveur de fichiers SAMBA

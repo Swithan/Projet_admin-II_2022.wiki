@@ -20,6 +20,12 @@ Permet de rediriger les requêtes internes de l'entreprise immédiatement vers l
 
 Dans ce fichier apparaissent toutes les options actives ou non dans la configuration du reverse DNS de Bind. Il contient également les règles de 'forwarding' des ressources
 
+## Serveur de fichiers SAMBA
+
+- smb.conf : Fichier de configuration générale de Samba
+
+Ce fichier contient les règles de partage de fichiers ainsi que les paramètres généraux et les paramètres de sécurité.
+
 # Maintenance
 
 ## Mise à jour

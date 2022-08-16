@@ -1,6 +1,6 @@
-# Organisation des configurations
+# SOA
 
-## SOA
+## Organisation des configurations
 
 - named.conf : Fichier de configuration générale de Bind
 
@@ -14,23 +14,7 @@ Le fichier de zone sert à définir les records de toute la zone. Pour chaque se
 
 Permet de rediriger les requêtes internes de l'entreprise immédiatement vers les services internes sans passer par l'extranet. 
 
-## Resolveur
-
-- named.conf : Fichier de configuration générale de Bind
-
-Dans ce fichier apparaissent toutes les options actives ou non dans la configuration du reverse DNS de Bind. Il contient également les règles de 'forwarding' des ressources
-
-## Serveur de fichiers SAMBA
-
-- smb.conf : Fichier de configuration générale de Samba
-
-Ce fichier contient les règles de partage de fichiers ainsi que les paramètres généraux et les paramètres de sécurité.
-
-# Maintenance
-
 ## Mise à jour
-
-### SOA + Résolveur interne
 
 1. Mettre a jour la version de Bind9 : 
 ```
@@ -50,6 +34,24 @@ allow-recursion {
     172.17.4.0/24;
 };
 ```
+
+# Resolveur
+
+## Organisation des configurations
+
+- named.conf : Fichier de configuration générale de Bind
+
+Dans ce fichier apparaissent toutes les options actives ou non dans la configuration du reverse DNS de Bind. Il contient également les règles de 'forwarding' des ressources
+
+# Serveur de fichiers SAMBA
+
+## Organisation des configurations
+
+- smb.conf : Fichier de configuration générale de Samba
+
+Ce fichier contient les règles de partage de fichiers ainsi que les paramètres généraux et les paramètres de sécurité.
+
+
 
 ### Serveur de fichiers SAMBA
 

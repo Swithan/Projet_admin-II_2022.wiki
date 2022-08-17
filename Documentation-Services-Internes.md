@@ -111,5 +111,7 @@ Pour éviter cela il suffit d'ajouter `only users = %S` dans les options `[ home
 # Sources
 
 [1] : DebuggingSamba, Documentation officielle Ubuntu, Dernière modification le 8 juillet 2010, https://wiki.ubuntu.com/DebuggingSamba, Consulté le 8 juin 2022
+
 [2] : Oreilly.com,  O'Reilly & Associates, "Using Samba", Créé en 2001, https://www.oreilly.com/openbook/samba/book/ch09_01.html, Consulté le 17 aout 2022
+
 [3] : Flylib, "14.5 Common errors", Modifications entre 2008 et 2017, https://flylib.com/books/en/3.297.1.105/1/, Consulté le 17 aout 2022

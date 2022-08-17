@@ -22,7 +22,34 @@ sudo apt update
 sudo apt upgrade bind9
 ```
 
-2. Mettre a jour l'adressage 
+2. Ajouter des records DNS à la zone
+```
+NOM_DU_RECORD     IN     TYPE_DE_RECORD(A, AAAA, SRV,...)      ADRESSE_IP
+```
+
+## Troubleshooting
+
+### Collecte d'information
+
+Les logs de Bind9 sont désactivées par défaut. Une fois activés, ils apparaissent par défaut dans les logs système : /var/log/syslog
+
+Depuis une machine du domaine, il est également possible d'utiliser les commandes `dig` et `netstat`.
+
+### Erreurs fréquentes
+
+Sur la plupart des serveurs, le port 53 est déjà utilisé par un autre processus. Ce service doit être arrêté afin de pouvoir exécuter Bind.
+
+# Resolveur
+
+## Organisation des configurations
+
+- named.conf : Fichier de configuration générale de Bind
+
+Dans ce fichier apparaissent toutes les options actives ou non dans la configuration du reverse DNS de Bind. Il contient également les règles de 'forwarding' des ressources.
+
+## Mise à jour
+
+1. Mettre a jour l'adressage des zones de redirections 
 ```
 # /etc/bind/named.conf
 
@@ -32,55 +59,57 @@ allow-recursion {
     172.17.2.0/24;
     172.17.3.0/24;
     172.17.4.0/24;
+    ... (ajouter des sous-réseaux ici)
 };
 ```
 
-# Resolveur
+## Troubleshooting
 
-## Organisation des configurations
+### Collecte d'information
 
-- named.conf : Fichier de configuration générale de Bind
+Pour vérifier le fonctionnement du resolveur, les commandes suivantes doivent être exécutées depuis un périphérique interne à l'entreprise. 
 
-Dans ce fichier apparaissent toutes les options actives ou non dans la configuration du reverse DNS de Bind. Il contient également les règles de 'forwarding' des ressources
+`dig intranet.l2-6.ephec-ti.be`
+
+### Erreurs fréquentes
+
+Oublier de modifier le fichier `named.conf` afin que Bind écoute toutes les requêtes et non uniquement les requêtes du réseau local : 
+```
+// listen-on { localhost; }
+
+listen-on { any; }
+```
 
 # Serveur de fichiers SAMBA
 
-## Organisation des configurations
+## Organisation des configurations [1]
 
 - smb.conf : Fichier de configuration générale de Samba
 
 Ce fichier contient les règles de partage de fichiers ainsi que les paramètres généraux et les paramètres de sécurité.
 
+## Mise à jour
 
-
-### Serveur de fichiers SAMBA
-
-Mettre a jour Samba
+2. Mettre a jour la version de Samba
 ```
 sudo apt update
 sudo apt upgrade samba
 ```
 
-# Troubleshooting
+## Troubleshooting
 
-## Collecte d'information
+### Collecte d'information [2]
 
-En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
+Les logs de Samba sont par défaut configurés pour apparaître dans le dossier : /var/log/samba.
 
-### DNS
+### Erreurs fréquentes [3]
 
-Voir [Documentation DNS](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-DNS)
+Les utilisateurs peuvent accéder au contenu des répertoires des autres utilisateurs. 
 
-### SAMBA
-
-Les logs de Samba sont par défaut configurés pour apparaître dans le dossier : /var/log/samba
-
-### 
-
-## Erreurs fréquentes
-
-Voir [Documentation DNS](https://github.com/Swithan/Projet_admin-II_2022/wiki/Documentation-DNS)
+Pour éviter cela il suffit d'ajouter `only users = %S` dans les options `[ homes ]` du fichier `smb.conf`.
 
 # Sources
 
-DebuggingSamba, Documentation officielle Ubuntu, https://wiki.ubuntu.com/DebuggingSamba, Dernière modification le 8 juillet 2010, Visité le 8 juin 2022
+[1] : DebuggingSamba, Documentation officielle Ubuntu, Dernière modification le 8 juillet 2010, https://wiki.ubuntu.com/DebuggingSamba, Consulté le 8 juin 2022
+[2] : Oreilly.com,  O'Reilly & Associates, "Using Samba", Créé en 2001, https://www.oreilly.com/openbook/samba/book/ch09_01.html, Consulté le 17 aout 2022
+[3] : Flylib, "14.5 Common errors", Modifications entre 2008 et 2017, https://flylib.com/books/en/3.297.1.105/1/, Consulté le 17 aout 2022

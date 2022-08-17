@@ -67,6 +67,8 @@ allow-recursion {
 
 ### Collecte d'information
 
+Les logs de Bind9 sont désactivées par défaut. Une fois activés, ils apparaissent par défaut dans les logs système : /var/log/syslog
+
 Pour vérifier le fonctionnement du resolveur, les commandes suivantes doivent être exécutées depuis un périphérique interne à l'entreprise. 
 
 `dig intranet.l2-6.ephec-ti.be`

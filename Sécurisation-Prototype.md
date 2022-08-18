@@ -63,3 +63,5 @@ Limiter l'accès aux services
 
 2. Démarrer le service ufw
 ```sudo service ufw start```
+
+3. Modifier les règles du pare-feu

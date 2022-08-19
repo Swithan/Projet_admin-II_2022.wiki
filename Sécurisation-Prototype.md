@@ -64,4 +64,36 @@ Limiter l'accès aux services
 2. Démarrer le service ufw
 ```sudo service ufw start```
 
-3. Modifier les règles du pare-feu
+3. Modifier les règles du pare-feu [1]
+
+   i. Bloquer toutes les requêtes entrantes par défaut
+   
+   `ufw default deny incomming`
+   
+
+   ii. Autoriser toutes les requêtes sortantes par défaut
+
+   `ufw default allow outgoing`
+
+
+   iii. Autoriser les requêtes entrantes vers les différents services actifs sur le serveur
+
+   SSH : `ufw allow ssh`
+
+   SIP (udp) : `ufw allow 5060/udp`
+
+   SIP (TLS) : `ufw allow 5061/tcp`
+
+   RTP : `ufw allow 12468:12480/udp`
+
+   (test HTTP : `ufw allow 80`)
+
+4. Activer le pare-feu et vérifier l'état [1]
+
+Activer/désactiver : `ufw enable`/`ufw disable`
+
+Voir l'état du pare-feu : `ufw status verbose` ou `ufw status numbered`
+
+# Sources
+
+[1] https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04-fr

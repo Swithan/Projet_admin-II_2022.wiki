@@ -54,6 +54,25 @@ sudo apt-get install fail2ban
 sudo service fail2ban start
 ```
 
+3. Créer une règle de ban
+
+```
+[asterisk-iptables]    # nom de la règle
+
+enabled  = true        # Aciver/désactiver la règle
+filter   = asterisk    # Référence au fichier définissant les règles de filtrage
+action   = iptables-allports[name=ASTERISK, protocol=all]
+           sendmail-whois[name=ASTERISK, dest=root, sender=fail2ban@example.org]     # Parties concernées dans les logs
+logpath  = /var/log/asterisk/messages    # Emplacement des logs
+maxretry = 5           # nombre d'essais autorisés avant de bloquer l'ip
+bantime = 259200       # durée du ban de l'ip
+```
+
+4. Vérifier le statut des configurations
+
+Liste des jail actifs : `fail2ban-client status`
+État de la jail créé pour asterisk : `fail2ban-client status asterisk-iptables`
+
 ## Pare-feu UFW
 
 Limiter l'accès aux services

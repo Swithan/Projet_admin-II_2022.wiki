@@ -71,11 +71,10 @@ bantime = 259200       # durée du ban de l'ip
 4. Vérifier le statut des configurations
 
 Liste des jail actifs : `fail2ban-client status`
+
 État de la jail créé pour asterisk : `fail2ban-client status asterisk-iptables`
 
 ## Pare-feu UFW
-
-Limiter l'accès aux services
 
 1. Installation
 ```sudo apt install ufw```

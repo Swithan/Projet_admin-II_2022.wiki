@@ -114,4 +114,5 @@ Voir l'état du pare-feu : `ufw status verbose` ou `ufw status numbered`
 
 # Sources
 
-[1] https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04-fr
+[1] : Brian Boucheron, DigitalOcean, "Comment mettre en place un pare-feu avec UFW sur Ubuntu 20.04
+", 28 mai 2020, https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04-fr, consulté dernièrement le 21 août 2022

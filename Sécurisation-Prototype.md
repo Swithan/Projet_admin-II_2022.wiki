@@ -9,7 +9,7 @@
 
 - SSH
 
-Utilisation de clés SSH pour se connecter à un serveur distant depuis un appareil authentifié à l'aide d'une paire de clés publique et privée. Cette solution permet également d'éviter la connexion par mot de passe. Cela empêche les attaques par brute force et les attaques de type MitM. 
+Utilisation de clés SSH pour se connecter à un serveur distant depuis un appareil authentifié à l'aide d'une paire de clés publique et privée. Cette solution permet également d'éviter la connexion par mot de passe. Cela empêche les attaques par brute force et les attaques de type MitM. En plus de SSH, il est important de désactiver la connexion pour le user `root`. Cela permet de réduire les risques d'attaques brute-force, celles-ci étant généralement réalisées sur l'utilisateur par défaut, `root`.
 
 - Pare-feu
 
@@ -23,24 +23,36 @@ Permet d'éviter les attaques DoS en bloquant les IP tenant un nombre de requêt
 
 ## SSH
 
-A effectuer pour chaque utilisateur/appareil.
+Avant de mettre en place SSH, il est important de créer un utilisateur.
 
-1. Générer les clés
+1. Créer un utilisateur
+`adduser <utilisateur>`
+
+2. Créer son mot de passe sécurisé
+
+Ensuite, a effectuer pour chaque appareil utilisé par l'utilisateur créé précédemment : 
+
+1. Générer les clés SSH sur la machine hôte
 ```ssh-keygen -t rsa```
 
-Lors de la création des clés, il faut créer la 'passphrase', le mot de passe qui sera utiliser pour s'authentifier.
+Lors de la création des clés, il faut définir la 'passphrase', le mot de passe qui sera utilisé pour s'authentifier.
 
 2. Copier la clé publique sur le serveur
 ```ssh-copy-id -i ~/.ssh/id_rsa.pub <utilisateur>@<ip serveur>```
 
-3. Désactiver la connexion par mot de passe
+3. Se connecter sur le serveur
+`ssh root@<ip serveur>`
+
+4. Désactiver la connexion par mot de passe ainsi que la connexion par 'root'
 ```
 #fichier /etc/ssh/sshd_config
+PermitRootLogin no
 PasswordAuthentication no
 ```
 
 4. Relancer ssh sur le serveur
 ```sudo service sshd restart```
+
 
 ## Fail2Ban
 

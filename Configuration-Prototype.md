@@ -42,49 +42,49 @@ Analyse : OK
 
 Configuration : OK
 
-Documentation : En validation
+Documentation : OK
 
-Sécurisation : En cours
+Sécurisation : /
 
 ## Web
 
 Analyse : OK
 
-Configuration : En cours
+Configuration : OK
 
-Documentation : En cours
+Documentation : OK
 
-Sécurisation : En cours
+Sécurisation : OK
 
 ## Services Internes
 
 Analyse : OK
 
-Configuration : En cours
+Configuration : /
 
 Documentation : En cours
 
-Sécurisation : En cours
+Sécurisation : /
 
 ## Mail
 
 Analyse : OK
 
-Configuration : En cours
+Configuration : OK
 
-Documentation : En cours
+Documentation : /
 
-Sécurisation : En cours
+Sécurisation : /
 
 ## VoIP
 
 Analyse : OK
 
-Configuration : Terminée (à valider)
+Configuration : OK
 
-Documentation : En cours
+Documentation : /
 
-Sécurisation : En cours
+Sécurisation : OK
 
 
 # Organisation du travail

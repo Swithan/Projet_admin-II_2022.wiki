@@ -1,7 +1,5 @@
 # Etat de fonctionnement
 
-⚠️ La configuration n'est pas complète et se trouve encore sur la [branche VoIP](https://github.com/Swithan/Projet_admin-II_2022/tree/VoIP)
-
 ## Date : 03/05
 
 Fonctionne : 
@@ -47,3 +45,7 @@ https://www.networklab.fr/call-parking/#:~:text=Le%20fonctionnement%20recherché
 - Ajout de TLS
 - Mise en place de SRTP
 
+## 14 août
+
+- remis en ligne sur un nouveau serveur
+- 100% fonctionnel et opérationnel 

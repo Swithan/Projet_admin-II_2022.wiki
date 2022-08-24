@@ -45,7 +45,9 @@ https://www.networklab.fr/call-parking/#:~:text=Le%20fonctionnement%20recherché
 - Ajout de TLS
 - Mise en place de SRTP
 
-## 14 août
+## 24 août
 
 - remis en ligne sur un nouveau serveur
 - 100% fonctionnel et opérationnel 
+- Branche 'VoIP' merge dans 'main'
+- Wiki GitHub complété 

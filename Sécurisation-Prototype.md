@@ -124,6 +124,10 @@ Activer/désactiver : `ufw enable`/`ufw disable`
 
 Voir l'état du pare-feu : `ufw status verbose` ou `ufw status numbered`
 
+# Protéger les données sensibles
+
+Aucune donnée sensible (mot de passe, clé secrète,...) n'est publié sur le repository. 
+
 # Sources
 
 [1] : Brian Boucheron, DigitalOcean, "Comment mettre en place un pare-feu avec UFW sur Ubuntu 20.04

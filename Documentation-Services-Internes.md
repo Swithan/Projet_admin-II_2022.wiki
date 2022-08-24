@@ -92,17 +92,25 @@ Ce fichier contient les règles de partage de fichiers ainsi que les paramètres
 
 ## Mise à jour
 
-2. Mettre a jour la version de Samba
+1. Mettre a jour la version de Samba
 ```
 sudo apt update
 sudo apt upgrade samba
 ```
 
+2. Ajouter ou supprimer un compte pour un nouvel employé
+
+Ajouter : `sudo smbpasswd -a <nom_du_user>`
+
+Supprimer : `sudo smbpasswd -x <nom_du_user>`
+
 ## Troubleshooting
 
 ### Collecte d'information [2]
 
-Les logs de Samba sont par défaut configurés pour apparaître dans le dossier : /var/log/samba.
+Les logs de Samba sont par défaut configurés pour apparaître dans le dossier : `/var/log/samba`.
+
+Vérifier la liste des utilisateurs : `pdbedit -L`
 
 ### Erreurs fréquentes [3]
 
